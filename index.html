@@ -48,6 +48,9 @@ window.addEventListener("unhandledrejection",function(e){dbgShow("Promise: "+(e.
 .top{display:flex;align-items:center;gap:10px;min-height:52px;margin-bottom:8px}
 h1{font-size:34px;line-height:1.05;margin:0;letter-spacing:.2px;flex:1 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 body.calc h1{font-size:clamp(21px,6.2vw,34px)}
+.logo{flex:none;width:44px;height:44px;box-sizing:border-box;padding:4px;border-radius:11px;background:#1c1c1e;border:1px solid #3a3a3c;object-fit:contain;display:block}
+body.calc .logo{display:none}
+body:not(.calc) h1{font-size:clamp(24px,8.4vw,34px)}
 .back{display:none;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:22px;cursor:pointer}
 body.calc .back{display:flex}
 .mode{display:none;position:relative;margin-left:auto;flex:none;width:100px;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--panel2);padding:0;cursor:pointer;font:700 17px "Barlow Condensed",sans-serif;color:var(--mut)}
@@ -70,6 +73,7 @@ body.v-nie .mode{display:grid;grid-template-columns:1fr 1fr;align-items:center}
 </style>
 <header class="top">
   <button class="back" id="back" aria-label="Zurück zur Übersicht">‹</button>
+  <img class="logo" src="logo.png" alt="AluMa" width="44" height="44">
   <h1 id="title">Werkstattrechner</h1>
   <button type="button" class="tr-btn" id="trOpen" aria-label="Taschenrechner öffnen"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="10" fill="#1c1c1e" stroke="#3a3a3c"/><circle cx="13" cy="13" r="7" fill="#5c5c5f"/><circle cx="27" cy="13" r="7" fill="#5c5c5f"/><circle cx="13" cy="27" r="7" fill="#5c5c5f"/><circle cx="27" cy="27" r="7" fill="#ff9f0a"/><path d="M9.5 13h7M13 9.5v7M23.5 13h7M10.5 24.5l5 5M15.5 24.5l-5 5M23.8 25.5h6.4M23.8 28.5h6.4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></button>
   <button type="button" class="mode" id="mode" role="switch" aria-checked="false" aria-label="Sichtseite: MA unten, FB oben"><span>MA</span><span>FB</span><i></i></button>
@@ -451,7 +455,7 @@ body.v-wandanschluss #wandanschluss{display:block}
   </div>
 </section>
 
-<p id="ver" style="text-align:center;color:var(--mut);font-size:12px;margin:24px 0 0">Version 1.0.23</p>
+<p id="ver" style="text-align:center;color:var(--mut);font-size:12px;margin:24px 0 0">Version 1.0.24</p>
 </main>
 <style>
 .tr-btn{flex:none;margin-left:auto;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer;border-radius:11px}
