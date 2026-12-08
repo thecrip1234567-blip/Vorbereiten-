@@ -454,7 +454,7 @@ body.v-wandanschluss #wandanschluss{display:block}
   </div>
 </section>
 
-<p id="ver" style="display:flex;align-items:center;justify-content:center;gap:6px;color:var(--mut);font-size:12px;margin:24px 0 0"><img src="logo.png" alt="" width="18" height="18" style="width:18px;height:18px;object-fit:contain">Version 1.0.32</p>
+<p id="ver" style="display:flex;align-items:center;justify-content:center;gap:6px;color:var(--mut);font-size:12px;margin:24px 0 0"><img src="logo.png" alt="" width="18" height="18" style="width:18px;height:18px;object-fit:contain">Version 1.0.35</p>
 <p id="copy" style="text-align:left;color:var(--mut);font-size:10px;line-height:1.3;margin:14px 0 0;opacity:.8">© Copyright by Aluma GmbH<br>Heidestraße 2, 35625 Hüttenberg-Rechtenbach</p>
 </main>
 <style>
@@ -812,12 +812,14 @@ function vbGeo(){
     const c=(a[0]+b[0])/2*wg;M.push({leg:"Ma",gh:1,li:TK_LI[i],lk:0,out:[0,(c-wg/2)||0.001,((a[1]+b[1])/2)+Hm]})}
   /* Profil-Flächen: Außenrichtung über einen Punkt unter der Deckfläche bestimmen */
   F.forEach((f,j)=>{let c=[0,0,0];f.forEach(p=>{c[0]+=p[0]/4;c[1]+=p[1]/4;c[2]+=p[2]/4});const ip=[c[0],wg/2,-t*wg/2-Hm];M[j].out=[0,c[1]-ip[1],c[2]-ip[2]]});
+  {const pI=kInU(pr,wg);[0,L].forEach(x=>kCap(pr.map(q=>P(x,q)),pI.map(q=>P(x,q))).forEach(f=>{F.push(f);M.push({leg:"Ma",gh:1,cap:1,li:9,out:[x?1:-1,0,0]})}))} /* Materialstärke an den Enden */
   /* Vorboden an der Stirnseite x = 0 (Zuschnitt, Unterkante waagerecht) */
   /* die +18 mm sind ein Umschlag: 45° nach innen-oben wie die Tropfkante, Unterkante bündig mit der Tropfkante */
-  const y0=1.5,yk=y0+r.xk,zt=-t*y0,zb=zt-r.h+VB_UMS,pts=[[y0,zb],[y0,zt],[yk,zt-r.dh]];
-  if(r.iv)pts.push([yk+r.fl,Math.max(zb,zt-r.dh-r.fz)]);pts.push([y0+r.w,zb]);
+  /* Steile Schräge (bis 10 mm Toleranz): nur optisch Oberkante mit der Deckfläche und innen bündig mit der Innenblende zeichnen (Unterkante leicht schräg) */
+  const y0=1.5,yk=y0+r.xk,zt=-t*y0,zb=zt-r.h+VB_UMS,dG=r.steil?r.dhR:r.dh,zbI=r.steil?zt-r.dhR-(r.h-VB_UMS-r.dh):zb,pts=[[y0,zb],[y0,zt],[yk,zt-dG]];
+  if(r.iv)pts.push([yk+r.fl,Math.max(zbI,zt-dG-r.fz)]);pts.push([y0+r.w,zbI]);
   F.push(pts.map(q=>[-1,q[0],q[1]]));M.push({leg:"W",cap:1,li:9,out:[-1,0,0]});
-  const cu=VB_UMS*Math.SQRT1_2;F.push([[-1,y0,zb],[-1,y0+r.w,zb],[-1+cu,y0+r.w,zb+cu],[-1+cu,y0,zb+cu]]);M.push({leg:"W",cap:1,li:9,out:[-1,0,-1]});
+  const cu=VB_UMS*Math.SQRT1_2;F.push([[-1,y0,zb],[-1,y0+r.w,zbI],[-1+cu,y0+r.w,zbI+cu],[-1+cu,y0,zb+cu]]);M.push({leg:"W",cap:1,li:9,out:[-1,0,-1]});
   return{F,M,T:[],info:[],seams:[]};
 }
 function vbDraw(){draw3d($("vbCv"),vbGeo,vbYaw,vbPitch)}
@@ -1151,6 +1153,16 @@ function ecModel(g,W,a,b){
    Punkte [u (Anteil der Breite), Höhe]; Flächen-Index li: 3 = Tropfkante außen, 0 = Außenblende, 1 = Deckfläche, 2 = Innenblende, 4 = Tropfkante innen */
 const TK=20,TKI=15,TK_LI=[3,0,1,2,4]; /* TKI = Tropfkante Innenblende 15 mm */
 const kProf=(ha,hi,wd)=>{const c=TK*Math.SQRT1_2/wd;return[[c,-ha+TK*Math.SQRT1_2],[0,-ha],[0,0],[1,0],[1,-hi],[1-TKI/wd,-hi]]};
+/* Nur 3D-Grafik: Materialstärke der Mauerabdeckung 2 mm, Maße = Außenmaße (Material nach innen). kIn: Innenkontur zum Profil in mm [[y,z]] */
+const MA_S=2;
+function kIn(pr,t){const n=pr.length,N=[];for(let i=0;i<n-1;i++){const dy=pr[i+1][0]-pr[i][0],dz=pr[i+1][1]-pr[i][1],l=Math.hypot(dy,dz)||1;N.push([dz/l,-dy/l])}
+  const sg=N[2]&&N[2][1]>0?-1:1,o=[];
+  for(let j=0;j<n;j++){if(j===0||j===n-1){const m=N[j?n-2:0];o.push([pr[j][0]+sg*t*m[0],pr[j][1]+sg*t*m[1]]);continue}
+    const a=N[j-1],b=N[j],k=sg*t/Math.max(0.15,1+a[0]*b[0]+a[1]*b[1]);o.push([pr[j][0]+k*(a[0]+b[0]),pr[j][1]+k*(a[1]+b[1])])}
+  return o}
+const kInU=(pr,wd)=>kIn(pr.map(q=>[q[0]*wd,q[1]]),MA_S).map(q=>[q[0]/wd,q[1]]);
+/* Stirnflächen (Schnittkante mit Materialstärke) zwischen Außen- und Innenkontur, beide schon in 3D */
+const kCap=(O,I)=>{const r=[];for(let i=0;i<O.length-1;i++)r.push([O[i],O[i+1],I[i+1],I[i]]);return r};
 function ecGeo(v){
   const M0=ecM(v),zQ=M0.zQ,zL=M0.zL,e=M0.e,nL=M0.nL,ap=M0.ap,bp=M0.bp,px=M0.px,big=Math.max(v.a,v.b);
   const dv=[-v.ha,0,0,-v.hi],us=[0,0,1,1],Hm=Math.min(v.ha,v.hi)/2;
@@ -1172,6 +1184,9 @@ function ecGeo(v){
   const F=[],M=[];for(let i=0;i<NP-1;i++){F.push([KQ[i],KQ[i+1],Q1[i+1],Q1[i]]);M.push({leg:qn,q:1,li:TK_LI[i]})}
   for(let k=0;k<NS;k++)for(let i=0;i<NP-1;i++){F.push([S[k][i],S[k][i+1],S[k+1][i+1],S[k+1][i]]);
     const vm=(k+0.5)/NS;M.push({leg:ln,ed:[k===0,true,k===NS-1,true],ip:LP(0.5,vm,-Hm),li:TK_LI[i],lk:k})}
+  {const qI=kInU(prQ,ap),lI=kInU(prL,bp); /* Materialstärke an Gehrung und Enden */
+   kCap(KQ,qI.map(q=>ZQ(q[0]*px,q[0]*ap,q[1]))).concat(kCap(Q1,qI.map(q=>ZQ(lQ,q[0]*ap,q[1])))).forEach(f=>{F.push(f);M.push({leg:qn,q:1,cap:1,li:9})});
+   [0,1].forEach(vv=>kCap(S[vv*NS],lI.map(q=>LP(q[0],vv,q[1]))).forEach(f=>{F.push(f);M.push({leg:ln,cap:1,li:9,ip:LP(0.5,vv,-Hm)})}))}
   /* Stirnseiten offen (kein Kopfstück) */
   const KL=S[0];
   /* Innenpunkt je Schenkel (unter der Deckfläche) -> bestimmt Ober-/Unterseite */
@@ -1330,6 +1345,8 @@ function ssGeo(){
   for(let k=0;k<=NS;k++)for(let i=0;i<NP-1;i++){const ed=[k===0,true,k===NS,true];
     F.push([SA[k][i],SA[k][i+1],SA[k+1][i+1],SA[k+1][i]]);M.push({leg:"A",q:1,li:LI[i],lk:k,ed:ed});
     F.push([SB[k][i],SB[k][i+1],SB[k+1][i+1],SB[k+1][i]]);M.push({leg:"B",li:LI[i],lk:k,ed:ed})}
+  {const IA=legRows(kInU(prA,ap),LbA,lA,[1,0],px,ZA),IB=legRows(kInU(prB,bp),LbB,lB,e,sP,ZB); /* Materialstärke an Gehrung und Enden */
+   [0,NS+1].forEach(k=>{kCap(SA[k],IA[k]).forEach(f=>{F.push(f);M.push({leg:"A",q:1,cap:1,li:9})});kCap(SB[k],IB[k]).forEach(f=>{F.push(f);M.push({leg:"B",cap:1,li:9})})})}
   /* Stirnseiten offen (kein Kopfstück) */
   F.forEach((f,j)=>{let c=[0,0,0];f.forEach(p=>{c[0]+=p[0]/f.length;c[1]+=p[1]/f.length;c[2]+=p[2]/f.length});
     let ip;if(M[j].q){ip=[c[0],ap/2,ZA(c[0],ap/2)-Hm]}
@@ -1525,6 +1542,7 @@ function gsDraw(){
   const Fc=[];
   const ext=(pr,x0,x1,c,topI)=>{for(let i=0;i<pr.length-1;i++){const a=pr[i],b=pr[i+1];Fc.push({p:[[x0,a[0],a[1]],[x1,a[0],a[1]],[x1,b[0],b[1]],[x0,b[0],b[1]]],c,top:i===topI})}};
   ext(A,-L,0,[30,110,235],2);ext(B,0,L,[225,45,40],2);
+  {const AI=kIn(A,MA_S);[-L,0].forEach(x=>kCap(A.map(q=>[x,q[0],q[1]]),AI.map(q=>[x,q[0],q[1]])).forEach(f=>Fc.push({p:f,c:[30,110,235],fill:true})))} /* Materialstärke MA */
   Fc.push({p:[[-GS_LFPLUS,FL[0][1]],[-GS_LFPLUS,FL[1][1]]].concat(FL.slice(1)).concat([[0,0]]).map(q=>[0,q[0],q[1]]),c:[175,182,190],fill:true});
   if(gsB)Fc.push({p:(ivg?[[xfF,zmf],[xm,zi],[xeg,zeg],[xfF,zeg]]:[[xfF,zmf],[xm,zi],[xm,zu],[xfF,zu]]).map(q=>[0,q[0],q[1]]),c:[175,182,190],fill:true});
   const rot=v=>{const x=v[0],y=v[1]-yc,z=v[2],cy=Math.cos(gsYaw),sy=Math.sin(gsYaw),x1=x*cy-y*sy,y1=x*sy+y*cy,cp=Math.cos(gsPitch),sp=Math.sin(gsPitch);return[x1,y1*cp-z*sp,y1*sp+z*cp]};
@@ -1616,6 +1634,7 @@ function waDraw(){
   const pz=(p,i)=>[p[0]*BH,p[1]+(i<=2?0:G.zc(BH))];
   const prm=pr.map(pz);
   for(let i=0;i<prm.length-1;i++){const a=prm[i],b=prm[i+1];Fc.push({p:[[0,a[0],a[1]],[L,a[0],a[1]],[L,b[0],b[1]],[0,b[0],b[1]]],c:[175,182,190],top:i===2,ma:1})}
+  {const pI=kInU(pr,BH).map(pz);[0,L].forEach(x=>kCap(prm.map(q=>[x,q[0],q[1]]),pI.map(q=>[x,q[0],q[1]])).forEach(f=>Fc.push({p:f,c:[175,182,190],ma:1,fill:true})))} /* Materialstärke MA */
   /* Wandanschluss: Streifen in der Ebene x = 0, a = Abstand von der Oberkante (in der Abwicklung) */
   const pt=(y,a)=>{const zt=G.top(y);return a>=WA_LIP?[0,y,zt-a]:[(WA_LIP-a)*q,y,zt-WA_LIP+(WA_LIP-a)*q]};
   const off=a=>a>=WA_R?0:WA_R-Math.sqrt(Math.max(0,WA_R*WA_R-(WA_R-a)*(WA_R-a)));
@@ -1675,11 +1694,13 @@ const walVal=()=>{const n=vnum("waN"),ba=vnum("waBa"),bi=vnum("waBi");return{n:n
 function waDrawL(cv,w,h){
   const dpr=window.devicePixelRatio||1;cv.width=w*dpr;cv.height=h*dpr;const ctx=cv.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
   const v=walVal(),t=Math.tan(v.n*R),BH=300*Math.cos(v.n*R),zc=y=>-t*y,L=500,Fc=[];
-  const pr=kProf(v.ba,v.bi,BH).map((p,i)=>[p[0]*BH,p[1]+(i<=2?0:zc(BH))]);
+  const pz=(p,i)=>[p[0]*BH,p[1]+(i<=2?0:zc(BH))],pr0=kProf(v.ba,v.bi,BH),pr=pr0.map(pz);
   for(let i=0;i<pr.length-1;i++){const a=pr[i],b=pr[i+1];Fc.push({p:[[3,a[0],a[1]],[L,a[0],a[1]],[L,b[0],b[1]],[3,b[0],b[1]]],c:[175,182,190],top:i===2,ma:1})}
+  {const pI=kInU(pr0,BH).map(pz);[3,L].forEach(x=>kCap(pr.map(q=>[x,q[0],q[1]]),pI.map(q=>[x,q[0],q[1]])).forEach(f=>Fc.push({p:f,c:[175,182,190],ma:1,fill:true})))} /* Materialstärke MA */
   const S=WAL_S,PC=[47,125,234];
-  for(let i=0;i<S.length;i++){const a=S[i],b=S[(i+1)%S.length];Fc.push({p:[[a[0],0,a[1]],[b[0],0,b[1]],[b[0],BH,b[1]+zc(BH)],[a[0],BH,a[1]+zc(BH)]],c:PC})}
-  Fc.push({p:S.map(q=>[q[0],0,q[1]]),c:PC,fill:true});Fc.push({p:S.map(q=>[q[0],BH,q[1]+zc(BH)]),c:PC,fill:true});
+  const Y0=3,Y1=BH-3; /* Profil 6 mm schmaler als die Mauerabdeckung (Außenmaß), sitzt innen: je Seite 2 mm Material + 1 mm Luft */
+  for(let i=0;i<S.length;i++){const a=S[i],b=S[(i+1)%S.length];Fc.push({p:[[a[0],Y0,a[1]+zc(Y0)],[b[0],Y0,b[1]+zc(Y0)],[b[0],Y1,b[1]+zc(Y1)],[a[0],Y1,a[1]+zc(Y1)]],c:PC})}
+  Fc.push({p:S.map(q=>[q[0],Y0,q[1]+zc(Y0)]),c:PC,fill:true});Fc.push({p:S.map(q=>[q[0],Y1,q[1]+zc(Y1)]),c:PC,fill:true});
   const YC=[242,194,0],LA=v.ba-WAL_KA,LI=v.bi-WAL_KI;
   const wink=(y0,sg,zb)=>{const yc=y0+sg*waUE(),arc=[];for(let i=0;i<=8;i++){const a=i/8*Math.PI/2;arc.push([1.5,yc-sg*WA_R+sg*WA_R*Math.sin(a),zb+WA_R-WA_R*Math.cos(a)])}
     const yl=y0+sg*3;Fc.push({p:[[1.5,y0,zc(y0)-6],[1.5,yc,zc(yc)-6]].concat(arc.reverse()).concat([[1.5,y0,zb]]),c:YC,fill:true});
