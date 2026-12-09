@@ -402,7 +402,28 @@ body.v-wandanschluss #wandanschluss{display:block}
 .wa .res .fig{height:260px}
 .sw2.w{width:196px;font-size:16px}.sw2.w i{width:94px}.sw2.w[aria-checked=true] i{transform:translateX(96px)}
 .wa .info{font-size:15px;color:var(--mut);margin:0 0 6px}
+.wttl{margin:0 0 4px;font-size:19px;font-weight:800;color:var(--ink)}
+@media (prefers-color-scheme:dark){.wttl{color:#fff}}
+.wtr{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 4px}
+.wtr .wttl{margin:0}
+.wpg{display:flex;align-items:center;justify-content:flex-end;gap:8px}
+.wpgc{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.wtr{align-items:flex-start!important}
+.wpg .sw2{width:86px;height:36px;font-size:15px}
+.wpg .sw2 i{width:39px;height:28px}
+.wpg .sw2[aria-checked=true] i{transform:translateX(41px)}
+.wpg label{font-size:14px;font-weight:700;color:var(--mut)}
+.wpg .inp{width:86px}
+.wpg .inp input{font-size:19px;padding:6px 26px 6px 8px}
+.wsub{margin:0 0 6px;font-size:14px;color:var(--mut)}
 .wah{margin:12px 0 0;padding:10px 12px;border-radius:12px;border:1px solid #f2c20080;background:#f2c2001a}
+details.wah summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:#f2c200;-webkit-user-select:none;user-select:none}
+details.wah summary::-webkit-details-marker{display:none}
+details.wah summary::before{content:"⚠";font-size:15px}
+details.wah summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid #f2c200;border-bottom:2px solid #f2c200;transform:rotate(45deg);transition:transform .2s}
+details.wah[open] summary::after{transform:rotate(-135deg)}
+details.wah[open] summary{margin-bottom:8px}
+details.wah p{color:var(--ink);margin:0 0 6px}
 .wah p{margin:0 0 6px;font-size:14px;line-height:1.35}.wah svg{display:block;width:100%;max-width:300px;height:auto;margin:0 auto}
 </style>
 <section id="wandanschluss" class="view vb wa">
@@ -418,11 +439,12 @@ body.v-wandanschluss #wandanschluss{display:block}
       <div class="f gw"><label for="waB">Breite<small>Mauerabdeckung, in Neigung gemessen</small></label><div class="inp"><input id="waB" inputmode="decimal" enterkeyhint="next"><span>mm</span></div></div>
       <div class="f gw"><label for="waH">Höhe<small id="waHS">Wandanschluss Höhe</small></label><div class="inp"><input id="waH" inputmode="decimal" enterkeyhint="next"><span>mm</span></div></div>
       <div class="f" id="waRowTb" style="display:none"><label for="waTb">Breite TE<small>Überstand bis zum Mauerwerk</small></label><div class="inp"><input id="waTb" inputmode="decimal" enterkeyhint="next"><span>mm</span></div></div>
-      <div class="f" id="waRowBi" style="display:none"><label for="waBi">Innenblende<small>Blendhöhe der Innenblende</small></label><div class="inp"><input id="waBi" inputmode="decimal" enterkeyhint="next"><span>mm</span></div></div>
       <div class="f" id="waRowBa" style="display:none"><label for="waBa">Außenblende<small id="waBaS">Blendhöhe der Außenblende</small></label><div class="inp"><input id="waBa" inputmode="decimal" enterkeyhint="done"><span>mm</span></div></div>
+      <div class="f" id="waRowBi" style="display:none"><label for="waBi">Innenblende<small>Blendhöhe der Innenblende</small></label><div class="inp"><input id="waBi" inputmode="decimal" enterkeyhint="next"><span>mm</span></div></div>
       <div class="btns"><button type="button" class="clr" id="waClear">Löschen</button><button type="submit" class="go">Berechnen</button></div>
       <div class="wah" id="waHintW" style="display:none"><p style="margin:0"><b>Achtung!</b> Bitte vorab abklären, ob der WA in Waage oder parallel ausgeführt werden soll.</p></div>
-      <div class="wah" id="waHintP" style="display:none">
+      <details class="wah" id="waHintP" style="display:none">
+        <summary>Bei Gefälle ab 4 Grad</summary>
         <p><b>Achtung!</b> Bei einem Gefälle ab 4 Grad muss der Wandanschluss entsprechend der Neigung schräg geschnitten werden. Bitte vorab abklären!</p>
         <svg viewBox="0 0 300 108" role="img" aria-label="Wandanschluss als Parallelogramm schräg geschnitten">
           <path d="M28 78 H232 L272 22 H68 Z" fill="#2f7dea33" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
@@ -432,7 +454,7 @@ body.v-wandanschluss #wandanschluss{display:block}
           <text x="150" y="56" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="600" font-size="17" fill="var(--ink)">WA parallel</text>
           <text x="28" y="100" font-family="Barlow Condensed,sans-serif" font-weight="600" font-size="14" fill="#d9a900">Neigung = Gefälle</text>
         </svg>
-      </div>
+      </details>
       <p class="err" id="waErr" role="alert"></p>
     </form>
   </div>
@@ -448,13 +470,21 @@ body.v-wandanschluss #wandanschluss{display:block}
       <div class="row key"><span>Winkel innen<small>Länge an der Innenblende</small></span><span class="num big" id="waZI"></span></div></div>
   </div>
   <div class="card res" id="waRes" aria-live="polite">
+    <div class="wtr" id="waTtl" style="display:none"><p class="wttl">WA durchlaufend</p>
+      <div class="wpgc" id="waPGw"><div class="wpg"><label for="waPG">Gefälle</label><div class="inp"><input id="waPG" inputmode="decimal" enterkeyhint="done" placeholder="0" aria-label="Gefälle"><span>°</span></div></div>
+        <div class="wpg"><label id="waPWL">Waage</label><button type="button" class="sw2" id="waPW" role="switch" aria-checked="false" aria-labelledby="waPWL"><span>Aus</span><span>An</span><i></i></button></div></div></div>
     <div class="fig" id="waFig" style="display:none"><svg id="waSketch" role="img" aria-label="Zuschnitt Wandanschluss mit Teilendboden"></svg></div>
     <div class="row key"><span>Zuschnitt<small id="waZuS">Breite × Höhe</small></span><span class="num big" id="waZu"></span></div>
     <div class="row an" id="waAnRow" style="display:none"><span>Anschlag einstellen<small>Höhenunterschied − 4,6 mm Sägeblatt</small></span><span class="num" id="waAn"></span></div>
   </div>
+  <div class="card res" id="waResT" aria-live="polite">
+    <p class="wttl">WA <u>nicht</u> durchlaufend</p>
+    <p class="wsub">WA im Bereich des Überstands weggeschnitten, TE einzeln</p>
+    <div class="fig"><svg id="waSketchT" role="img" aria-label="WA und TE als Einzelteile"></svg></div>
+  </div>
 </section>
 
-<p id="ver" style="display:flex;align-items:center;justify-content:center;gap:6px;color:var(--mut);font-size:12px;margin:24px 0 0"><img src="logo.png" alt="" width="18" height="18" style="width:18px;height:18px;object-fit:contain">Version 1.0.35</p>
+<p id="ver" style="display:flex;align-items:center;justify-content:center;gap:6px;color:var(--mut);font-size:12px;margin:24px 0 0"><img src="logo.png" alt="" width="18" height="18" style="width:18px;height:18px;object-fit:contain">Version 1.0.50</p>
 <p id="copy" style="text-align:left;color:var(--mut);font-size:10px;line-height:1.3;margin:14px 0 0;opacity:.8">© Copyright by Aluma GmbH<br>Heidestraße 2, 35625 Hüttenberg-Rechtenbach</p>
 </main>
 <style>
@@ -1603,17 +1633,19 @@ GSF.forEach((k,i)=>$(k).addEventListener("keydown",e=>{if(e.key==="Enter"&&i<GSF
 /* ---------- Wandanschluss (WA geschweißt / Waage, optional Teilendboden TE) ---------- */
 const WA_GRENZE=5;
 const waUE=()=>{const v=vnum("waTb");return v>0?v:40}; /* Breite TE (Überstand), Standard 40 mm */
-const WAF=["waN","waG","waB","waH","waTb","waBi","waBa"], WA_LIP=10, WA_R=12, WA_UE=40 /* Standard Breite TE */, WA_LEN=500, WA_ABZ=1, WA_IVPLUS=3; /* obere 10 mm 45° abgekantet (Silikonfuge), Ecken R 12, Überstand 40 mm, Zuschnitt Breite − 1 mm; schräge Innenblende 120°/135°: WA deckt sie mit ab, Länge Innenblende + 3 mm */
+const WAF=["waN","waG","waB","waH","waTb","waBa","waBi"], WA_LIP=10, WA_R=12, WA_UE=40 /* Standard Breite TE */, WA_LEN=500, WA_ABZ=1, WA_IVPLUS=3; /* obere 10 mm 45° abgekantet (Silikonfuge), Ecken R 12, Überstand 40 mm, Zuschnitt Breite − 1 mm; schräge Innenblende 120°/135°: WA deckt sie mit ab, Länge Innenblende + 3 mm */
 const WA_Y0=1.15,WA_P0=0.45;
 let waYaw=WA_Y0,waPitch=WA_P0,waMode="P",waLose=true,waTe=false,waTeA=true,waTeI=false,waLast=null;
 const teA=()=>waTe&&waTeA,teI=()=>waTe&&waTeI;
 const waName=()=>waLose?"WA lose"+(waTe?" + TE":""):"WA geschweißt"+(waMode==="W"?" Waage":"")+(waTe?" + TE":"");
 const waIv=()=>waLose?0:($("waCv")._iv||0);
 const waVal=()=>{const g=vnum("waG"),b=vnum("waB"),h=vnum("waH"),ba=vnum("waBa"),bi=vnum("waBi");
-  return{g:waMode==="W"&&g>=0&&g<45?g:0,b:b>0?b:300,h:h>WA_LIP?h:70,ba:ba>0?ba:100,bi:bi>0?bi:70,iv:waIv()}};
+  /* WA parallel mit TE: Gefälle und Waage aus dem Feld bei „WA durchlaufend“ auch in der 3D-Ansicht */
+  const pp=!waLose&&waMode!=="W"&&waTe,pg=vnum("waPG"),pw=pp&&$("waPW").getAttribute("aria-checked")==="true";
+  return{g:waMode==="W"&&g>=0&&g<45?g:(pp&&pg>0&&pg<45?pg:0),b:b>0?b:300,h:h>WA_LIP?h:70,ba:ba>0?ba:100,bi:bi>0?bi:70,iv:waIv(),mw:waMode==="W"||pw}};
 /* Geometrie im Querschnitt: y waagerecht von der Außenkante nach innen, z senkrecht, z = 0 Oberkante Außenblende.
    Bei schräger Innenblende reicht der WA bis zur Spitze der Innenblende (Länge + 3 mm): xe/ze */
-function waGeo(v,wd){const t=Math.tan(v.g*R),bh=wd*Math.cos(v.g*R),zc=y=>-t*y,top=y=>waMode==="W"?v.h:zc(y)+v.h;
+function waGeo(v,wd){const mw=v.mw!==undefined?v.mw:waMode==="W",t=Math.tan(v.g*R),bh=wd*Math.cos(v.g*R),zc=y=>-t*y,top=y=>mw?v.h:zc(y)+v.h;
   const th=(v.iv===120?60:45)*R,lb=v.bi+WA_IVPLUS,ext=v.iv?lb*Math.cos(th):0,dz=v.iv?lb*Math.sin(th):0;
   const xe=bh+ext,ze=zc(bh)-dz,ti=teI(),tia=teA();
   /* TE innen: 40 mm ab Knickpunkt Innenblende zur Wand, unten waagerecht bündig mit Tropfkante innen (bzw. Spitze der schrägen Innenblende) */
@@ -1776,23 +1808,90 @@ function waRunL(){
   $("waResL").classList.add("show");if(r.A)waSkW($("waSkA"),r.A);if(r.I)waSkW($("waSkI"),r.I);
 }
 function waCalc(v){const W=v.b-WA_ABZ,G=waGeo(v,W),zl=G.ta?-v.ba:0,hl=G.top(0)-zl,hr=G.top(G.xr)-G.zr,
-  wq=waMode==="W"&&v.g>WA_GRENZE, /* Waage über 5°: Breite waagerecht gemessen (Breite · cos Neigung − 1 mm), bis 5° in Neigung */
+  wq=(waMode==="W"||v.mw||v.pv)&&v.g>WA_GRENZE, /* Waage über 5°: Breite waagerecht gemessen (Breite · cos Neigung − 1 mm), bis 5° in Neigung */
   wb=wq?v.b*Math.cos(v.g*R)-WA_ABZ:W,
   wt=v.iv?G.xe:wb; /* Gesamtbreite: mit schräger Innenblende waagerecht bis zur Spitze */
-  return{W,wb,wq,G,hl,hr,hm:Math.max(hl,hr),wt,v,mode:waMode,te:waTe,ta:G.ta,ti:G.ti,iv:v.iv}}
+  return{W,wb,wq,G,hl,hr,hm:Math.max(hl,hr),wt,v,mode:v.mw?"W":waMode,te:waTe,ta:G.ta,ti:G.ti,iv:v.iv}}
+/* Umriss des Zuschnitts (Pixelkoordinaten über X/Y): außen unten → außen oben → innen oben → innen unten (ggf. Spitze Innenblende → Innenkante) → Deckfläche (ggf. TE) */
+function waOutline(r,X,Y,rr){const f=n=>n.toFixed(1),G=r.G,v=r.v,BH=G.bh,XE=G.xe,UE=waUE(),zl=r.ta?-v.ba:0;
+  const fl=(yc,zb,sg,rev)=>{const P0=[yc,zb+WA_R],C=[yc,zb],P2=[yc+sg*WA_R,zb],a=rev?P2:P0,b=rev?P0:P2;
+    return`L${f(X(a[0]))} ${f(Y(a[1]))}Q${f(X(C[0]))} ${f(Y(C[1]))} ${f(X(b[0]))} ${f(Y(b[1]))}`};
+  const a0=[X(0),Y(G.top(0))],a1=[X(XE),Y(G.top(XE))],ux=(a1[0]-a0[0]),uy=(a1[1]-a0[1]),ul=Math.hypot(ux,uy),ex=ux/ul,ey=uy/ul;
+  return`M${f(X(0))} ${f(Y(zl))}V${f(a0[1]+rr)}Q${f(a0[0])} ${f(a0[1])} ${f(a0[0]+ex*rr)} ${f(a0[1]+ey*rr)}L${f(a1[0]-ex*rr)} ${f(a1[1]-ey*rr)}Q${f(a1[0])} ${f(a1[1])} ${f(a1[0])} ${f(a1[1]+rr)}`
+    +`V${f(Y(G.zr))}`+(r.ti?fl(G.yi,G.zr,1,true)+`V${f(Y(G.zc(G.yi)))}`:(r.iv?`L${f(X(BH))} ${f(Y(G.zc(BH)))}`:""))
+    +(r.ta?`L${f(X(UE))} ${f(Y(G.zc(UE)))}`+fl(UE,zl,-1,false)+`Z`:`Z`)}
+/* Einzelteile (Skizze Nutzer): oben WA über die ganze Breite mit dem TE darunter (Explosionsansicht), darunter jeder TE einzeln bemaßt.
+   Trennlinie WA/TE = Deckfläche (bei schräger Innenblende weiter bis zu deren Spitze). Rundungen R 12 bleiben am jeweiligen Teil. */
+const WA_TEABZ=1; /* Einzelteile: TE-Höhe −1 mm, WA je TE-Seite −1 mm */
+function waSketchT(r){
+  const s=$("waSketchT"),Wd=s.clientWidth||320,f=n=>n.toFixed(1),G=r.G,v=r.v,BH=G.bh,XE=G.xe,UE=waUE(),zl=r.ta?-v.ba:0,ratio=r.wt/XE;
+  const cut=y=>y<=BH?G.zc(y):G.zc(BH)+(G.ze-G.zc(BH))*(y-BH)/((XE-BH)||1); /* Trennlinie */
+  const ztop=Math.max(G.top(0),G.top(XE)),zbot=Math.min(zl,G.zr,cut(XE)),zbT=Math.min(zl,G.zr);
+  const tA=r.ta?[0,UE]:null,tI=r.ti?[G.yi,XE]:null;
+  const padL=58,padR=58,padT=34,padB=70,EX=8,gapY=86,gapX=120,aw=Wd-padL-padR;
+  const k=Math.min(aw/XE,2.2),hTop=(ztop-zbot)*k+EX,zTE=Math.max(tA?cut(0):-1e9,tI?cut(XE):-1e9),hTE=(zTE-zbT)*k;
+  const H=padT+hTop+gapY+hTE+padB;s.parentNode.style.height=f(H)+"px";
+  const T=(x,y,t,a="middle",c="var(--ink)")=>`<text x="${f(x)}" y="${f(y)}" text-anchor="${a}" font-family="Barlow Condensed,sans-serif" font-weight="600" font-size="15" fill="${c}">${t}</text>`;
+  const vd=(xx,y0,y1,t,side)=>`<path d="M${f(xx-5)} ${f(y0)}H${f(xx+5)}M${f(xx-5)} ${f(y1)}H${f(xx+5)}M${f(xx)} ${f(y0)}V${f(y1)}" stroke="#d9a900" stroke-width="1.5" fill="none"/>`+T(side<0?xx-7:xx+7,(y0+y1)/2+5,t,side<0?"end":"start","#d9a900");
+  const hd=(x0,x1,yy,t,c="var(--mut)")=>`<path d="M${f(x0)} ${f(yy)}H${f(x1)}M${f(x0)} ${f(yy-5)}V${f(yy+5)}M${f(x1)} ${f(yy-5)}V${f(yy+5)}" stroke="${c}" stroke-width="1.3" fill="none"/>`;
+  let out=`<defs><linearGradient id="waAlT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--panel2)"/><stop offset="1" stop-color="var(--alu)"/></linearGradient></defs>`,n=0;
+  const ang=(cx,cy,sx,sy)=>{const r=11,p=4.2;return`<path d="M${f(cx+sx*r)} ${f(cy)}A${r} ${r} 0 0 ${sx*sy>0?1:0} ${f(cx)} ${f(cy+sy*r)}" stroke="var(--ink)" stroke-width="1.1" fill="none"/><circle cx="${f(cx+sx*p)}" cy="${f(cy+sy*p)}" r="1.4" fill="var(--ink)"/>`};
+  const cutPts=(ya,yb)=>{const p=[[ya,cut(ya)]];if(ya<BH&&yb>BH)p.push([BH,cut(BH)]);p.push([yb,cut(yb)]);return p};
+  /* Teil: Umriss beschnitten auf WA (über der Trennlinie) oder TE-Spalte [ya,yb] (unter der Trennlinie); ox = Pixel von y = ya, oy = Pixel von ztop */
+  /* WA-Zuschnitt: obere Ecken immer R 12 (auch an der Schnittseite), unten Trennlinie; ohne TE innen mit schräger Innenblende bis zur Spitze */
+  const pieceWA=(ya,yb,ox,oy)=>{const X=y=>ox+(y-ya)*k,Y=z=>oy+(ztop-z)*k,rr=Math.min(WA_R*k,8);
+    const A=[X(ya),Y(G.top(ya))],B=[X(yb),Y(G.top(yb))],ux=B[0]-A[0],uy=B[1]-A[1],ul=Math.hypot(ux,uy),ex=ux/ul,ey=uy/ul;
+    const iv=yb>BH,d=`M${f(X(ya))} ${f(Y(cut(ya)))}V${f(A[1]+rr)}Q${f(A[0])} ${f(A[1])} ${f(A[0]+ex*rr)} ${f(A[1]+ey*rr)}L${f(B[0]-ex*rr)} ${f(B[1]-ey*rr)}Q${f(B[0])} ${f(B[1])} ${f(B[0])} ${f(B[1]+rr)}`
+      +(iv?`V${f(Y(G.ze))}L${f(X(BH))} ${f(Y(G.zc(BH)))}`:`V${f(Y(cut(yb)))}`)+`L${f(X(ya))} ${f(Y(cut(ya)))}Z`;
+    out+=`<path d="${d}" fill="url(#waAlT)" fill-opacity="0.92" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/>`
+      +`<line x1="${f(X(ya))}" y1="${f(Y(G.top(ya)-WA_LIP))}" x2="${f(X(yb))}" y2="${f(Y(G.top(yb)-WA_LIP))}" stroke="var(--mut)" stroke-width="1" stroke-dasharray="5 4"/>`;
+    return{X,Y}};
+  /* TE einzeln: Oberkante zur Verdeutlichung mit mindestens 4° Gefälle gezeichnet (nur Darstellung), untere Ecke zur Wand R 12 */
+  const pieceTE=(ya,yb,ox,oy,inner)=>{const X=y=>ox+(y-ya)*k,Y=z=>oy+(ztop-z)*k,R=WA_R,tt=Math.max(G.t,Math.tan(4*Math.PI/180));
+    if(inner&&yb>BH){const M=piece(0,ya,yb,ox,oy);M.ct=cut;return M}
+    const ct=y=>cut(ya)-tt*(y-ya),zb=inner?G.zr:zl,P=(y,z)=>f(X(y))+" "+f(Y(z));
+    const d=inner?`M${P(ya,ct(ya))}L${P(yb,ct(yb))}L${P(yb,zb)}L${P(ya+R,zb)}Q${P(ya,zb)} ${P(ya,zb+R)}Z`
+      :`M${P(ya,zb)}L${P(ya,ct(ya))}L${P(yb,ct(yb))}L${P(yb,zb+R)}Q${P(yb,zb)} ${P(yb-R,zb)}Z`;
+    out+=`<path d="${d}" fill="url(#waAlT)" fill-opacity="0.92" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/>`
+      +(inner?ang(X(yb)-1,Y(zb)-1,-1,-1):ang(X(ya)+1,Y(zb)-1,1,-1));
+    return{X,Y,ct}};
+  const piece=(wa,ya,yb,ox,oy)=>{const X=y=>ox+(y-ya)*k,Y=z=>oy+(ztop-z)*k,id="waCl"+(n++),cp=cutPts(ya,yb),hi=ztop+40,lo=zbot-40;
+    const cl=(wa?[[ya,hi],[yb,hi]].concat(cp.slice().reverse()):cp.concat([[yb,lo],[ya,lo]])).map(q=>[X(q[0]),Y(q[1])]);
+    const nc=cp.length;if(wa){cl[0][0]-=2;cl[1][0]+=2;cl[2][0]+=2;cl[cl.length-1][0]-=2;for(let i=2;i<cl.length;i++)cl[i][1]+=1}
+    else{for(let i=0;i<nc;i++)cl[i][1]-=1;cl[0][0]-=2;cl[nc-1][0]+=2;cl[nc][0]+=2;cl[nc+1][0]-=2}
+    out+=`<clipPath id="${id}"><polygon points="${cl.map(q=>f(q[0])+","+f(q[1])).join(" ")}"/></clipPath>`
+      +`<g clip-path="url(#${id})"><path d="${waOutline(r,X,Y,Math.min(WA_R*k,8))}" fill="url(#waAlT)" fill-opacity="0.92" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/>`
+      +(wa?`<line x1="${f(X(0))}" y1="${f(Y(G.top(0)-WA_LIP))}" x2="${f(X(XE))}" y2="${f(Y(G.top(XE)-WA_LIP))}" stroke="var(--mut)" stroke-width="1" stroke-dasharray="5 4"/>`:"")+`</g>`
+      +`<path d="M${cp.map(q=>f(X(q[0]))+" "+f(Y(q[1]))).join("L")}" stroke="var(--ink)" stroke-width="1.6" fill="none" stroke-linecap="square"/>`
+      +(wa?[ya>0?ya:null,yb<XE?yb:null].filter(y=>y!==null).map(y=>`<line x1="${f(X(y))}" y1="${f(Y(G.top(y)))}" x2="${f(X(y))}" y2="${f(Y(cut(y)))}" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="square"/>`).join(""):"");
+    return{X,Y}};
+  const gef=(x0,x1,yy)=>{const dx=x1-x0,dy=8,l=Math.hypot(dx,dy),ux=dx/l,uy=dy/l,h=7;
+    return`<path d="M${f(x0)} ${f(yy)}L${f(x1)} ${f(yy+dy)}M${f(x1-ux*h-uy*h*0.5)} ${f(yy+dy-uy*h+ux*h*0.5)}L${f(x1)} ${f(yy+dy)}L${f(x1-ux*h+uy*h*0.5)} ${f(yy+dy-uy*h-ux*h*0.5)}" stroke="#d9a900" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
+      +T((x0+x1)/2,yy-6,"Gefälle","middle","#d9a900")};
+  /* oben: WA ganze Breite, TE darunter leicht abgesetzt */
+  {const ox=padL+(aw-XE*k)/2,oy=padT,y0=tA?UE:0,y1=tI?G.yi:XE,W=pieceWA(y0,y1,ox+y0*k,oy);
+    if(r.mode==="W"||G.t===0)out+=ang(W.X(y0)+1,W.Y(G.top(y0))+1,1,1)+ang(W.X(y1)-1,W.Y(G.top(y1))+1,-1,1);
+    if(tA){const M=piece(0,0,UE,ox,oy+EX);out+=ang(M.X(0)+1,M.Y(zl)-1,1,-1)}
+    if(tI&&XE<=BH){const M=piece(0,G.yi,XE,W.X(G.yi),oy+EX);out+=ang(M.X(XE)-1,M.Y(G.zr)-1,-1,-1)}else if(tI)piece(0,G.yi,XE,W.X(G.yi),oy+EX);
+    out+=hd(W.X(y0),W.X(y1),oy-12,"","var(--mut)")+T((W.X(y0)+W.X(y1))/2,oy-17,"WA "+de((y1-y0)*ratio-(tA?WA_TEABZ:0)-(tI?WA_TEABZ:0),1))
+      +vd(W.X(y0)-12,W.Y(cut(y0)),W.Y(G.top(y0)),de(G.top(y0)-cut(y0),1),-1)+vd(W.X(y1)+12,W.Y(cut(y1)),W.Y(G.top(y1)),de(G.top(y1)-cut(y1),1),1)}
+  /* unten: TEs einzeln, bemaßt, mit Gefällepfeil */
+  {const oyT=padT+hTop+gapY-(ztop-zTE)*k,wA=tA?UE*k:0,wI=tI?(XE-G.yi)*k:0,x0=padL+(aw-wA-wI-(tA&&tI?gapX:0))/2;
+    if(tA){const M=pieceTE(0,UE,x0,oyT,0),xa=M.X(0),xb=M.X(UE);
+      out+=vd(xa-12,M.Y(zl),M.Y(M.ct(0)),de(cut(0)-zl-WA_TEABZ,1),-1)+(Math.abs(cut(UE)-cut(0))>=1?vd(xb+12,M.Y(zl),M.Y(M.ct(UE)),de(cut(UE)-zl-WA_TEABZ,1),1):"")+hd(xa,xb,M.Y(zl)+14)+T((xa+xb)/2,M.Y(zl)+31,de(UE*ratio,1),"middle","var(--mut)")
+        +gef(xa-6,xb+10,M.Y(M.ct(0))-14)+T((xa+xb)/2,M.Y(zl)+50,"TE außen","middle","var(--mut)")}
+    if(tI){const xs=x0+(tA?wA+gapX:0),M=pieceTE(G.yi,XE,xs,oyT,1),xa=M.X(G.yi),xb=M.X(XE);
+      out+=vd(xb+12,M.Y(G.zr),M.Y(M.ct(XE)),de(cut(XE)-G.zr-WA_TEABZ,1),1)+(Math.abs(cut(XE)-cut(G.yi))>=1?vd(xa-12,M.Y(G.zr),M.Y(M.ct(G.yi)),de(cut(G.yi)-G.zr-WA_TEABZ,1),-1):"")+hd(xa,xb,M.Y(G.zr)+14)+T((xa+xb)/2,M.Y(G.zr)+31,de((XE-G.yi)*ratio,1),"middle","var(--mut)")
+        +gef(xa-6,xb+10,M.Y(M.ct(G.yi))-14)+T((xa+xb)/2,M.Y(G.zr)+50,"TE innen","middle","var(--mut)")}}
+  s.innerHTML=out;
+}
+const waAng=(cx,cy,sx,sy)=>{const f=n=>n.toFixed(1),r=11,p=4.2;return`<path d="M${f(cx+sx*r)} ${f(cy)}A${r} ${r} 0 0 ${sx*sy>0?1:0} ${f(cx)} ${f(cy+sy*r)}" stroke="var(--ink)" stroke-width="1.1" fill="none"/><circle cx="${f(cx+sx*p)}" cy="${f(cy+sy*p)}" r="1.4" fill="var(--ink)"/>`};
 function waSketch(r){
   const s=$("waSketch"),Wd=s.clientWidth||320,H=s.clientHeight||240,f=n=>n.toFixed(1),G=r.G,v=r.v,BH=G.bh,XE=G.xe;
   const padL=58,padR=58,padT=22,padB=36,aw=Wd-padL-padR,ah=H-padT-padB;
   const zl=r.ta?-v.ba:0,ztop=Math.max(G.top(0),G.top(XE)),zbot=Math.min(zl,G.zr,G.zc(BH)),k=Math.min(aw/XE,ah/(ztop-zbot));
   const ox=padL+(aw-XE*k)/2,oy=padT+(ah-(ztop-zbot)*k)/2,X=y=>ox+y*k,Y=z=>oy+(ztop-z)*k;
-  const rr=Math.min(WA_R*k,8),UE=waUE();
-  const fl=(yc,zb,sg,rev)=>{const P0=[yc,zb+WA_R],C=[yc,zb],P2=[yc+sg*WA_R,zb],a=rev?P2:P0,b=rev?P0:P2;
-    return`L${f(X(a[0]))} ${f(Y(a[1]))}Q${f(X(C[0]))} ${f(Y(C[1]))} ${f(X(b[0]))} ${f(Y(b[1]))}`};
-  const a0=[X(0),Y(G.top(0))],a1=[X(XE),Y(G.top(XE))],ux=(a1[0]-a0[0]),uy=(a1[1]-a0[1]),ul=Math.hypot(ux,uy),ex=ux/ul,ey=uy/ul;
-  /* Umriss: außen unten → außen oben → innen oben → innen unten (ggf. Spitze Innenblende → Innenkante) → Deckfläche (ggf. TE) */
-  const d=`M${f(X(0))} ${f(Y(zl))}V${f(a0[1]+rr)}Q${f(a0[0])} ${f(a0[1])} ${f(a0[0]+ex*rr)} ${f(a0[1]+ey*rr)}L${f(a1[0]-ex*rr)} ${f(a1[1]-ey*rr)}Q${f(a1[0])} ${f(a1[1])} ${f(a1[0])} ${f(a1[1]+rr)}`
-    +`V${f(Y(G.zr))}`+(r.ti?fl(G.yi,G.zr,1,true)+`V${f(Y(G.zc(G.yi)))}`:(r.iv?`L${f(X(BH))} ${f(Y(G.zc(BH)))}`:""))
-    +(r.ta?`L${f(X(UE))} ${f(Y(G.zc(UE)))}`+fl(UE,zl,-1,false)+`Z`:`Z`);
+  const rr=Math.min(WA_R*k,8),UE=waUE(),d=waOutline(r,X,Y,rr);
   const T=(x,y,t,a="middle",c="var(--ink)")=>`<text x="${f(x)}" y="${f(y)}" text-anchor="${a}" font-family="Barlow Condensed,sans-serif" font-weight="600" font-size="15" fill="${c}">${t}</text>`;
   const fold=`<line x1="${f(X(0))}" y1="${f(Y(G.top(0)-WA_LIP))}" x2="${f(X(XE))}" y2="${f(Y(G.top(XE)-WA_LIP))}" stroke="var(--mut)" stroke-width="1" stroke-dasharray="5 4"/>`;
   const ln=(y0,z0,y1,z1)=>`<line x1="${f(X(y0))}" y1="${f(Y(z0))}" x2="${f(X(y1))}" y2="${f(Y(z1))}" stroke="#2f7dea" stroke-width="1.4" stroke-dasharray="3 3"/>`;
@@ -1809,11 +1908,19 @@ function waSketch(r){
    +(r.ta?T(X(UE)+6,(Y(zl)+Y(G.zc(UE)))/2+5,de(G.zc(UE)-zl,1),"start","var(--mut)")+hd(X(0),X(UE),Y(zl)+14,"TE "+UE):"")
    +(r.ti?T(X(G.yi)-6,(Y(G.zr)+Y(G.zc(G.yi)))/2+5,de(G.zc(G.yi)-G.zr,1),"end","var(--mut)")+hd(X(G.yi),X(BH),Y(G.zr)+14,"TE "+UE):"")
    +(r.iv?hd(X(BH),X(XE),Y(G.zr)+(r.ti?46:14),de(G.ext,1)):"")
-   +T((X(y0b)+X(y1b))/2,(Y(G.zc((y0b+y1b)/2))+Y(G.top((y0b+y1b)/2)))/2+5,"Breite "+de(r.wb,1));
+   +T((X(y0b)+X(y1b))/2,(Y(G.zc((y0b+y1b)/2))+Y(G.top((y0b+y1b)/2)))/2+5,"Breite "+de(r.wb,1))
+   /* Winkligkeit (Viertelkreis mit Punkt) an den rechtwinkligen Ecken */
+   +(r.te?(r.mode==="W"||G.t===0?waAng(X(0)+1,Y(G.top(0))+1,1,1)+waAng(X(XE)-1,Y(G.top(XE))+1,-1,1):"")
+     +(r.ta||G.t===0?waAng(X(0)+1,Y(zl)-1,1,-1):"")
+     +(!r.iv&&(r.ti||G.t===0)?waAng(X(XE)-1,Y(G.zr)-1,-1,-1):""):"");
 }
 watchSize($("waSketch"),()=>{if(waLast&&(waLast.te||waLast.iv||waLast.mode==="W"))waSketch(waLast)});
+$("waPG").addEventListener("input",()=>{if($("waRes").classList.contains("show"))waRun()});
+$("waPW").addEventListener("click",()=>{const b=$("waPW");b.setAttribute("aria-checked",b.getAttribute("aria-checked")==="true"?"false":"true");if($("waRes").classList.contains("show"))waRun()});
+$("waPG").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();e.target.blur()}});
+watchSize($("waSketchT"),()=>{if(waLast&&waLast.te)waSketchT(waLast)});
 function waRun(){
-  if(waLose)return waRunL();
+  if(waLose){$("waResT").classList.remove("show");return waRunL()}
   const g=vnum("waG"),b=vnum("waB"),h=vnum("waH"),ba=vnum("waBa"),bi=vnum("waBi"),iv=waIv(),leer=k=>$(k).value.trim()==="";let e="";
   if(waMode==="W"&&!leer("waG")&&!(g>=0&&g<45))e="Gefälle zwischen 0 und 45° eingeben oder leer lassen.";
   else if(!(b>WA_ABZ))e="Breite eingeben.";
@@ -1821,21 +1928,25 @@ function waRun(){
   else if(!(h>WA_LIP))e="Höhe muss größer als "+WA_LIP+" mm sein.";
   else if((iv||teI())&&!(bi>0))e=iv?"Innenblende "+iv+"°: Innenblende eingeben.":"TE innen: Innenblende eingeben.";
   else if(teA()&&!(ba>0))e="Außenblende eingeben.";
-  $("waErr").textContent=e;waDraw();if(e){$("waRes").classList.remove("show");waLast=null;return}
-  const r=waCalc({g:waMode!=="W"||leer("waG")?0:g,b,h,ba:teA()?ba:100,bi:iv||teI()?bi:70,iv});waLast=r;
-  const W_=waMode==="W",sk=r.te||r.iv||W_,fs=r.te||r.iv?", Form siehe Skizze":"";
+  $("waErr").textContent=e;waDraw();if(e){$("waRes").classList.remove("show");$("waResT").classList.remove("show");waLast=null;return}
+  /* WA parallel mit TE: Gefälle aus dem Feld bei „WA durchlaufend“ – wirkt auf Skizze und Zuschnitt, Breite über 5° waagerecht gemessen (wie Waage) */
+  const pg=vnum("waPG"),pv=waMode!=="W"&&waTe&&pg>0&&pg<45,pw=waMode!=="W"&&waTe&&$("waPW").getAttribute("aria-checked")==="true";
+  const r=waCalc({g:pv?pg:(waMode!=="W"||leer("waG")?0:g),b,h,ba:teA()?ba:100,bi:iv||teI()?bi:70,iv,pv,mw:waMode==="W"||pw});waLast=r;
+  const W_=waMode==="W"||pw,sk=r.te||r.iv||W_,fs=r.te||r.iv?", Form siehe Skizze":"";
   if(W_){$("waZu").textContent=de(r.hm,1)+" × "+de(r.wt,1)+" mm";$("waZuS").textContent="höchste Stelle × Breite"+(r.wq?" waagerecht":" in Neigung")+fs}
-  else{$("waZu").textContent=de(r.wt,1)+" × "+de(r.hm,1)+" mm";$("waZuS").textContent=(r.iv?"Breite bis Spitze Innenblende × ":"Breite × ")+(r.te||r.iv?"höchste Stelle":"Höhe")+fs}
+  else{$("waZu").textContent=de(r.wt,1)+" × "+de(r.hm,1)+" mm";$("waZuS").textContent=(r.iv?"Breite bis Spitze Innenblende":"Breite")+(r.v.pv?(r.wq?" waagerecht":" in Neigung"):"")+" × "+(r.te||r.iv?"höchste Stelle":"Höhe")+fs}
   const an=W_&&!r.te&&!r.iv&&r.G.t>0;$("waAnRow").style.display=an?"":"none";
   if(an)$("waAn").textContent=de(r.hr-r.hl-BLATT,1)+" mm";
-  $("waFig").style.display=sk?"":"none";
+  $("waFig").style.display=sk?"":"none";$("waTtl").style.display=r.te?"":"none";
+  $("waPGw").style.display=r.te&&waMode!=="W"?"":"none";
   $("waRes").classList.add("show");if(sk)waSketch(r);
+  $("waResT").classList.toggle("show",!!r.te);if(r.te)waSketchT(r);
 }
-const waDef=()=>{WAF.forEach(k=>$(k).value="");$("waH").value="70";$("waTb").value="40"};
+const waDef=()=>{WAF.forEach(k=>$(k).value="");$("waH").value="70";$("waTb").value="40";$("waPG").value="";$("waPW").setAttribute("aria-checked","false")};
 waDef();waIvSync();WAF.forEach(k=>$(k).addEventListener("input",waDraw));
 WAF.forEach((k,i)=>$(k).addEventListener("keydown",e=>{if(e.key==="Enter"){const nx=WAF.slice(i+1).find(n=>$(n).offsetParent);if(nx){e.preventDefault();$(nx).focus()}}}));
 $("waArt").addEventListener("click",()=>{waLose=!waLose;$("waArt").setAttribute("aria-checked",waLose?"false":"true");
-  ["waRes","waResL"].forEach(k=>$(k).classList.remove("show"));$("waErr").textContent="";waLast=null;if(waLose)ivSet($("waCv"),0);waIvSync();waDraw()});
+  ["waRes","waResL","waResT"].forEach(k=>$(k).classList.remove("show"));$("waErr").textContent="";waLast=null;if(waLose)ivSet($("waCv"),0);waIvSync();waDraw()});
 $("waMod").addEventListener("click",e=>{const bt=e.target.closest("button");if(!bt)return;
   Array.prototype.forEach.call($("waMod").querySelectorAll("button"),x=>x.setAttribute("aria-pressed",x===bt?"true":"false"));
   waMode=bt.dataset.v;waIvSync();waDraw();if($("waRes").classList.contains("show")||$("waResL").classList.contains("show"))waRun()});
@@ -1847,7 +1958,7 @@ $("waSe").addEventListener("click",e=>{const bt=e.target.closest("button");if(!b
   $("waSe").querySelector('[data-v="A"]').setAttribute("aria-pressed",waTeA?"true":"false");$("waSe").querySelector('[data-v="I"]').setAttribute("aria-pressed",waTeI?"true":"false");
   waIvSync();waDraw();if($("waRes").classList.contains("show")||$("waResL").classList.contains("show"))waRun()});
 $("waForm").addEventListener("submit",e=>{e.preventDefault();if(document.activeElement)document.activeElement.blur();waRun();const rc=waLose?$("waResL"):$("waRes");if(rc.classList.contains("show"))rc.scrollIntoView({behavior:"smooth",block:"start"})});
-$("waClear").addEventListener("click",()=>{waDef();$("waRes").classList.remove("show");$("waResL").classList.remove("show");$("waErr").textContent="";waLast=null;waDraw();$("waG").focus()});
+$("waClear").addEventListener("click",()=>{waDef();$("waRes").classList.remove("show");$("waResT").classList.remove("show");$("waResL").classList.remove("show");$("waErr").textContent="";waLast=null;waDraw();$("waG").focus()});
 function route(){
   const c=CALCS.find(c=>c.id===location.hash.slice(1));
   document.body.classList.toggle("calc",!!c);
