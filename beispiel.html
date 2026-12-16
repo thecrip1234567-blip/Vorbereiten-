@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1c1f22">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Beispiel</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#eceeef;--panel:#fff;--panel2:#f4f5f6;--ink:#15181b;--mut:#59626a;--line:#d3d8dc;--acc:#f2c200;--accink:#15181b;--alu:#c9cfd4;--ok:#1f8a4c}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#16191c;--panel:#22262a;--panel2:#1b1e21;--ink:#eef1f3;--mut:#9aa5ae;--line:#3a4148;--alu:#5b646c;--ok:#4cc27f}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#16191c;--panel:#22262a;--panel2:#1b1e21;--ink:#eef1f3;--mut:#9aa5ae;--line:#3a4148;--alu:#5b646c;--ok:#4cc27f}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+h1,h2,h3,.n,button{font-family:"Barlow Condensed",Barlow,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0}h1{font-size:32px;line-height:1.05}h2{font-size:25px;line-height:1.1}h3{font-size:20px;line-height:1.15}
+button{font-weight:700;font-size:18px;color:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);padding:8px 16px}
+button:disabled{opacity:.45;cursor:default}button:focus-visible{outline:3px solid #f2c200;outline-offset:2px}
+button.y{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+main{max-width:1040px;margin:auto;padding:calc(14px + env(safe-area-inset-top)) 16px 90px}
+.m{color:var(--mut);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+header{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.back{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:22px;text-decoration:none}
+header img{width:44px;height:44px;padding:4px;border-radius:11px;background:#1c1c1e;object-fit:contain}
+.demo{font-size:14px;color:var(--mut);margin-bottom:12px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:var(--panel);border:1px solid var(--line);border-radius:16px;margin-bottom:20px}
+.tabs button{border:0;background:none;min-height:54px;font-size:21px;line-height:1.05;padding:6px}
+.tabs button[aria-selected=true]{background:var(--acc);color:var(--accink)}
+.tabs small{display:block;font:500 13px Barlow,sans-serif}
+</style>
+<header><a class="back" href="./index.html" aria-label="Zurück zur Übersicht">‹</a><img src="logo.png" alt="AluMa"><h1>Beispiel</h1></header>
+<p class="demo">Musterberechnung: Längen von 407, 413 und 450 nach Zettel, alles andere erfunden. Nicht zum Fertigen verwenden.</p>
+<div class="tabs" role="tablist">
+  <button role="tab" id="tS" aria-controls="pS">Tafelschere<small id="cS"></small></button>
+  <button role="tab" id="tF" aria-controls="pF">Formatkreissäge<small id="cF"></small></button>
+</div>
+<style>
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-bottom:12px}
+section>h2{margin:24px 0 10px}
+.ck{flex:none;width:46px;height:46px;min-height:0;padding:0;border:2px solid var(--mut);border-radius:12px;background:var(--panel2);font-size:26px;line-height:1;color:transparent}
+.ck[aria-checked=true]{background:var(--ok);border-color:var(--ok);color:var(--panel)}
+.r{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.r>div{flex:1}.r:first-of-type{border-top:0}
+.dot{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-1px;margin-right:7px}
+.r b,.n{font-family:"Barlow Condensed",sans-serif;font-size:20px;font-weight:700}
+.fm{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.fm button[aria-pressed=true]{border:2px solid var(--acc);background:#f2c20026}
+.fm button[aria-pressed=false]{color:var(--mut);text-decoration:line-through}
+.kopf{font:700 24px/1.2 "Barlow Condensed",sans-serif;margin-bottom:12px}.sc{overflow-x:auto}
+.zl td,.zl td:first-child{border:0;border-left:1.5px solid var(--line);padding:6px 12px;text-align:left;vertical-align:top;min-width:104px}.zl td:first-child{border-left:0;padding-left:2px}
+.zl td .m{display:block;white-space:nowrap;font:400 13px Barlow,sans-serif}.zl .k b{display:inline-block;border:2px solid var(--ink);border-radius:4px;padding:2px 12px;font:700 26px/1.2 "Barlow Condensed",sans-serif;margin-bottom:4px}
+.zl .z td{font:700 22px/1.2 "Barlow Condensed",sans-serif;padding-bottom:14px}.zl .l td{font:600 21px/1.6 "Barlow Condensed",sans-serif;padding-bottom:14px}.zl i{font-style:normal;display:inline-block;min-width:32px;text-align:right}
+.zl .su td{border-top:3px solid var(--ink);font:700 25px/1.35 "Barlow Condensed",sans-serif;padding:10px 12px 14px}.zl .su td:first-child{padding-left:2px}.li{display:flex;align-items:flex-start;gap:8px;width:100%;min-height:36px;padding:3px 4px;margin:0;border:0;border-radius:6px;background:none;font:inherit;text-align:left;white-space:nowrap}.li:disabled{opacity:1}
+.li small{display:block;font:400 13px/1.3 Barlow,sans-serif;color:var(--mut);white-space:normal}.li.hl{background:#f2c20033}
+.bx{flex:none;width:20px;height:20px;margin-top:.28em;border:1.5px solid var(--mut);border-radius:5px;font:700 15px/17px Barlow,sans-serif;text-align:center;color:transparent}.li[aria-checked=true]{color:var(--mut);background:var(--line)}.li[aria-checked=true] .bx{background:var(--mut);color:var(--panel)}.li:disabled .bx{visibility:hidden}.ar{margin-top:10px}
+.gs{display:flex;align-items:center;gap:10px}.zl .hd .kopf{margin:0;font-size:28px}.fest{border:2px solid var(--ok)}
+.tf{border-top:1px solid var(--line);padding-top:12px;margin-top:4px}.tf b{display:block;font:700 24px/1.2 "Barlow Condensed",sans-serif}
+.stp{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.stp b{flex:1;font:700 22px/1.2 "Barlow Condensed",sans-serif}.stp button{width:52px;min-height:48px;font-size:26px;padding:0}.stp output{min-width:64px;text-align:center;font:700 22px "Barlow Condensed",sans-serif}
+.ent{border:0;background:none;padding:0;font:500 14px Barlow,sans-serif;color:var(--mut);text-decoration:underline;min-height:44px}
+.zl td div{white-space:nowrap}
+@media(max-width:600px){.zl td,.zl td:first-child{min-width:96px;padding-left:7px;padding-right:7px}.zl td:first-child{padding-left:0}.zl i{min-width:20px}.zl .l td{font-size:17px}.zl .su td{font-size:18px}.li{gap:5px;padding:3px 0}.bx{width:18px;height:18px;line-height:15px}.zl td .m{font-size:12px}}
+.sum{display:flex;flex-wrap:wrap;gap:6px 26px;margin-bottom:12px}.sum span{font-size:14px;color:var(--mut)}.sum b{display:block;font:700 34px/1 "Barlow Condensed",sans-serif;color:var(--ink)}
+.sheets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}.sheets .card{margin:0}
+.done{opacity:.5}
+.tafel{position:relative;width:100%;border:2px solid var(--ink);background:repeating-linear-gradient(135deg,transparent 0 7px,var(--line) 7px 8px);margin:0 0 8px}
+.lane{position:absolute;left:0;right:0;display:flex;border-bottom:1.5px solid var(--panel)}
+.st{color:#fff;font:700 16px/1.05 "Barlow Condensed",sans-serif;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 8px;overflow:hidden;white-space:nowrap;border-right:1.5px solid var(--panel)}
+.st.k{justify-content:center;padding:0 2px}
+table{width:100%;border-collapse:collapse}th{font-weight:500;font-size:14px;color:var(--mut);text-align:right;padding:0 0 6px 6px;vertical-align:bottom}th:first-child,td:first-child{text-align:left;padding-left:0}
+td{border-top:1px solid var(--line);padding:10px 0 10px 6px;text-align:right}
+</style>
+<section id="pS" role="tabpanel" aria-labelledby="tS"></section>
+<style>
+.au{width:100%;display:flex;align-items:center;gap:12px;border:0;background:none;padding:0;text-align:left;min-height:48px}.au>span:first-child{flex:1}
+.au i{font-style:normal;font-size:24px;color:var(--mut);transition:transform .2s}.au[aria-expanded=true] i{transform:rotate(90deg)}
+.au b{font-size:24px;display:block;line-height:1.1}
+.wait{opacity:.6;border-style:dashed}
+.sl{margin:16px 0 12px}.sl div{padding:9px 0;border-top:1px solid var(--line)}.sl b{margin-right:8px;font:700 28px/1.2 "Barlow Condensed",sans-serif}.sl .rest{background:var(--line);color:var(--mut);margin:0 -8px;padding-left:8px;padding-right:8px}.sl i{font-style:normal;color:var(--mut);margin-right:4px}.sl span{font-size:16px;color:var(--mut);white-space:nowrap}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+</style>
+<section id="pF" role="tabpanel" aria-labelledby="tF"></section>
+<p style="margin-top:28px"><button id="reset">Beispiel zurücksetzen</button></p>
+</main>
+<style>
+#ov{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}#ov.on{display:flex}
+#big{background:var(--panel);border-radius:18px;padding:18px;width:100%;max-width:620px;max-height:92vh;overflow:auto}
+#big .b{display:flex;gap:10px;margin-top:16px}#big .b button{flex:1;min-height:52px}
+#toast{position:fixed;left:16px;right:16px;bottom:16px;max-width:560px;margin:auto;background:#15181b;color:#fff;border:1px solid #4a525a;border-radius:14px;padding:10px 10px 10px 16px;display:none;align-items:center;justify-content:space-between;gap:12px;z-index:8}#toast.on{display:flex}#toast button{background:var(--acc);color:#15181b;border:0}
+</style>
+<div id="ov"><div id="big" role="dialog" aria-modal="true" tabindex="-1"></div></div>
+<div id="toast" role="status"><span></span><button>Rückgängig</button></div>
+<script>
+(function(){
+"use strict";
+/* ---------- Beispieldaten (im echten Betrieb aus dem QR-Code) ---------- */
+var P=function(b,ab,ib,g,f){return{b:b,ab:ab,ib:ib,g:g,f:f,s:2}},N=function(n){return"O26/"+("00000"+n).slice(-6)};
+/* z = Zuschnittsbreite. 407, 413 und 450: Längen vom Zettel des Nutzers, Profile und Formteile erfunden */
+var DATA=[
+ {id:N(398),z:455,p:P(250,100,70,5,"RAL 7016"),ganz:3,pass:[[1800,1]],form:[{pos:2,t:"AE",n:1,w:90,l:[600,500]},{pos:4,t:"VB",n:2}]},
+ {id:N(407),z:500,p:P(295,100,70,5,"RAL 7016"),ganz:8,pass:[[2800,1],[2400,2]],form:[{pos:1,t:"AE",n:4,w:90,l:[745,745]},{pos:2,t:"VB",n:2}]},
+ {id:N(413),z:600,p:P(395,100,70,3,"RAL 7016"),ganz:6,pass:[[2700,1],[900,1],[850,1],[450,1]],form:[{pos:1,t:"IE",n:2,w:90,l:[745,745]}]},
+ {id:N(450),z:500,p:P(295,100,70,2,"RAL 7016"),ganz:10,pass:[[2400,3],[600,2]],form:[{pos:1,t:"AE",n:1,w:135,l:[745,745]},{pos:2,t:"WA",n:1,l:[600],h:70}]},
+ {id:N(452),z:375,p:P(200,80,60,5,"RAL 7016"),ganz:3,pass:[[1650,1],[900,1]],form:[{pos:3,t:"AE",n:1,w:90,l:[500,500]}]},
+ {id:N(458),z:400,p:P(200,90,75,5,"RAL 7016"),ganz:1,pass:[[2000,1],[700,1]],form:[]},
+ {id:N(455),z:505,p:P(300,100,70,5,"blank"),ganz:4,pass:[[2200,1]],form:[{pos:2,t:"VB",n:2}]}
+];
+var COL={};["#59626a","#1d63d1","#b3361f","#17785a","#7a3fb0","#a3477f","#8a5a00"].forEach(function(c,i){COL[DATA[i].id]=c});
+var nr=function(i){return String(+i.split("/")[1])};
+var TYP={AE:"Außenecke",IE:"Innenecke",VB:"Vorboden",WA:"Wandanschluss geschweißt"};
+var BLATT=4.6,LANG=3000,MIND=2500,FORM=[1250,1500,1600],R=Math.PI/180;
+var $=function(i){return document.getElementById(i)},by=function(i){return DATA.filter(function(o){return o.id===i})[0]};
+var mm=function(x){return String(Math.ceil(x-.5-1e-9))},dg=function(x){return x.toFixed(2).replace(".",",")+"°"};
+/* ---------- Schritt 1: Stücke je Auftrag auf 3-m-Längen ---------- */
+function pieces(o){var a=[];
+  o.pass.forEach(function(x){for(var i=0;i<x[1];i++)a.push({l:x[0]})});
+  o.form.forEach(function(f){(f.l||[]).forEach(function(l){for(var i=0;i<f.n;i++)a.push({l:l,pos:1})})});
+  return a}
+var S=function(b){return b.reduce(function(s,x){return s+x.l},0)};
+/* Toleranz: Stücke samt Sägeschnitten dürfen bis 15 mm über 3000 liegen, aber nur, wenn es nicht ohne Toleranz gleich gut geht */
+var TOL=15,fehl=function(b){return Math.max(0,S(b)+BLATT*(b.length-1)-LANG)};
+var passt=function(b,x,t){return fehl(b.concat([x]))<=t+1e-6};
+/* Zuschnittslänge: Stücke + Sägeschnitte dazwischen, Zugabe auf volle 10 mm aufgerundet (900+850+450 -> 2210) */
+var zl=function(b){return S(b)+Math.ceil(BLATT*(b.length-1)/10-1e-9)*10};
+var grp=function(a){var m={},o=[];a.forEach(function(x){var k=sig([x]);if(m[k])m[k].n++;else o.push(m[k]={l:x.l,pos:x.pos,n:1})});return o.sort(function(a,b){return b.l-a.l})};
+var sig=function(b){return b.map(function(x){return x.l+(x.pos?"*":"")}).join(" – ")};
+/* Länge, die geschnitten und gekantet wird */
+var bl=function(b){return b.length<2?S(b):zl(b)>=MIND?LANG:zl(b)};
+function pack(o,rest){
+  var ganz=o.ganz,ps=pieces(o).sort(function(a,b){return b.l-a.l||(a.pos||0)-(b.pos||0)}),best=null,bc=Infinity,seed=7;
+  (rest||[]).forEach(function(b){b.forEach(function(x){if(x.l===LANG&&b.length<2&&ganz){ganz--;return}
+    for(var i=0;i<ps.length;i++)if(sig([ps[i]])===sig([x])){ps.splice(i,1);return}})});
+  var rnd=function(){seed=(seed*16807)%2147483647;return seed/2147483647};
+  for(var t=0;t<400;t++){ /* feste Startzahl: jedes Gerät kommt auf dieselbe Aufteilung */
+    var q=ps.slice(),bins=[];
+    if(t)for(var i=q.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1)),h=q[i];q[i]=q[j];q[j]=h}
+    q.forEach(function(x){var z=null;bins.forEach(function(b){if(passt(b,x,t%2?0:TOL)&&(!z||S(b)>S(z)))z=b});if(z)z.push(x);else bins.push([x])});
+    /* möglichst wenige Längen, und jede zuerst so voll wie möglich */
+    var c=0;bins.forEach(function(b){var v=Math.min(S(b),LANG);c+=1e10+2e4*fehl(b)-v*v});
+    if(c<bc-1e-6){bc=c;best=bins}
+  }
+  var voll=[],kurz=[];
+  (best||[]).forEach(function(b){b.sort(function(a,c){return c.l-a.l||(a.pos||0)-(c.pos||0)});if(zl(b)>=MIND)voll.push(b);else kurz.push({l:zl(b),b:b})});
+  voll.sort(function(a,b){return S(b)-S(a)});kurz.sort(function(a,b){return b.l-a.l});
+  return{voll:voll,kurz:kurz,ganz:ganz,drei:ganz+voll.length}}
+var PM={},rs=function(id){return Z.rest[id]||[]},pk=function(id){var k=id+rs(id).map(sig).join("|");return PM[k]=PM[k]||pack(by(id),rs(id))};
+
+/* ---------- Schritt 2: Streifen einer Kombination auf Tafeln ----------
+   kleinster Tafelverbrauch; Reste ab 500 mm Breite sind wieder brauchbar und zählen halb gut, schmalere sind Verschnitt.
+   Bei Gleichstand: Rest möglichst groß an einem Stück, dann möglichst wenige verschiedene Formate */
+var NUTZ=500,preis=function(F,rest){return(F-(rest>=NUTZ?rest/2:0))*1e9-rest*rest};
+var TM={};
+function plan(ids,fmts){
+  var key=ids.map(function(i){return i+rs(i).map(sig).join("|")}).join(";")+fmts.join();
+  if(TM[key])return TM[key];
+  var g={},out=[],fehlt=[],kosten=0;
+  ids.forEach(function(id){var o=by(id),k=mat(o),w=o.z,q=g[k]=g[k]||{};q=q[w]=q[w]||{l:[],k:[]};
+    for(var i=0;i<pk(id).drei;i++)q.l.push([{id:id,l:LANG}]);
+    pk(id).kurz.forEach(function(x){q.k.push({id:id,l:x.l})})});
+  Object.keys(g).forEach(function(k){
+    var ws=Object.keys(g[k]).map(Number).sort(function(a,b){return b-a}),lanes={},mx=Math.max.apply(0,fmts);
+    ws.forEach(function(w){var q=g[k][w],ks=[];
+      q.k.sort(function(a,b){return b.l-a.l}).forEach(function(x){var z=ks.filter(function(b){return S(b)+x.l<=LANG})[0];if(z)z.push(x);else ks.push([x])});
+      lanes[w]=q.l.concat(ks)});
+    ws=ws.filter(function(w){if(w<=mx)return true;fehlt.push(w);return false});
+    function suche(f){var memo={};
+      function rek(c){var ky=c.join();if(memo[ky])return memo[ky];
+        var i0=-1;c.some(function(n,i){if(n){i0=i;return true}});if(i0<0)return memo[ky]={a:0,s:[]};
+        var b={a:Infinity,s:[]};
+        f.forEach(function(F){if(ws[i0]>F)return;
+          (function nimm(i,rest,pt){
+            if(i===ws.length){
+              for(var j=0;j<ws.length;j++)if(rest<NUTZ&&c[j]>pt[j]&&ws[j]<=rest)return;
+              var r=rek(c.map(function(n,j){return n-pt[j]})),a=preis(F,rest)+r.a;if(a<b.a)b={a:a,s:[{F:F,pt:pt.slice()}].concat(r.s)};return}
+            for(var n=Math.min(c[i],Math.floor(rest/ws[i]));n>=(i===i0?1:0);n--){pt[i]=n;nimm(i+1,rest-n*ws[i],pt)}pt[i]=0;
+          })(0,F,ws.map(function(){return 0}))});
+        return memo[ky]=b}
+      return rek(ws.map(function(w){return lanes[w].length}))}
+    var r=null;
+    for(var m=1;m<1<<fmts.length;m++){var f=fmts.filter(function(x,i){return m>>i&1}),e=suche(f);e.c=f.length;if(!r||e.a<r.a||e.a===r.a&&e.c<r.c)r=e}
+    kosten+=r.a;
+    var pos=ws.map(function(){return 0}),mm={};
+    r.s.forEach(function(t){var ls=[];ws.forEach(function(w,i){for(var n=0;n<t.pt[i];n++)ls.push({w:w,st:lanes[w][pos[i]++]})});
+      ls.sort(function(a,b){return S(b.st)-S(a.st)});
+      var sg=t.F+JSON.stringify(ls);if(mm[sg])mm[sg].n++;else out.push(mm[sg]={F:t.F,mat:k,n:1,ls:ls})})});
+  return TM[key]={t:out,fehlt:fehlt,k:kosten}}
+var mat=function(o){return o.p.s+" mm "+o.p.f};
+var anz=function(p){return p.t.reduce(function(s,t){return s+t.n},0)};
+
+/* ---------- Schritt 3: Aufträge kombinieren ----------
+   1. immer die besten Zweier
+   2. ein übriger Auftrag C kommt zu einem Zweier A + B dazu, wenn A mehr 3-m-Längen hat als B, dieser Überschuss
+      höchstens 5 Längen von C abweicht und zusammen weniger verbraucht wird
+   3. sonst bleibt er allein, oder die drei kleinsten werden zusammengelegt, wenn das spart */
+var PLUS=5,EPS=1e9;
+function ueber(a,b,c){var d=pk(a).drei-pk(b).drei;return d>0&&pk(c).drei>0&&Math.abs(d-pk(c).drei)<=PLUS}
+function gruppen(ids,fm){
+  var out=[],nach={},memo={},K=function(g){return plan(g,fm).k},ohne=function(l,w){return l.filter(function(x){return!has(w,x)})};
+  var sum=function(g){return g.reduce(function(s,x){return s+K(x)},0)};
+  function paare(l){
+    if(!l.length)return{k:0,g:[]};
+    var ky=l.join();if(memo[ky])return memo[ky];
+    var b={k:Infinity,g:[]},a=l[0];
+    l.slice(1).forEach(function(x){var e=K([a,x]),z=paare(ohne(l,[a,x]));
+      if(e+z.k<b.k)b={k:e+z.k,g:[[a,x]].concat(z.g)}});
+    return memo[ky]=b}
+  /* Zweier ohne Ersparnis auflösen, übrige Aufträge wo möglich ergänzen */
+  function fertig(g){
+    var zw=[],ei=[];
+    g.forEach(function(x){if(x.length===2&&K(x)>K([x[0]])+K([x[1]])-EPS){ei.push([x[0]],[x[1]])}else if(x.length<2)ei.push(x);else zw.push(x)});
+    for(;;){var best=null;
+      ei.forEach(function(e){zw.forEach(function(z){if(z.length!==2)return;
+        [[z[0],z[1]],[z[1],z[0]]].forEach(function(o){if(!ueber(o[0],o[1],e[0]))return;
+          var n=[o[0],o[1],e[0]],sp=K(z)+K(e)-K(n);if(sp>EPS&&(!best||sp>best.sp))best={sp:sp,z:z,e:e,n:n}})})});
+      if(!best)break;
+      zw[zw.indexOf(best.z)]=best.n;ei.splice(ei.indexOf(best.e),1)}
+    return zw.concat(ei)}
+  ids.forEach(function(i){var k=mat(by(i));(nach[k]=nach[k]||[]).push(i)});
+  Object.keys(nach).forEach(function(k){
+    var l=nach[k],kand=[];
+    if(l.length%2===0)kand.push(fertig(paare(l).g));
+    else{
+      l.forEach(function(c){kand.push(fertig(paare(ohne(l,[c])).g.concat([[c]])))});
+      if(l.length>2){var kl=l.slice().sort(function(a,b){return K([a])-K([b])}).slice(0,3);kand.push([kl].concat(fertig(paare(ohne(l,kl)).g)))}}
+    var b=null;kand.forEach(function(g){var e=sum(g);if(!b||e<b.k-EPS)b={k:e,g:g}});
+    out=out.concat(b.g)});
+  return out}
+
+/* ---------- Zustand ---------- */
+var KEY="aluma-auftraege-v6",NEU=function(){return{tab:"S",da:[N(407),N(413),N(450),N(452)],fest:[],rest:{},auftaf:[],fm:FORM.slice(),kant:[N(398)],weg:[],auf:N(398)}},Z;
+try{Z=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!Z||!Z.da)Z=NEU();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(Z))}catch(e){}}
+var has=function(a,x){return a.indexOf(x)>=0},tog=function(a,x){var i=a.indexOf(x);if(i<0)a.push(x);else a.splice(i,1)};
+var ck=function(on,act,v,lab,dis){return'<button class="ck" role="checkbox" aria-checked="'+!!on+'" data-a="'+act+'" data-v="'+v+'" aria-label="'+lab+'"'+(dis?" disabled":"")+">✓</button>"};
+var prof=function(p){return"Breite "+p.b+", Blenden "+p.ab+"/"+p.ib+", Gefälle "+p.g+"°, "+p.s+" mm "+p.f};
+var dot=function(id){return'<span class="dot" style="background:'+COL[id]+'"></span>'};
+/* Zeilen der Säge: gleiche Längen zusammengefasst, größtes Stück zuerst */
+function zeilen(o){var m={},a=[],k=pk(o.id),add=function(b,L,re){var t=re+sig(b);if(m[t])m[t].n++;else a.push(m[t]={n:1,b:b,L:L,re:re})};
+  k.voll.forEach(function(b){add(b,LANG,"")});k.kurz.forEach(function(x){add(x.b,x.l,"")});rs(o.id).forEach(function(b){add(b,bl(b),"R")});
+  return a.sort(function(x,y){return(x.re?1:0)-(y.re?1:0)||y.b[0].l-x.b[0].l})}
+
+var inRest=function(id,k){return rs(id).reduce(function(n,b){return n+b.filter(function(x){return sig([x])===k}).length},0)};
+var li=function(a,v,txt,on,sub,dis,c){return'<button class="li'+(c||"")+'" role="checkbox" data-a="'+a+'" data-v="'+v+'" aria-checked="'+on+'"'+(dis?" disabled":"")+'><span class="bx">✓</span><span>'+txt+(sub?'<small>'+sub+"</small>":"")+"</span></button>"};
+/* gleiche Längen in einer Zeile */
+function bins(a,id,act,on,dis){var m={},o=[];a.forEach(function(b){var k=sig(b);if(m[k])m[k].n++;else o.push(m[k]={b:b,k:k,n:1})});
+  return o.map(function(x){var e=x.b.length<2;return li(act,id+"|"+x.k,x.n+" × "+bl(x.b)+(e&&x.b[0].pos?"*":""),on,e?"":x.k.replace(/ – /g," + "),dis)}).join("")}
+function kombi(g,fest){
+  var plus=g.length===3&&ueber(g[0],g[1],g[2])?nr(g[2])+" ist ergänzt, weil "+nr(g[0])+" mehr 3-Meter-Längen braucht als "+nr(g[1])+".":"";
+  var fm=fest?fest.fm:Z.fm,p=plan(g,fm),n={},rw=0,rs2="",zu=!!fest;
+  p.t.forEach(function(t){n[t.F]=(n[t.F]||0)+t.n;var w=t.F-t.ls.reduce(function(s,l){return s+l.w},0);if(w>rw){rw=w;rs2=w+" × "+LANG}});
+  var z=function(c,f){return'<tr class="'+c+'">'+g.map(function(i){return"<td>"+f(by(i),i)+"</td>"}).join("")+"</tr>"};
+  var h='<div class="card zl'+(fest?" fest":"")+'"><div class="hd"><p class="kopf">'+g.map(nr).join(" + ")+'</p><div class="gs"><span class="m">geschnitten</span>'+ck(fest,"cut",g.join(","),"Kombination geschnitten")+'</div></div>'+(plus?'<p class="m" style="margin:-4px 0 12px">'+plus+"</p>":"")+'<div class="sc"><table>'
+    +z("k",function(o,i){return"<b>"+nr(i)+'</b><span class="m">'+i+"</span>"})
+    +z("z",function(o){return"Z: "+o.z+'<span class="m">'+mat(o)+"</span>"})
+    +z("l",function(o,i){return grp(pieces(o).concat(Array(o.ganz).fill({l:LANG}))).map(function(x){var k=sig([x]),r=inRest(i,k);return li("rl",i+"|"+k,x.n+" × "+k,r>=x.n,r&&r<x.n?r+" aus Rest":"",zu)}).join("")})
+    +z("su",function(o,i){var k=pk(i);
+      return(k.drei?li("r3",i,k.drei+" × "+LANG,false,"",zu," hl"):"")+bins(k.kurz.map(function(x){return x.b}),i,"rk",false,zu)
+        +(k.drei||k.kurz.length?"":'<span class="m">nichts mehr zu schneiden</span>')
+        +(rs(i).length?'<p class="m ar">Aus Rest:</p>'+bins(rs(i),i,"ru",true,zu):"")})
+    +z("kt",function(o,i){return ck(has(Z.kant,i),"kant",i,i+" gekantet")+'<span class="m">gekantet</span>'+(zu?"":'<button class="ent" data-a="ent" data-v="'+i+'">Entfernen</button>')})
+    +"</table></div>";
+  if(p.fehlt.length)h+="<p>Zuschnittsbreite "+p.fehlt.join(", ")+" mm passt auf keine gewählte Tafel.</p>";
+  if(p.t.length){h+='<div class="tf"><b>'+Object.keys(n).map(function(F){return n[F]+" × Tafel "+F}).join(" + ")+'</b><span class="m">'+(rs2?(rw>=NUTZ?"brauchbarer Rest ":"nur Verschnitt, größter Streifen ")+rs2+" mm":"geht ohne Rest auf")+'</span></div><details data-g="'+g.join(",")+'"'+(has(Z.auftaf,g.join(","))?" open":"")+'><summary>Tafelaufteilung</summary><div class="sheets">'+p.t.map(function(t){var y=0,b=t.ls.map(function(l){var s='<div class="lane" style="top:'+y/t.F*100+"%;height:"+l.w/t.F*100+'%">'+l.st.map(function(x){var k=x.l<LANG;return'<div class="st'+(k?" k":"")+'" style="background:'+COL[x.id]+";width:"+x.l/30+'%">'+(k?"<span>"+nr(x.id)+": "+x.l+"</span>":"<span>"+nr(x.id)+"</span><span>"+l.w+"</span>")+"</div>"}).join("")+"</div>";y+=l.w;return s}).join("");
+    return"<div><h3>"+t.n+" × Tafel "+t.F+' × 3000</h3><div class="tafel" style="margin-top:6px;aspect-ratio:3000/'+t.F+'">'+b+'</div><div class="m">Rest '+(t.F-y)+" mm"+(t.n>1?" je Tafel":"")+"</div></div>"}).join("")+"</div></details>"}
+  if(g.every(function(i){return has(Z.kant,i)}))h+='<button class="y" data-a="fertig" data-v="'+g.join(",")+'" style="width:100%;min-height:56px;margin-top:12px">Kombination abschließen</button>';
+  return h+"</div>"}
+function schere(){
+  var h='<div class="hd"><h2>Zuschnittsliste</h2><button class="y" data-a="scan">QR-Code scannen</button></div>';
+  if(!Z.da.length)return h+'<div class="card">Kein Auftrag offen. Scanne den QR-Code auf einem Verlegeplan.</div>';
+  h+='<div class="fm" style="margin:0 0 14px"><span class="m">Tafeln auf Lager:</span>'+FORM.map(function(f){return'<button data-a="fm" data-v="'+f+'" aria-pressed="'+has(Z.fm,f)+'">'+f+"</button>"}).join("")+'</div><p class="m" style="margin-bottom:12px">Länge aus einem Rest geschnitten? Antippen, dann wird sie nicht mehr mitgerechnet.</p>';
+  var weg=[].concat.apply([],Z.fest.map(function(f){return f.ids}));
+  var off=Z.da.filter(function(i){return!has(weg,i)}),gk=off.slice().sort().join()+Z.fm.slice().sort().join();
+  if(Z.gk!==gk){Z.gr=gruppen(off,Z.fm);Z.gk=gk}
+  return h+Z.fest.map(function(f){return kombi(f.ids,f)}).join("")+Z.gr.map(function(g){return kombi(g)}).join("")}
+
+function auftrag(o){
+  var frei=has(Z.kant,o.id),auf=Z.auf===o.id&&frei,z=zeilen(o);
+  var h='<div class="card'+(frei?"":" wait")+'"><button class="au" data-a="auf" data-v="'+o.id+'" aria-expanded="'+auf+'"'+(frei?"":" disabled")+"><span><b>"+nr(o.id)+'</b><span class="m">'+o.id+(frei?"":" · noch nicht gekantet")+"</span></span><i>›</i></button>";
+  if(!auf)return h+"</div>";
+  h+='<div class="sl">'+z.map(function(q){var f=fehl(q.b),ein=q.b.length<2,nt=[];
+    if(q.re)nt.push("aus Rest");else if(q.L<LANG)nt.push("→ kürzeres Stück");if(f>0)nt.push("letztes Stück "+mm(f)+" mm kürzer");
+    return"<div"+(q.re?' class="rest"':"")+"><b>"+(ein||q.n>1?'<i>'+q.n+" ×</i> ":"")+q.b.map(function(x){return x.l+(x.pos?"*":"")}).join(" – ")+"</b>"+(nt.length?' <span>'+nt.join(", ")+"</span>":"")+"</div>"}).join("")+"</div>";
+  if(z.some(function(q){return q.b.some(function(x){return x.pos})}))h+='<p class="m" style="margin-bottom:14px">* Formteil, zum Schweißen. Ohne Stern: auf die Palette.</p>';
+  return h+'<button class="y" data-a="weg" data-v="'+o.id+'" style="width:100%;min-height:56px">Auftrag erledigt</button></div>'}
+function saegeL(){return DATA.filter(function(o){return(has(Z.da,o.id)||has(Z.kant,o.id))&&!has(Z.weg,o.id)})}
+function saege(){var l=saegeL().sort(function(a,b){return has(Z.kant,b.id)-has(Z.kant,a.id)}),h=l.map(auftrag).join("")||'<div class="card">Keine offenen Aufträge.</div>';
+  if(Z.weg.length)h+='<details class="card"><summary>Archiv: '+Z.weg.length+" erledigt</summary>"+Z.weg.map(function(i){return'<div class="r"><div><b>'+i+'</b></div><button data-a="holen" data-v="'+i+'">Zurückholen</button></div>'}).join("")+"</details>";
+  return h}
+function draw(){
+  var s=Z.tab==="S";$("tS").setAttribute("aria-selected",s);$("tF").setAttribute("aria-selected",!s);$("pS").hidden=!s;$("pF").hidden=s;
+  $("pS").innerHTML=schere();$("pF").innerHTML=saege();
+  $("cS").textContent=Z.da.filter(function(i){return!has(Z.kant,i)}).length+" zu schneiden";$("cF").textContent=saegeL().filter(function(o){return has(Z.kant,o.id)}).length+" bereit";save()}
+
+/* ---------- Bedienung ---------- */
+var tmr,undo,lastF;
+function toast(t,u){$("toast").firstChild.textContent=t;undo=u;$("toast").lastChild.style.display=u?"":"none";$("toast").classList.add("on");clearTimeout(tmr);tmr=setTimeout(function(){$("toast").classList.remove("on")},6000)}
+function zeig(h){lastF=document.activeElement;$("big").innerHTML=h;$("ov").classList.add("on");$("big").focus()}
+function zu(){$("ov").classList.remove("on");if(lastF&&lastF.focus)lastF.focus()}
+var ST;
+function stepper(id,r){ST={id:id,r:r};zeig("<h2>"+nr(id)+': Wie viele aus Resten?</h2><p class="m" style="margin:4px 0 12px">Diese Längen werden nicht mehr mitgerechnet.</p>'+r.map(function(x,i){var t=sig(x.b);return'<div class="stp"><b>'+t+'</b><button data-a="pm" data-v="'+i+'|-1" aria-label="'+t+' weniger">−</button><output id="so'+i+'">'+x.n+" / "+x.max+'</output><button data-a="pm" data-v="'+i+'|1" aria-label="'+t+' mehr">+</button></div>'}).join("")+'<div class="b"><button data-a="zu">Abbrechen</button><button class="y" data-a="sok">Übernehmen</button></div>')}
+function klick(e){var b=e.target.closest("[data-a]");if(!b||b.disabled)return;var a=b.dataset.a,v=b.dataset.v||"";
+  var q=v.split("|"),id=q[0],R_=id&&by(id)?(Z.rest[id]=Z.rest[id]||[]):null;
+  if(a==="ent"){var ix=Z.da.indexOf(v);Z.da.splice(ix,1);toast(v+" entfernt.",function(){Z.da.splice(ix,0,v);draw()})}
+  else if(a==="rl"){ /* einzelne Länge aus Rest */
+    var alle=pieces(by(id)).concat(Array(by(id).ganz).fill({l:LANG})).filter(function(x){return sig([x])===q[1]});
+    if(alle.length===1){var t=-1;R_.forEach(function(b,i){if(b.some(function(x){return sig([x])===q[1]}))t=i});if(t<0)R_.push([alle[0]]);else R_.splice(t,1)}
+    else{var ein=R_.filter(function(b){return sig(b)===q[1]}).length;return stepper(id,[{b:[alle[0]],n:ein,max:alle.length-inRest(id,q[1])+ein}])}}
+  else if(a==="rk"||a==="ru"){
+    var gl=function(b){return sig(b)===q[1]},ka=pk(id).kurz.map(function(x){return x.b}).filter(gl),ra=R_.filter(gl);
+    if((a==="rk"?ka:ra).length>1)return stepper(id,[{b:ka[0]||ra[0],n:ra.length,max:ra.length+ka.length}]);
+    if(a==="rk")R_.push(ka[0]);else R_.splice(R_.indexOf(ra[0]),1)}
+  else if(a==="r3"){var m3={},a3=[],ad=function(b,n){var k=sig(b);if(m3[k])m3[k].max+=n;else a3.push(m3[k]={b:b,max:n})};
+    if(pk(id).ganz)ad([{l:LANG}],pk(id).ganz);pk(id).voll.forEach(function(b){ad(b,1)});
+    a3.forEach(function(x){x.n=R_.filter(function(b){return sig(b)===sig(x.b)}).length;x.max+=x.n});return stepper(id,a3)}
+  else if(a==="pm"){var w_=ST.r[+id];w_.n=Math.max(0,Math.min(w_.max,w_.n+(+q[1])));$("so"+id).textContent=w_.n+" / "+w_.max;return}
+  else if(a==="sok"){var RR=Z.rest[ST.id];ST.r.forEach(function(x){var k=sig(x.b);RR=RR.filter(function(b){return sig(b)!==k});for(var i=0;i<x.n;i++)RR.push(x.b)});Z.rest[ST.id]=RR;zu()}
+  else if(a==="cut"){var ids=v.split(","),fi=Z.fest.map(function(f){return f.ids.join()}).indexOf(v);
+    if(fi<0)Z.fest.push({ids:ids,fm:Z.fm.slice()});else if(ids.some(function(i){return has(Z.kant,i)}))return toast("Erst „gekantet“ zurücknehmen.");else Z.fest.splice(fi,1)}
+  else if(a==="fm"){v=+v;if(Z.fm.length===1&&Z.fm[0]===v)return toast("Mindestens ein Format muss gewählt sein.");tog(Z.fm,v)}
+  else if(a==="kant"){if(has(Z.weg,v))return toast("Auftrag ist an der Säge schon erledigt.");tog(Z.kant,v);if(has(Z.kant,v)&&!Z.fest.some(function(f){return has(f.ids,v)}))Z.fest.push({ids:b.closest(".zl").querySelector("[data-a=cut]").dataset.v.split(","),fm:Z.fm.slice()});if(has(Z.kant,v))toast(v+" ist an der Säge freigegeben.")}
+  else if(a==="fertig"){Z.fest=Z.fest.filter(function(f){return f.ids.join()!==v});Z.da=Z.da.filter(function(i){return!has(v.split(","),i)});scrollTo(0,0)}
+  else if(a==="auf")Z.auf=Z.auf===v?"":v;
+  else if(a==="weg"){Z.weg.push(v);toast(v+" erledigt und archiviert.",function(){tog(Z.weg,v);draw()})}
+  else if(a==="holen")tog(Z.weg,v);
+  else if(a==="scan"){
+    var n=DATA.filter(function(x){return!has(Z.da,x.id)&&!has(Z.kant,x.id)})[0];if(!n)return toast("Alle Beispielaufträge sind schon gescannt.");
+    return zeig("<h2>Auftrag "+n.id+' erkannt</h2><p class="m">In der Vorschau wird das Scannen nur nachgestellt. Maße mit dem Plan vergleichen:</p><p style="margin:12px 0">Zuschnitt Z: '+n.z+", "+prof(n.p)+"</p><table><tbody>"
+      +"<tr><td>Ganze Länge 3000</td><td class=\"n\">"+n.ganz+" ×</td></tr>"+n.pass.map(function(x){return"<tr><td>Passstück "+x[0]+'</td><td class="n">'+x[1]+" ×</td></tr>"}).join("")+n.form.map(function(f){return"<tr><td>Pos. "+f.pos+": "+TYP[f.t]+(f.w?" "+f.w+"°":"")+'</td><td class="n">'+f.n+" ×</td></tr>"}).join("")
+      +'</tbody></table><div class="b"><button data-a="zu">Abbrechen</button><button class="y" data-a="ok" data-v="'+n.id+'">Maße stimmen</button></div>')}
+  else if(a==="ok"){Z.da.push(v);zu()}
+  else if(a==="zu")return zu();
+  draw();
+  var w=document.querySelector('[data-a="'+a+'"][data-v="'+v+'"]');if(w&&!w.disabled)w.focus({preventScroll:true})}
+$("pS").addEventListener("toggle",function(e){var g=e.target.dataset.g;if(g&&has(Z.auftaf,g)!==e.target.open){tog(Z.auftaf,g);save()}},true);
+["pS","pF","big"].forEach(function(i){$(i).addEventListener("click",klick)});
+$("ov").addEventListener("click",function(e){if(e.target===$("ov"))zu()});document.addEventListener("keydown",function(e){if(e.key==="Escape")zu()});
+$("toast").lastChild.addEventListener("click",function(){if(undo)undo();$("toast").classList.remove("on")});
+$("tS").addEventListener("click",function(){Z.tab="S";draw();scrollTo(0,0)});$("tF").addEventListener("click",function(){Z.tab="F";draw();scrollTo(0,0)});
+$("reset").addEventListener("click",function(){Z=NEU();draw();scrollTo(0,0)});
+draw();
+})();
+</script>
+</body>
+</html>
