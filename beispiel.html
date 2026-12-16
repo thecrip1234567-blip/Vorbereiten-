@@ -31,7 +31,9 @@ main{max-width:1040px;margin:auto;padding:calc(14px + env(safe-area-inset-top)) 
 header{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .back{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:22px;text-decoration:none}
 header img{width:44px;height:44px;padding:4px;border-radius:11px;background:#1c1c1e;object-fit:contain}
-#nrn{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}#nrn:empty{display:none}#nrn b{border:2px solid var(--ink);border-radius:4px;padding:2px 12px;font:700 26px/1.2 "Barlow Condensed",sans-serif}
+#nrn{margin:4px 0 12px}#nrn div{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;padding-left:72px;min-height:44px}#nrn span{position:absolute;left:0;top:12px;white-space:nowrap;font:700 20px/1 "Barlow Condensed",sans-serif;color:var(--mut)}#nrn:empty{display:none}#nrn button,.kn b{border:2px solid var(--ink);border-radius:4px;background:none;padding:2px 12px;font:700 26px/1.2 "Barlow Condensed",sans-serif}#nrn button{min-height:44px}#nrn button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+.st3{margin:22px 0 10px;font-size:24px}.bd{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px 28px;margin-top:12px}.bd h3{padding-bottom:6px;border-bottom:1px solid var(--line);margin-bottom:6px}.bd p{font-size:14px;color:var(--mut);margin-top:6px}.bd div div{font:600 21px/1.5 "Barlow Condensed",sans-serif}
+.kn{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:0;text-align:left;min-height:48px}.kn>span{flex:1;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:24px}.kn i{font-style:normal;font-size:24px;color:var(--mut);transition:transform .2s}.kn[aria-expanded=true] i{transform:rotate(90deg)}.kn[aria-expanded=true]{margin-bottom:14px}.card.solo{border:2px solid var(--acc)}
 .demo{font-size:14px;color:var(--mut);margin-bottom:12px}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:var(--panel);border:1px solid var(--line);border-radius:16px;margin-bottom:20px}
 .tabs button{border:0;background:none;min-height:54px;font-size:21px;line-height:1.05;padding:6px}
@@ -76,7 +78,10 @@ section>h2{margin:24px 0 10px}
 .tafel{position:relative;width:100%;border:2px solid var(--ink);background:repeating-linear-gradient(135deg,transparent 0 7px,var(--line) 7px 8px);margin:0 0 8px}
 .lane{position:absolute;left:0;right:0;display:flex;border-bottom:1.5px solid var(--panel)}
 .st{color:#fff;font:700 16px/1.05 "Barlow Condensed",sans-serif;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 8px;overflow:hidden;white-space:nowrap;border-right:1.5px solid var(--panel)}
-.st.k{justify-content:center;padding:0 2px}
+.st b{border:1.5px solid #fff;border-radius:3px;padding:1px 6px;font:700 17px/1.1 "Barlow Condensed",sans-serif}.st.q{position:relative;padding-bottom:13px}.st.k{justify-content:center;padding-left:2px;padding-right:2px}.st.k b{font-size:14px;padding:0 4px}
+.zl .st .dim{position:absolute;left:3px;right:3px;bottom:2px;display:flex;align-items:center;gap:4px;font:600 13px/12px "Barlow Condensed",sans-serif}
+.dim u{flex:1;position:relative;height:7px;text-decoration:none}.dim u::before{content:"";position:absolute;left:1px;right:1px;top:3px;height:1px;background:#fff}
+.dim u::after{content:"";position:absolute;top:0;border:3.5px solid transparent}.dim u:first-child::after{left:0;border-left:0;border-right:6px solid #fff}.dim u:last-child::after{right:0;border-right:0;border-left:6px solid #fff}
 table{width:100%;border-collapse:collapse}th{font-weight:500;font-size:14px;color:var(--mut);text-align:right;padding:0 0 6px 6px;vertical-align:bottom}th:first-child,td:first-child{text-align:left;padding-left:0}
 td{border-top:1px solid var(--line);padding:10px 0 10px 6px;text-align:right}
 </style>
@@ -96,7 +101,7 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weig
 #ov{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}#ov.on{display:flex}
 #big{background:var(--panel);border-radius:18px;padding:18px;width:100%;max-width:620px;max-height:92vh;overflow:auto}
 #big .b{display:flex;gap:10px;margin-top:16px}#big .b button{flex:1;min-height:52px}
-#toast{position:fixed;left:16px;right:16px;bottom:16px;max-width:560px;margin:auto;background:#15181b;color:#fff;border:1px solid #4a525a;border-radius:14px;padding:10px 10px 10px 16px;display:none;align-items:center;justify-content:space-between;gap:12px;z-index:8}#toast.on{display:flex}#toast button{background:var(--acc);color:#15181b;border:0}
+#toast{position:fixed;left:16px;right:16px;bottom:16px;max-width:560px;margin:auto;background:#15181b;color:#fff;border:1px solid #4a525a;border-radius:14px;padding:10px 10px 10px 16px;display:none;align-items:center;justify-content:space-between;gap:12px;z-index:8}#toast.on{display:flex}#toast button{flex:none;background:var(--acc);color:#15181b;border:0}
 </style>
 <div id="ov"><div id="big" role="dialog" aria-modal="true" tabindex="-1"></div></div>
 <div id="toast" role="status"><span></span><button>Rückgängig</button></div>
@@ -104,7 +109,7 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weig
 (function(){
 "use strict";
 /* ---------- Beispieldaten (im echten Betrieb aus dem QR-Code) ---------- */
-var P=function(b,ab,ib,g,f){return{b:b,ab:ab,ib:ib,g:g,f:f,s:2}},N=function(n){return"O26/"+("00000"+n).slice(-6)};
+var P=function(b,ab,ib,g,f,s){return{b:b,ab:ab,ib:ib,g:g,f:f,s:s||2}},N=function(n){return"O26/"+("00000"+n).slice(-6)};
 /* z = Zuschnittsbreite. 407, 413 und 450: Längen vom Zettel des Nutzers, Profile und Formteile erfunden */
 var DATA=[
  {id:N(398),z:455,p:P(250,100,70,5,"RAL 7016"),ganz:3,pass:[[1800,1]],form:[{pos:2,t:"AE",n:1,w:90,l:[600,500]},{pos:4,t:"VB",n:2}]},
@@ -113,9 +118,13 @@ var DATA=[
  {id:N(450),z:500,p:P(295,100,70,2,"RAL 7016"),ganz:10,pass:[[2400,3],[600,2]],form:[{pos:1,t:"AE",n:1,w:135,l:[745,745]},{pos:2,t:"WA",n:1,l:[600],h:70}]},
  {id:N(452),z:375,p:P(200,80,60,5,"RAL 7016"),ganz:3,pass:[[1650,1],[900,1]],form:[{pos:3,t:"AE",n:1,w:90,l:[500,500]}]},
  {id:N(458),z:400,p:P(200,90,75,5,"RAL 7016"),ganz:1,pass:[[2000,1],[700,1]],form:[]},
- {id:N(455),z:505,p:P(300,100,70,5,"blank"),ganz:4,pass:[[2200,1]],form:[{pos:2,t:"VB",n:2}]}
+ {id:N(455),z:505,p:P(300,100,70,5,"blank"),ganz:4,pass:[[2200,1]],form:[{pos:2,t:"VB",n:2}]},
+ {id:N(460),z:620,p:P(415,100,70,5,"RAL 7016",1.5),ganz:5,pass:[[1900,1],[1000,1]],form:[]},
+ {id:N(461),z:630,p:P(425,100,70,3,"RAL 7016",1.5),ganz:4,pass:[[2650,1]],form:[]},
+ {id:N(463),z:750,p:P(545,100,70,2,"RAL 7016",3),ganz:3,pass:[[1400,2]],form:[]},
+ {id:N(464),z:500,p:P(295,100,70,5,"RAL 7016",2.5),ganz:6,pass:[[2100,1]],form:[]}
 ];
-var COL={};["#59626a","#1d63d1","#b3361f","#17785a","#7a3fb0","#a3477f","#8a5a00"].forEach(function(c,i){COL[DATA[i].id]=c});
+var COL={};["#59626a","#1d63d1","#b3361f","#17785a","#7a3fb0","#a3477f","#8a5a00","#1d63d1","#b3361f","#17785a","#7a3fb0"].forEach(function(c,i){COL[DATA[i].id]=c});
 var nr=function(i){return String(+i.split("/")[1])};
 var TYP={AE:"Außenecke",IE:"Innenecke",VB:"Vorboden",WA:"Wandanschluss geschweißt"};
 var BLATT=4.6,LANG=3000,MIND=2500,FORM=[1250,1500,1600],R=Math.PI/180;
@@ -160,8 +169,8 @@ var PM={},rs=function(id){return Z.rest[id]||[]},pk=function(id){var k=id+rs(id)
    Bei Gleichstand: Rest möglichst groß an einem Stück, dann möglichst wenige verschiedene Formate */
 var NUTZ=500,preis=function(F,rest){return(F-(rest>=NUTZ?rest/2:0))*1e9-rest*rest};
 var TM={};
-function plan(ids,fmts){
-  var key=ids.map(function(i){return i+rs(i).map(sig).join("|")}).join(";")+fmts.join();
+function plan(ids,fmts,schnell){ /* schnell: nur Kosten fürs Kombinieren, gleiche Tafelfläche */
+  var key=ids.map(function(i){return i+rs(i).map(sig).join("|")}).join(";")+fmts.join()+(schnell?"s":"");
   if(TM[key])return TM[key];
   var g={},out=[],fehlt=[],kosten=0;
   ids.forEach(function(id){var o=by(id),k=mat(o),w=o.z,q=g[k]=g[k]||{};q=q[w]=q[w]||{l:[],k:[]};
@@ -173,42 +182,66 @@ function plan(ids,fmts){
       q.k.sort(function(a,b){return b.l-a.l}).forEach(function(x){var z=ks.filter(function(b){return S(b)+x.l<=LANG})[0];if(z)z.push(x);else ks.push([x])});
       lanes[w]=q.l.concat(ks)});
     ws=ws.filter(function(w){if(w<=mx)return true;fehlt.push(w);return false});
-    function suche(f){var memo={};
-      function rek(c){var ky=c.join();if(memo[ky])return memo[ky];
-        var i0=-1;c.some(function(n,i){if(n){i0=i;return true}});if(i0<0)return memo[ky]={a:0,s:[]};
-        var b={a:Infinity,s:[]};
-        f.forEach(function(F){if(ws[i0]>F)return;
-          (function nimm(i,rest,pt){
-            if(i===ws.length){
-              for(var j=0;j<ws.length;j++)if(rest<NUTZ&&c[j]>pt[j]&&ws[j]<=rest)return;
-              var r=rek(c.map(function(n,j){return n-pt[j]})),a=preis(F,rest)+r.a;if(a<b.a)b={a:a,s:[{F:F,pt:pt.slice()}].concat(r.s)};return}
-            for(var n=Math.min(c[i],Math.floor(rest/ws[i]));n>=(i===i0?1:0);n--){pt[i]=n;nimm(i+1,rest-n*ws[i],pt)}pt[i]=0;
-          })(0,F,ws.map(function(){return 0}))});
-        return memo[ky]=b}
-      return rek(ws.map(function(w){return lanes[w].length}))}
+    var zahl=ws.map(function(w){return lanes[w].length}),stufe=[],voll=0,fak=1;
+    zahl.forEach(function(n,i){stufe[i]=fak;voll+=n*fak;fak*=n+1});
+    function suche(f){
+      var mu=[],memo=new Map(); /* mu: alle möglichen Belegungen einer Tafel */
+      f.forEach(function(F){(function nimm(i,rest,pt,d){
+        if(i===ws.length){if(d)mu.push({F:F,pt:pt.slice(),d:d,rest:rest,p:preis(F,rest)});return}
+        for(var n=Math.min(zahl[i],Math.floor(rest/ws[i]));n>=0;n--){pt[i]=n;nimm(i+1,rest-n*ws[i],pt,d+n*stufe[i])}pt[i]=0;
+      })(0,F,[],0)});
+      var je=ws.map(function(w,i){return mu.filter(function(x){for(var j=0;j<i;j++)if(x.pt[j])return false;return x.pt[i]>0})}),L=ws.length;
+      function rek(z){
+        if(!z)return 0;var h=memo.get(z);if(h)return h.a;
+        var c=[],q=z,i,i0=-1;for(i=L-1;i>=0;i--){c[i]=Math.floor(q/stufe[i]);q-=c[i]*stufe[i]}
+        for(i=0;i<L;i++)if(c[i]){i0=i;break}
+        var ba=Infinity,bm=null,l=je[i0];
+        for(var k=0;k<l.length;k++){var x=l[k],ok=true;
+          for(i=i0;i<L;i++){if(x.pt[i]>c[i]||x.rest<NUTZ&&c[i]>x.pt[i]&&ws[i]<=x.rest){ok=false;break}}
+          if(ok){var a=x.p+rek(z-x.d);if(a<ba){ba=a;bm=x}}}
+        memo.set(z,{a:ba,m:bm});return ba}
+      var a=rek(voll),st=[],z=voll;
+      while(z){var h=memo.get(z);if(!h||!h.m)break;st.push(h.m);z-=h.m.d}
+      return{a:a,s:st}}
     var r=null;
-    for(var m=1;m<1<<fmts.length;m++){var f=fmts.filter(function(x,i){return m>>i&1}),e=suche(f);e.c=f.length;if(!r||e.a<r.a||e.a===r.a&&e.c<r.c)r=e}
+    for(var m=1;m<1<<fmts.length;m++){if((schnell||ws.length>3)&&m!==(1<<fmts.length)-1)continue;var f=fmts.filter(function(x,i){return m>>i&1}),e=suche(f);e.c=f.length;if(!r||e.a<r.a||e.a===r.a&&e.c<r.c)r=e}
     kosten+=r.a;
     var pos=ws.map(function(){return 0}),mm={};
     r.s.forEach(function(t){var ls=[];ws.forEach(function(w,i){for(var n=0;n<t.pt[i];n++)ls.push({w:w,st:lanes[w][pos[i]++]})});
       ls.sort(function(a,b){return S(b.st)-S(a.st)});
       var sg=t.F+JSON.stringify(ls);if(mm[sg])mm[sg].n++;else out.push(mm[sg]={F:t.F,mat:k,n:1,ls:ls})})});
   return TM[key]={t:out,fehlt:fehlt,k:kosten}}
-var mat=function(o){return o.p.s+" mm "+o.p.f};
+var dick=function(o){return o.p.s.toFixed(1).replace(".",",")+" mm"},mat=function(o){return dick(o)+" "+o.p.f};
+/* nach Materialstärke getrennt, dünnste zuerst */
+var nachStaerke=function(l,o){var m={};l.forEach(function(x){var s=o(x).p.s;(m[s]=m[s]||[]).push(x)});return Object.keys(m).map(Number).sort(function(a,b){return a-b}).map(function(s){return{t:dick({p:{s:s}}),l:m[s]}})};
 var anz=function(p){return p.t.reduce(function(s,t){return s+t.n},0)};
 
 /* ---------- Schritt 3: Aufträge kombinieren ----------
    1. immer die besten Zweier
    2. ein übriger Auftrag C kommt zu einem Zweier A + B dazu, wenn A mehr 3-m-Längen hat als B, dieser Überschuss
       höchstens 5 Längen von C abweicht und zusammen weniger verbraucht wird
-   3. sonst bleibt er allein, oder die drei kleinsten werden zusammengelegt, wenn das spart */
+   3. sonst bleibt er allein, oder die drei kleinsten werden zusammengelegt, wenn das spart
+   4. Ausnahme: bis zu 4 Aufträge zusammen, wenn das mindestens eine ganze Tafel (kleinstes Format) spart */
 var PLUS=5,EPS=1e9;
 function ueber(a,b,c){var d=pk(a).drei-pk(b).drei;return d>0&&pk(c).drei>0&&Math.abs(d-pk(c).drei)<=PLUS}
 function gruppen(ids,fm){
-  var out=[],nach={},memo={},K=function(g){return plan(g,fm).k},ohne=function(l,w){return l.filter(function(x){return!has(w,x)})};
+  var out=[],nach={},memo={},K=function(g){return plan(g,fm,true).k},ohne=function(l,w){return l.filter(function(x){return!has(w,x)})};
   var sum=function(g){return g.reduce(function(s,x){return s+K(x)},0)};
+  /* viele Aufträge: gute Zweier suchen und so lange Partner tauschen, bis nichts mehr spart */
+  function paareViele(l){
+    var off=l.slice(),g=[],i,j;
+    while(off.length>1){var b=null;
+      for(i=0;i<off.length;i++)for(j=i+1;j<off.length;j++){var sp=K([off[i]])+K([off[j]])-K([off[i],off[j]]);if(!b||sp>b.sp)b={sp:sp,p:[off[i],off[j]]}}
+      g.push(b.p);off=ohne(off,b.p)}
+    for(var neu=true;neu;){neu=false;
+      for(i=0;i<g.length;i++)for(j=i+1;j<g.length;j++){var a=g[i],c=g[j],alt=K(a)+K(c);
+        [[[a[0],c[0]],[a[1],c[1]]],[[a[0],c[1]],[a[1],c[0]]]].forEach(function(t){
+          t=t.map(function(x){return l.indexOf(x[0])<l.indexOf(x[1])?x:[x[1],x[0]]});
+          if(K(t[0])+K(t[1])<alt-EPS){alt=K(t[0])+K(t[1]);g[i]=t[0];g[j]=t[1];neu=true}})}}
+    return{k:sum(g),g:g}}
   function paare(l){
     if(!l.length)return{k:0,g:[]};
+    if(l.length>10)return memo[l.join()]=memo[l.join()]||paareViele(l);
     var ky=l.join();if(memo[ky])return memo[ky];
     var b={k:Infinity,g:[]},a=l[0];
     l.slice(1).forEach(function(x){var e=K([a,x]),z=paare(ohne(l,[a,x]));
@@ -225,6 +258,15 @@ function gruppen(ids,fm){
       if(!best)break;
       zw[zw.indexOf(best.z)]=best.n;ei.splice(ei.indexOf(best.e),1)}
     return zw.concat(ei)}
+  /* Verschnitt einer Gruppe = Kosten minus Streifenbreiten; nur wo genug davon da ist, lohnt der Versuch */
+  function abfall(g){return K(g)-1e9*g.reduce(function(s,i){var q=pk(i);return s+by(i).z*(q.drei+q.kurz.reduce(function(x,y){return x+y.l},0)/LANG)},0)}
+  function vierer(g,min){
+    for(;;){var b=null;
+      for(var i=0;i<g.length;i++)for(var j=i+1;j<g.length;j++){
+        if(g[i].length+g[j].length>4||abfall(g[i])+abfall(g[j])<min)continue;
+        var n=g[i].concat(g[j]),sp=K(g[i])+K(g[j])-K(n);if(sp>=min-EPS&&(!b||sp>b.sp))b={sp:sp,i:i,j:j,n:n}}
+      if(!b)return g;
+      g=g.filter(function(x,i){return i!==b.i&&i!==b.j});g.push(b.n)}}
   ids.forEach(function(i){var k=mat(by(i));(nach[k]=nach[k]||[]).push(i)});
   Object.keys(nach).forEach(function(k){
     var l=nach[k],kand=[];
@@ -233,17 +275,18 @@ function gruppen(ids,fm){
       l.forEach(function(c){kand.push(fertig(paare(ohne(l,[c])).g.concat([[c]])))});
       if(l.length>2){var kl=l.slice().sort(function(a,b){return K([a])-K([b])}).slice(0,3);kand.push([kl].concat(fertig(paare(ohne(l,kl)).g)))}}
     var b=null;kand.forEach(function(g){var e=sum(g);if(!b||e<b.k-EPS)b={k:e,g:g}});
-    out=out.concat(b.g)});
+    out=out.concat(vierer(b.g,Math.min.apply(0,fm)*1e9))});
   return out}
 
 /* ---------- Zustand ---------- */
-var KEY="aluma-auftraege-v6",NEU=function(){return{tab:"S",da:[N(407),N(413),N(450),N(452)],fest:[],rest:{},auftaf:[],fm:FORM.slice(),kant:[N(398)],weg:[],auf:N(398)}},Z;
+var KEY="aluma-auftraege-v7",NEU=function(){return{tab:"S",da:[N(407),N(413),N(450),N(452),N(460),N(461),N(463)],fest:[],rest:{},auftaf:[],offen:[],einz:"",fm:FORM.slice(),kant:[N(398)],weg:[],auf:N(398)}},Z;
 try{Z=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!Z||!Z.da)Z=NEU();
+Z.offen=Z.offen||[];
 function save(){try{localStorage.setItem(KEY,JSON.stringify(Z))}catch(e){}}
 var has=function(a,x){return a.indexOf(x)>=0},tog=function(a,x){var i=a.indexOf(x);if(i<0)a.push(x);else a.splice(i,1)};
 var ck=function(on,act,v,lab,dis){return'<button class="ck" role="checkbox" aria-checked="'+!!on+'" data-a="'+act+'" data-v="'+v+'" aria-label="'+lab+'"'+(dis?" disabled":"")+">✓</button>"};
-var prof=function(p){return"Breite "+p.b+", Blenden "+p.ab+"/"+p.ib+", Gefälle "+p.g+"°, "+p.s+" mm "+p.f};
+var prof=function(p){return"Breite "+p.b+", Blenden "+p.ab+"/"+p.ib+", Gefälle "+p.g+"°, "+mat({p:p})};
 var dot=function(id){return'<span class="dot" style="background:'+COL[id]+'"></span>'};
 /* Zeilen der Säge: gleiche Längen zusammengefasst, größtes Stück zuerst */
 function zeilen(o){var m={},a=[],k=pk(o.id),add=function(b,L,re){var t=re+sig(b);if(m[t])m[t].n++;else a.push(m[t]={n:1,b:b,L:L,re:re})};
@@ -252,15 +295,18 @@ function zeilen(o){var m={},a=[],k=pk(o.id),add=function(b,L,re){var t=re+sig(b)
 
 var inRest=function(id,k){return rs(id).reduce(function(n,b){return n+b.filter(function(x){return sig([x])===k}).length},0)};
 var li=function(a,v,txt,on,sub,dis,c){return'<button class="li'+(c||"")+'" role="checkbox" data-a="'+a+'" data-v="'+v+'" aria-checked="'+on+'"'+(dis?" disabled":"")+'><span class="bx">✓</span><span>'+txt+(sub?'<small>'+sub+"</small>":"")+"</span></button>"};
+var kopf=function(g,key,auf){return'<button class="kn" data-a="klapp" data-v="'+key+'" aria-expanded="'+auf+'"><span>'+g.map(function(i){return"<b>"+nr(i)+"</b>"}).join(" + ")+"</span><i>›</i></button>"};
 /* gleiche Längen in einer Zeile */
 function bins(a,id,act,on,dis){var m={},o=[];a.forEach(function(b){var k=sig(b);if(m[k])m[k].n++;else o.push(m[k]={b:b,k:k,n:1})});
   return o.map(function(x){var e=x.b.length<2;return li(act,id+"|"+x.k,x.n+" × "+bl(x.b)+(e&&x.b[0].pos?"*":""),on,e?"":x.k.replace(/ – /g," + "),dis)}).join("")}
-function kombi(g,fest){
-  var plus=g.length===3&&ueber(g[0],g[1],g[2])?nr(g[2])+" ist ergänzt, weil "+nr(g[0])+" mehr 3-Meter-Längen braucht als "+nr(g[1])+".":"";
+function kombi(g,fest,solo){
+  var key=g.join(","),auf=solo||has(Z.offen,key);
+  if(!auf)return'<div class="card'+(fest?" fest":"")+'">'+kopf(g,key,false)+"</div>";
+  var plus=g.length===3&&ueber(g[0],g[1],g[2])?nr(g[2])+" ist ergänzt, weil "+nr(g[0])+" mehr 3-Meter-Längen braucht als "+nr(g[1])+".":g.length>3?"Zu viert, weil das mindestens eine ganze Tafel spart.":"";
   var fm=fest?fest.fm:Z.fm,p=plan(g,fm),n={},rw=0,rs2="",zu=!!fest;
   p.t.forEach(function(t){n[t.F]=(n[t.F]||0)+t.n;var w=t.F-t.ls.reduce(function(s,l){return s+l.w},0);if(w>rw){rw=w;rs2=w+" × "+LANG}});
   var z=function(c,f){return'<tr class="'+c+'">'+g.map(function(i){return"<td>"+f(by(i),i)+"</td>"}).join("")+"</tr>"};
-  var h='<div class="card zl'+(fest?" fest":"")+'"><div class="hd"><p class="kopf">'+g.map(nr).join(" + ")+'</p><div class="gs"><span class="m">geschnitten</span>'+ck(fest,"cut",g.join(","),"Kombination geschnitten")+'</div></div>'+(plus?'<p class="m" style="margin:-4px 0 12px">'+plus+"</p>":"")+'<div class="sc"><table>'
+  var h='<div class="card zl'+(solo?" solo":fest?" fest":"")+'">'+(solo?'<div class="hd"><p class="kopf">Nur Auftrag '+nr(g[0])+'</p><button data-a="einz" data-v="'+g[0]+'">Schließen</button></div>':kopf(g,key,true)+'<div class="gs" style="margin-bottom:12px">'+ck(fest,"cut",key,"Kombination geschnitten")+'<span>geschnitten</span></div>')+(zu?"":'<p class="m" style="margin-bottom:12px">Länge aus einem Rest geschnitten? Antippen, dann wird sie nicht mehr mitgerechnet.</p>')+(plus?'<p class="m" style="margin:-4px 0 12px">'+plus+"</p>":"")+'<div class="sc"><table>'
     +z("k",function(o,i){return"<b>"+nr(i)+'</b><span class="m">'+i+"</span>"})
     +z("z",function(o){return"Z: "+o.z+'<span class="m">'+mat(o)+"</span>"})
     +z("l",function(o,i){return grp(pieces(o).concat(Array(o.ganz).fill({l:LANG}))).map(function(x){var k=sig([x]),r=inRest(i,k);return li("rl",i+"|"+k,x.n+" × "+k,r>=x.n,r&&r<x.n?r+" aus Rest":"",zu)}).join("")})
@@ -268,25 +314,36 @@ function kombi(g,fest){
       return(k.drei?li("r3",i,k.drei+" × "+LANG,false,"",zu," hl"):"")+bins(k.kurz.map(function(x){return x.b}),i,"rk",false,zu)
         +(k.drei||k.kurz.length?"":'<span class="m">nichts mehr zu schneiden</span>')
         +(rs(i).length?'<p class="m ar">Aus Rest:</p>'+bins(rs(i),i,"ru",true,zu):"")})
-    +z("kt",function(o,i){return ck(has(Z.kant,i),"kant",i,i+" gekantet")+'<span class="m">gekantet</span>'+(zu?"":'<button class="ent" data-a="ent" data-v="'+i+'">Entfernen</button>')})
+    +(solo?"":z("kt",function(o,i){return ck(has(Z.kant,i),"kant",i,i+" gekantet")+'<span class="m">gekantet</span>'+(zu?"":'<button class="ent" data-a="ent" data-v="'+i+'">Entfernen</button>')}))
     +"</table></div>";
   if(p.fehlt.length)h+="<p>Zuschnittsbreite "+p.fehlt.join(", ")+" mm passt auf keine gewählte Tafel.</p>";
-  if(p.t.length){h+='<div class="tf"><b>'+Object.keys(n).map(function(F){return n[F]+" × Tafel "+F}).join(" + ")+'</b><span class="m">'+(rs2?(rw>=NUTZ?"brauchbarer Rest ":"nur Verschnitt, größter Streifen ")+rs2+" mm":"geht ohne Rest auf")+'</span></div><details data-g="'+g.join(",")+'"'+(has(Z.auftaf,g.join(","))?" open":"")+'><summary>Tafelaufteilung</summary><div class="sheets">'+p.t.map(function(t){var y=0,b=t.ls.map(function(l){var s='<div class="lane" style="top:'+y/t.F*100+"%;height:"+l.w/t.F*100+'%">'+l.st.map(function(x){var k=x.l<LANG;return'<div class="st'+(k?" k":"")+'" style="background:'+COL[x.id]+";width:"+x.l/30+'%">'+(k?"<span>"+nr(x.id)+": "+x.l+"</span>":"<span>"+nr(x.id)+"</span><span>"+l.w+"</span>")+"</div>"}).join("")+"</div>";y+=l.w;return s}).join("");
+  if(p.t.length){h+='<div class="tf"><b>'+Object.keys(n).map(function(F){return n[F]+" × Tafel "+F}).join(" + ")+'</b><span class="m">'+(rs2?(rw>=NUTZ?"brauchbarer Rest ":"nur Verschnitt, größter Streifen ")+rs2+" mm":"geht ohne Rest auf")+'</span></div><details data-g="'+g.join(",")+'"'+(has(Z.auftaf,g.join(","))?" open":"")+'><summary>Tafelaufteilung</summary><div class="sheets">'+p.t.map(function(t){var y=0,b=t.ls.map(function(l){var s='<div class="lane" style="top:'+y/t.F*100+"%;height:"+l.w/t.F*100+'%">'+l.st.map(function(x){var k=x.l<LANG;return'<div class="st'+(k?" q":"")+(x.l<1100?" k":"")+'" style="background:'+COL[x.id]+";width:"+x.l/30+'%">'+((x.l>=1100?"<span>Z="+l.w+"</span>":"")+"<b>"+nr(x.id)+"</b>"+(k?'<i class="dim"><u></u>'+x.l+"<u></u></i>":""))+"</div>"}).join("")+"</div>";y+=l.w;return s}).join("");
     return"<div><h3>"+t.n+" × Tafel "+t.F+' × 3000</h3><div class="tafel" style="margin-top:6px;aspect-ratio:3000/'+t.F+'">'+b+'</div><div class="m">Rest '+(t.F-y)+" mm"+(t.n>1?" je Tafel":"")+"</div></div>"}).join("")+"</div></details>"}
-  if(g.every(function(i){return has(Z.kant,i)}))h+='<button class="y" data-a="fertig" data-v="'+g.join(",")+'" style="width:100%;min-height:56px;margin-top:12px">Kombination abschließen</button>';
+  if(solo)h+=fest?'<p class="m" style="margin-top:12px">Wird zusammen mit '+fest.ids.filter(function(i){return i!==g[0]}).map(nr).join(" und ")+" geschnitten.</p>":'<button class="y" data-a="solo" data-v="'+g[0]+'" style="width:100%;min-height:56px;margin-top:12px">Einzeln geschnitten, entfernen</button>';
+  else if(g.every(function(i){return has(Z.kant,i)}))h+='<button class="y" data-a="fertig" data-v="'+g.join(",")+'" style="width:100%;min-height:56px;margin-top:12px">Kombination abschließen</button>';
   return h+"</div>"}
 function schere(){
   var h='<div class="hd"><h2>Zuschnittsliste</h2><button class="y" data-a="scan">QR-Code scannen</button></div>';
   if(!Z.da.length)return h+'<div class="card">Kein Auftrag offen. Scanne den QR-Code auf einem Verlegeplan.</div>';
-  h+='<div class="fm" style="margin:0 0 14px"><span class="m">Tafeln auf Lager:</span>'+FORM.map(function(f){return'<button data-a="fm" data-v="'+f+'" aria-pressed="'+has(Z.fm,f)+'">'+f+"</button>"}).join("")+'</div><p class="m" style="margin-bottom:12px">Länge aus einem Rest geschnitten? Antippen, dann wird sie nicht mehr mitgerechnet.</p>';
+  h+='<div class="fm" style="margin:0 0 14px"><span class="m">Tafeln auf Lager:</span>'+FORM.map(function(f){return'<button data-a="fm" data-v="'+f+'" aria-pressed="'+has(Z.fm,f)+'">'+f+"</button>"}).join("")+'</div>';
+  if(has(Z.da,Z.einz))h+=kombi([Z.einz],Z.fest.filter(function(f){return has(f.ids,Z.einz)})[0],true);
   var weg=[].concat.apply([],Z.fest.map(function(f){return f.ids}));
   var off=Z.da.filter(function(i){return!has(weg,i)}),gk=off.slice().sort().join()+Z.fm.slice().sort().join();
-  if(Z.gk!==gk){Z.gr=gruppen(off,Z.fm);Z.gk=gk}
-  return h+Z.fest.map(function(f){return kombi(f.ids,f)}).join("")+Z.gr.map(function(g){return kombi(g)}).join("")}
+  if(Z.gk!==gk){ /* fallen nur ganze Kombinationen weg, bleiben die übrigen unverändert */
+    var f_=Z.fm.slice().sort().join(),bl_=(Z.gr||[]).filter(function(g){return g.every(function(i){return has(off,i)})});
+    Z.gr=Z.gf===f_&&bl_.reduce(function(s,g){return s+g.length},0)===off.length?bl_:gruppen(off,Z.fm);Z.gk=gk;Z.gf=f_}
+  var alle=Z.fest.map(function(f){return{g:f.ids,f:f}}).concat(Z.gr.map(function(g){return{g:g}})),erst=function(x){return by(x.g[0])};
+  return h+bedarf()+nachStaerke(alle,erst).map(function(t){return'<h3 class="st3">Materialstärke '+t.t+"</h3>"+t.l.map(function(x){return kombi(x.g,x.f)}).join("")}).join("")}
+/* Tafelbedarf aller noch nicht geschnittenen Kombinationen, je Stärke, Farbe und Format */
+function bedarf(){
+  var l=[];Z.gr.forEach(function(g){plan(g,Z.fm).t.forEach(function(t){l.push({o:by(g[0]),F:t.F,n:t.n})})});
+  return'<div class="card"><h2>Bedarf</h2>'+(l.length?'<div class="bd">'+nachStaerke(l,function(x){return x.o}).map(function(t){var f={};
+    t.l.forEach(function(x){var c=f[x.o.p.f]=f[x.o.p.f]||{};c[x.F]=(c[x.F]||0)+x.n});
+    return"<div><h3>"+t.t+"</h3>"+Object.keys(f).sort().map(function(c){return"<p>"+c+"</p>"+Object.keys(f[c]).map(Number).sort(function(a,b){return a-b}).map(function(F){var n=f[c][F];return"<div>"+n+(n>1?" Tafeln ":" Tafel ")+F+" × 3000</div>"}).join("")}).join("")+"</div>"}).join("")+"</div>":'<p class="m" style="margin-top:8px">Alles geschnitten, keine Tafeln mehr nötig.</p>')+"</div>"}
 
 function auftrag(o){
   var frei=has(Z.kant,o.id),auf=Z.auf===o.id&&frei,z=zeilen(o);
-  var h='<div class="card'+(frei?"":" wait")+'"><button class="au" data-a="auf" data-v="'+o.id+'" aria-expanded="'+auf+'"'+(frei?"":" disabled")+"><span><b>"+nr(o.id)+'</b><span class="m">'+o.id+(frei?"":" · noch nicht gekantet")+"</span></span><i>›</i></button>";
+  var h='<div class="card'+(frei?"":" wait")+'"><button class="au" data-a="auf" data-v="'+o.id+'" aria-expanded="'+auf+'"'+(frei?"":" disabled")+"><span><b>"+nr(o.id)+'</b><span class="m">'+o.id+" · "+dick(o)+(frei?"":" · noch nicht gekantet")+"</span></span><i>›</i></button>";
   if(!auf)return h+"</div>";
   h+='<div class="sl">'+z.map(function(q){var f=fehl(q.b),ein=q.b.length<2,nt=[];
     if(q.re)nt.push("aus Rest");else if(q.L<LANG)nt.push("→ kürzeres Stück");if(f>0)nt.push("letztes Stück "+mm(f)+" mm kürzer");
@@ -299,7 +356,7 @@ function saege(){var l=saegeL().sort(function(a,b){return has(Z.kant,b.id)-has(Z
   return h}
 function draw(){
   var s=Z.tab==="S";$("tS").setAttribute("aria-selected",s);$("tF").setAttribute("aria-selected",!s);$("pS").hidden=!s;$("pF").hidden=s;
-  $("nrn").innerHTML=(s?Z.da:saegeL().map(function(o){return o.id})).slice().sort().map(function(i){return"<b>"+nr(i)+"</b>"}).join("");
+  $("nrn").innerHTML=nachStaerke((s?Z.da:saegeL().map(function(o){return o.id})).slice().sort(),by).map(function(t){return"<div><span>"+t.t+"</span>"+t.l.map(function(i){return'<button data-a="einz" data-v="'+i+'" aria-pressed="'+((s?Z.einz:Z.auf)===i)+'">'+nr(i)+"</button>"}).join("")+"</div>"}).join("");
   $("pS").innerHTML=schere();$("pF").innerHTML=saege();
   $("cS").textContent=Z.da.filter(function(i){return!has(Z.kant,i)}).length+" zu schneiden";$("cF").textContent=saegeL().filter(function(o){return has(Z.kant,o.id)}).length+" bereit";save()}
 
@@ -327,7 +384,17 @@ function klick(e){var b=e.target.closest("[data-a]");if(!b||b.disabled)return;va
   else if(a==="pm"){var w_=ST.r[+id];w_.n=Math.max(0,Math.min(w_.max,w_.n+(+q[1])));$("so"+id).textContent=w_.n+" / "+w_.max;return}
   else if(a==="sok"){var RR=Z.rest[ST.id];ST.r.forEach(function(x){var k=sig(x.b);RR=RR.filter(function(b){return sig(b)!==k});for(var i=0;i<x.n;i++)RR.push(x.b)});Z.rest[ST.id]=RR;zu()}
   else if(a==="cut"){var ids=v.split(","),fi=Z.fest.map(function(f){return f.ids.join()}).indexOf(v);
-    if(fi<0)Z.fest.push({ids:ids,fm:Z.fm.slice()});else if(ids.some(function(i){return has(Z.kant,i)}))return toast("Erst „gekantet“ zurücknehmen.");else Z.fest.splice(fi,1)}
+    if(fi<0){ /* geschnitten = auch gekantet: sofort an der Säge freigeben */
+      Z.fest.push({ids:ids,fm:Z.fm.slice()});ids.forEach(function(i){if(!has(Z.kant,i))Z.kant.push(i)});toast(ids.map(nr).join(", ")+(ids.length>1?" sind":" ist")+" an der Säge freigegeben.")}
+    else if(ids.some(function(i){return has(Z.weg,i)}))return toast("An der Säge ist davon schon ein Auftrag erledigt.");
+    else{Z.fest.splice(fi,1);Z.kant=Z.kant.filter(function(i){return!has(ids,i)})}}
+  else if(a==="klapp")tog(Z.offen,v);
+  else if(a==="einz"){
+    if(Z.tab==="S")Z.einz=Z.einz===v?"":v;
+    else if(!has(Z.kant,v))return toast(nr(v)+" ist noch nicht gekantet.");
+    else Z.auf=Z.auf===v?"":v}
+  else if(a==="solo"){var si=Z.da.indexOf(v),sn=!has(Z.kant,v);Z.da.splice(si,1);Z.einz="";if(sn)Z.kant.push(v);
+    toast(nr(v)+" ist geschnitten und an der Säge freigegeben.",function(){Z.da.splice(si,0,v);if(sn)tog(Z.kant,v);Z.einz=v;draw()})}
   else if(a==="fm"){v=+v;if(Z.fm.length===1&&Z.fm[0]===v)return toast("Mindestens ein Format muss gewählt sein.");tog(Z.fm,v)}
   else if(a==="kant"){if(has(Z.weg,v))return toast("Auftrag ist an der Säge schon erledigt.");tog(Z.kant,v);if(has(Z.kant,v)&&!Z.fest.some(function(f){return has(f.ids,v)}))Z.fest.push({ids:b.closest(".zl").querySelector("[data-a=cut]").dataset.v.split(","),fm:Z.fm.slice()});if(has(Z.kant,v))toast(v+" ist an der Säge freigegeben.")}
   else if(a==="fertig"){Z.fest=Z.fest.filter(function(f){return f.ids.join()!==v});Z.da=Z.da.filter(function(i){return!has(v.split(","),i)});scrollTo(0,0)}
@@ -344,7 +411,7 @@ function klick(e){var b=e.target.closest("[data-a]");if(!b||b.disabled)return;va
   draw();
   var w=document.querySelector('[data-a="'+a+'"][data-v="'+v+'"]');if(w&&!w.disabled)w.focus({preventScroll:true})}
 $("pS").addEventListener("toggle",function(e){var g=e.target.dataset.g;if(g&&has(Z.auftaf,g)!==e.target.open){tog(Z.auftaf,g);save()}},true);
-["pS","pF","big"].forEach(function(i){$(i).addEventListener("click",klick)});
+["nrn","pS","pF","big"].forEach(function(i){$(i).addEventListener("click",klick)});
 $("ov").addEventListener("click",function(e){if(e.target===$("ov"))zu()});document.addEventListener("keydown",function(e){if(e.key==="Escape")zu()});
 $("toast").lastChild.addEventListener("click",function(){if(undo)undo();$("toast").classList.remove("on")});
 $("tS").addEventListener("click",function(){Z.tab="S";draw();scrollTo(0,0)});$("tF").addEventListener("click",function(){Z.tab="F";draw();scrollTo(0,0)});

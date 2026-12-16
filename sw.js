@@ -1,4 +1,4 @@
-const CACHE = "werkstatt-v1.0.64";
+const CACHE = "werkstatt-v1.0.65";
 const FILES = ["./", "./index.html", "./beispiel.html", "./manifest.webmanifest", "./icon-180.png", "./icon-512.png", "./logo.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
