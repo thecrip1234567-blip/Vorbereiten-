@@ -31,6 +31,7 @@ main{max-width:1040px;margin:auto;padding:calc(14px + env(safe-area-inset-top)) 
 header{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .back{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:22px;text-decoration:none}
 header img{width:44px;height:44px;padding:4px;border-radius:11px;background:#1c1c1e;object-fit:contain}
+#nrn{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}#nrn:empty{display:none}#nrn b{border:2px solid var(--ink);border-radius:4px;padding:2px 12px;font:700 26px/1.2 "Barlow Condensed",sans-serif}
 .demo{font-size:14px;color:var(--mut);margin-bottom:12px}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:var(--panel);border:1px solid var(--line);border-radius:16px;margin-bottom:20px}
 .tabs button{border:0;background:none;min-height:54px;font-size:21px;line-height:1.05;padding:6px}
@@ -38,6 +39,7 @@ header img{width:44px;height:44px;padding:4px;border-radius:11px;background:#1c1
 .tabs small{display:block;font:500 13px Barlow,sans-serif}
 </style>
 <header><a class="back" href="./index.html" aria-label="Zurück zur Übersicht">‹</a><img src="logo.png" alt="AluMa"><h1>Beispiel</h1></header>
+<div id="nrn" aria-label="Gescannte Aufträge"></div>
 <p class="demo">Musterberechnung: Längen von 407, 413 und 450 nach Zettel, alles andere erfunden. Nicht zum Fertigen verwenden.</p>
 <div class="tabs" role="tablist">
   <button role="tab" id="tS" aria-controls="pS">Tafelschere<small id="cS"></small></button>
@@ -297,6 +299,7 @@ function saege(){var l=saegeL().sort(function(a,b){return has(Z.kant,b.id)-has(Z
   return h}
 function draw(){
   var s=Z.tab==="S";$("tS").setAttribute("aria-selected",s);$("tF").setAttribute("aria-selected",!s);$("pS").hidden=!s;$("pF").hidden=s;
+  $("nrn").innerHTML=(s?Z.da:saegeL().map(function(o){return o.id})).slice().sort().map(function(i){return"<b>"+nr(i)+"</b>"}).join("");
   $("pS").innerHTML=schere();$("pF").innerHTML=saege();
   $("cS").textContent=Z.da.filter(function(i){return!has(Z.kant,i)}).length+" zu schneiden";$("cF").textContent=saegeL().filter(function(o){return has(Z.kant,o.id)}).length+" bereit";save()}
 
