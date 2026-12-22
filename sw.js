@@ -1,5 +1,6 @@
-const CACHE = "werkstatt-v1.0.65";
-const FILES = ["./", "./index.html", "./beispiel.html", "./manifest.webmanifest", "./icon-180.png", "./icon-512.png", "./logo.png"];
+const CACHE = "werkstatt-v1.0.71";
+const FILES = ["./", "./index.html", "./beispiel.html", "./manifest.webmanifest", "./icon-180.png", "./icon-512.png", "./logo.png",
+  "./bild-schifterschnitt.webp", "./bild-vorboden.webp", "./bild-steigung.webp", "./bild-kreisbogen.webp", "./bild-segmentierung.webp", "./bild-ecken.webp", "./bild-gsprung.webp", "./bild-wandanschluss.webp", "./bild-tstueck.webp", "./bild-beispiel.webp"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
 });
