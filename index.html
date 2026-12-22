@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>Werkstattrechner</title>
-<meta name="claude:search" content="Werkstattrechner für Aluminium-Kantprofile: Kacheln mit 3D-Bildern öffnen Rechner für Schifterschnitt, Vorboden, Steigung, Kreisbogen, Segmentierung, Gefälle-Ecken, Gefällesprung, Wandanschluss und T-Stück. Maße eingeben, Schnittwinkel und Zuschnitt ablesen, 3D-Ansicht drehen und zoomen.">
+<meta name="claude:search" content="Werkstattrechner für Aluminium-Kantprofile: Kacheln mit 3D-Bildern öffnen Rechner für Schifterschnitt, Fensterbank, Vorboden, Steigung, Kreisbogen, Segmentierung, Gefälle-Ecken, Gefällesprung, Wandanschluss und T-Stück. Maße eingeben, Schnittwinkel und Zuschnitt ablesen, 3D-Ansicht drehen und zoomen.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -602,6 +602,33 @@ body.v-foto #foto{display:block}
   </form>
   <div class="card res" id="foRes" aria-live="polite"></div>
 </section>
+<style>
+body.v-fensterbank #fensterbank{display:block}
+#feMod{width:176px;margin-left:-48px}
+</style>
+<section id="fensterbank" class="view ft">
+  <div class="card">
+    <div class="fig ss3d"><canvas id="feCv" role="img" aria-label="Drehbare 3D-Ansicht der Fensterbank-Ecke"></canvas></div>
+    <p class="hint3d">Mit dem Finger drehen</p>
+    <form id="feForm" autocomplete="off">
+      <div class="f"><label id="feManL">Manueller Modus<small>Kanten mit eigenem Kantwinkel</small></label><button type="button" class="sw2" id="feMan" role="switch" aria-checked="false" aria-labelledby="feManL" style="justify-self:end"><span>Aus</span><span>An</span><i></i></button></div>
+      <div class="f feM" style="display:none"><label for="feWa">Winkel Aufkantung<small>zur Deckfläche gemessen, leer = senkrecht</small></label><div class="inp"><input id="feWa" inputmode="decimal" enterkeyhint="next"><span>°</span></div></div>
+      <div class="f feM" style="display:none"><label for="feWb">Winkel Blende<small>zur Deckfläche gemessen, leer = senkrecht</small></label><div class="inp"><input id="feWb" inputmode="decimal" enterkeyhint="next"><span>°</span></div></div>
+      <div class="f"><label>Ausführung<small id="feModI"></small></label><div class="tg" id="feMod"><button type="button" data-v="A" aria-pressed="true">Außenecke</button><button type="button" data-v="I" aria-pressed="false">Innenecke</button></div></div>
+      <div class="f"><label for="feG"><span id="feGL">Gefälle</span><small>fällt zur Blende</small></label><div class="inp"><input id="feG" inputmode="decimal" enterkeyhint="next"><span>°</span></div></div>
+      <div class="f feM" style="display:none"><label for="feGb">Gefälle B<small id="feGi"></small></label><div class="inp"><input id="feGb" inputmode="decimal" enterkeyhint="next"><span>°</span></div></div>
+      <div class="f"><label for="feA">Breite A<small>links, in Neigung gemessen</small></label><div class="inp"><input id="feA" inputmode="decimal" enterkeyhint="next"><span>mm</span></div></div>
+      <div class="f"><label for="feB">Breite B<small>rechts, in Neigung gemessen</small></label><div class="inp"><input id="feB" inputmode="decimal" enterkeyhint="next"><span>mm</span></div></div>
+      <div class="f"><label for="feU">Aufkantung<small>Höhe an der Wandseite</small></label><div class="inp"><input id="feU" inputmode="decimal" enterkeyhint="next"><span>mm</span></div></div>
+      <div class="f"><label for="feH">Blende<small>Höhe an der Vorderseite</small></label><div class="inp"><input id="feH" inputmode="decimal" enterkeyhint="next"><span>mm</span></div></div>
+      <div class="f"><label for="feT">Tropfkante<small>nur für die Ansicht</small></label><select id="feT"><option value="b45">45°</option><option value="b0">waagerecht</option><option value="b">ohne</option></select></div>
+      <div class="f"><label for="feW">Anschlusswinkel<small>Ecke von oben, meist 90°</small></label><div class="inp"><input id="feW" inputmode="decimal" enterkeyhint="done"><span>°</span></div></div>
+      <div class="btns"><button type="button" class="clr" id="feClear">Löschen</button><button type="submit" class="go">Berechnen</button></div>
+      <p class="err" id="feErr" role="alert"></p>
+    </form>
+  </div>
+  <div class="card res" id="feRes" aria-live="polite"></div>
+</section>
 <div class="dxO" id="dxO" role="dialog" aria-modal="true" aria-label="Fensterbank am Duplex">
   <div class="dh"><b id="dxH"></b><button type="button" id="dxX" aria-label="Schließen">✕</button></div>
   <div class="dc"><canvas id="dxCv" role="img" aria-label="Fensterbank am Duplex-Anschlag, drehbar und zoombar"></canvas></div>
@@ -614,7 +641,7 @@ body.v-foto #foto{display:block}
 #ssMod{width:176px;margin-left:-48px}
 .gs .cv3,.ts .cv3{margin-left:-8px!important;margin-right:-8px!important;margin-top:-8px!important}
 </style>
-<p id="ver" style="display:flex;align-items:center;justify-content:center;gap:6px;color:var(--mut);font-size:12px;margin:24px 0 0"><img src="logo.png" alt="" width="18" height="18" style="width:18px;height:18px;object-fit:contain">Version 1.0.87</p>
+<p id="ver" style="display:flex;align-items:center;justify-content:center;gap:6px;color:var(--mut);font-size:12px;margin:24px 0 0"><img src="logo.png" alt="" width="18" height="18" style="width:18px;height:18px;object-fit:contain">Version 1.0.90</p>
 <p id="copy" style="text-align:left;color:var(--mut);font-size:10px;line-height:1.3;margin:14px 0 0;opacity:.8">© Copyright by AluMa GmbH<br>Heidestraße 2, 35625 Hüttenberg-Rechtenbach</p>
 </main>
 <style>
@@ -1008,7 +1035,7 @@ function view3d(cv,rot0,redraw){zoomInit(cv);let dn=null,pin=null,lock=false;
       zoomAt(cv,m[0],m[1],Z.z*Math.exp(-e.deltaY*0.0015),Z.z,Z.tx,Z.ty);redraw()},{passive:false});
   }}
 
-const CALCS=[{id:"schifterschnitt",name:"Schifterschnitt",info:"Gehrung mit Neigung"},{id:"vorboden",name:"Vorboden",info:"Zuschnitt Kopfstück"},{id:"steigung",name:"Steigung",info:"Höhe aus Breite und Neigung"},{id:"kreisbogen",name:"Kreisbogen",info:"Radius aus L und H"},{id:"segmentierung",name:"Segmentierung",info:"Rohrbogen in Segmenten"},{id:"ecken",name:"Fallende/\u200Bsteigende Ecken",title:"Gefälle-Ecken",info:"Gefälle quer/längs"},{id:"gsprung",name:"Gefällesprung MA auf FB",title:"Gefällesprung",info:"Füllstück"},{id:"wandanschluss",name:"Wandanschluss",info:"WA geschweißt · TE"},{id:"tstueck",name:"T-Stück",info:"MA mit Knick"},{id:"beispiel",name:"Beispiel",info:"Zuschnittsliste",url:"./beispiel.html"},{id:"foto",name:"Foto",info:"Ecke aus Skizze"}];
+const CALCS=[{id:"schifterschnitt",name:"Schifterschnitt",info:"Gehrung mit Neigung"},{id:"vorboden",name:"Vorboden",info:"Zuschnitt Kopfstück"},{id:"steigung",name:"Steigung",info:"Höhe aus Breite und Neigung"},{id:"kreisbogen",name:"Kreisbogen",info:"Radius aus L und H"},{id:"segmentierung",name:"Segmentierung",info:"Rohrbogen in Segmenten"},{id:"ecken",name:"Fallende/\u200Bsteigende Ecken",title:"Gefälle-Ecken",info:"Gefälle quer/längs"},{id:"gsprung",name:"Gefällesprung MA auf FB",title:"Gefällesprung",info:"Füllstück"},{id:"wandanschluss",name:"Wandanschluss",info:"WA geschweißt · TE"},{id:"tstueck",name:"T-Stück",info:"MA mit Knick"},{id:"beispiel",name:"Beispiel",info:"Zuschnittsliste",url:"./beispiel.html"},{id:"foto",name:"Foto",info:"Ecke aus Skizze"},{id:"fensterbank",name:"Schifterschnitt Fensterbank",title:"Fensterbank",info:"Gehrung am Duplex"}];
 const SLOTS=CALCS.length;
 const KANT_KORR=0.32; // Formteile werden erfahrungsgemäß minimal weniger gekantet: Schwenkung −0,32°
 $("tiles").innerHTML=Array.from({length:SLOTS},(_,i)=>{const c=CALCS[i];
@@ -2468,7 +2495,8 @@ const TR_E="cubic-bezier(.22,.85,.28,1)",TR_AN=!!Element.prototype.animate;
 const FO_D={W:90,A:{b:300,g:3,r:"K",to:"auf",ho:100,tk:"b0",hk:50},B:{b:300,g:3,r:"K",to:"b45",ho:100,tk:"b0",hk:50}}; /* nur Vorschau, solange nichts gelesen ist */
 const KH_B=50,KH_L=80; /* Kantholz unter der Fensterbank: 50 mm in der Breite, 80 mm in der Länge, gerade abgesägt */
 const DX_H=45; /* Höhe des Duplex-Anschlags in mm */
-const FO_BEI=20; /* bis zu diesem Gefälle-Sprung (mm) wird die Gehrung beigedrückt und geschlossen gezeichnet */
+const FO_BEI=20; /* Fallen beide Schenkel in dieselbe Richtung, wird die Gehrung immer geschlossen (Werkstatt: zusammenschweißen, Rest beidrücken).
+   Nur bei entgegengesetzter Fallrichtung gilt diese Grenze (mm) */
 const FO_T={auf:1,b45:1,b0:1,b:1};let foD=null,foYaw=SS_Y0,foPitch=SS_P0;
 const isFB=l=>l.to==="auf"||l.tk==="auf";
 /* Neigung einer Kante gegen die Senkrechte in Grad (+ = von der Deckfläche weg). Angegeben wird der Kantwinkel zur Deckfläche;
@@ -2522,22 +2550,22 @@ function foCalc(d){
     x.sw=x.fb?0:x.l.r==="K"?Math.max(0,Math.abs(Math.asin(Math.sin(n)*Math.cos(x.th))/R)-KANT_KORR):null});
   /* gemeinsame Höhe an der Außenkante; liegen beide Außenblenden (45°) innen, dort */
   const rK=d.A.tk==="b45"&&d.B.tk==="b45";
-  const spr=Math.abs(a*L.A.t-b*L.B.t);return{A:L.A,B:L.B,w,rK,spr,zu:spr<=FO_BEI}}
-function foGeo(){
-  const d=foD||FO_D,c=foCalc(d),w=c.w,a=c.A.wd,b=c.B.wd,ct=1/Math.tan(w/2),e=[Math.cos(w),Math.sin(w)],nL=[Math.sin(w),-Math.cos(w)],px=(b+a*Math.cos(w))/Math.sin(w),sP=px*e[0]+a*e[1],F=[],M=[],fA=foSchnitt(d,"A",a,b,w),fB=foSchnitt(d,"B",b,a,w),
+  const spr=Math.abs(a*L.A.t-b*L.B.t);return{A:L.A,B:L.B,w,rK,spr,zu:d.A.r===d.B.r||spr<=FO_BEI,egal:d.A.r===d.B.r&&Math.abs(d.A.g-d.B.g)<.005}}
+function foGeo(D){
+  const d=D||foD||FO_D,c=foCalc(d),w=c.w,a=c.A.wd,b=c.B.wd,ct=1/Math.tan(w/2),e=[Math.cos(w),Math.sin(w)],nL=[Math.sin(w),-Math.cos(w)],px=(b+a*Math.cos(w))/Math.sin(w),sP=px*e[0]+a*e[1],F=[],M=[],fA=foSchnitt(d,"A",a,b,w),fB=foSchnitt(d,"B",b,a,w),
     ub=(f,l,x,wd,s0)=>f(1,x.vk*Math.tan(x.pk*R),x.vk)-s0,Li=Math.max(150,Math.max(a,b)*.6,ub(fA,d.A,c.A,a,px)+60,ub(fB,d.B,c.B,b,sP)+60);
   const zA=c.rK?c.A.t*a:0,zB=c.rK?c.B.t*b:0,
     /* Versatz an der Gehrung (außen bzw. innen) je zur Hälfte auf beide Schenkel verteilen */
     dO=(zB-zA)/2,dK=(zB-c.B.t*b-zA+c.A.t*a)/2,LB=Math.min(250,Li),bei=g=>c.zu&&c.spr>.05?{O:g*dO,K:g*dK,L:LB}:null,sa=foLeg(F,M,"A",d.A,a,c.A.t,fA,[1,0],[0,1],px+Li,zA,1,bei(1)),sb=foLeg(F,M,"B",d.B,b,c.B.t,fB,e,nL,sP+Li,zB,1,bei(-1));
   const xa=(px+Li)*.8,s=(sP+Li)*.8;
   return{F,M,T:[{p:[xa,a/2,zA-c.A.t*a/2],s:"A",big:1},{p:[e[0]*s+nL[0]*b/2,e[1]*s+nL[1]*b/2,zB-c.B.t*b/2],s:"B",big:1}],info:[],seams:[sa,sb],weld:[[0,0,px,a],[1e4,-900,1e4,900]]}}
-function foDraw(){draw3d($("foCv"),foGeo,foYaw,foPitch)}
+function foDraw(){draw3d($("foCv"),()=>foGeo(),foYaw,foPitch)}
 watchSize($("foCv"),foDraw);
 view3d($("foCv"),{start:(x,y)=>[x,y,foYaw,foPitch],move:(d,x,y)=>{foYaw=d[2]+(x-d[0])*0.01;foPitch=Math.max(-0.2,Math.min(1.55,d[3]+(y-d[1])*0.01))}},foDraw);
 /* ---- Fensterbank am Duplex ----
    Blick wie am Anschlag: Sägeblatt hinten (y = 0), Spitze des Doppelanschlags am Blatt. Außenkante der Ecke liegt immer am Anschlag. */
-function dxGeo(k,klein){
-  const c=foCalc(foD),x=c[k],l=x.l,mx=x.re?1:-1,th=x.th,F=[],M=[],wd=x.wd,ct=1/Math.tan(th),ln=Math.max(0,wd*ct)+Math.max(180,wd*.7);
+function dxGeo(k,klein,D){
+  const c=foCalc(D),x=c[k],l=x.l,mx=x.re?1:-1,th=x.th,F=[],M=[],wd=x.wd,ct=1/Math.tan(th),ln=Math.max(0,wd*ct)+Math.max(180,wd*.7);
   const box=(o,ux,uy,x0,x1,y0,y1,z0,z1,lg)=>{const p=(a,b,z)=>[o[0]+ux[0]*a+uy[0]*b,o[1]+ux[1]*a+uy[1]*b,z],q=(f,n)=>{F.push(f);M.push({leg:lg,out:n,fl:1})},N=(v,g)=>[v[0]*g,v[1]*g,0];
     q([p(x0,y0,z1),p(x1,y0,z1),p(x1,y1,z1),p(x0,y1,z1)],[0,0,1]);q([p(x0,y0,z0),p(x1,y0,z0),p(x1,y1,z0),p(x0,y1,z0)],[0,0,-1]);
     q([p(x0,y0,z0),p(x1,y0,z0),p(x1,y0,z1),p(x0,y0,z1)],N(uy,-1));q([p(x0,y1,z0),p(x1,y1,z0),p(x1,y1,z1),p(x0,y1,z1)],N(uy,1));
@@ -2610,17 +2638,18 @@ function dxSaege(F,M,v,L,hoch,kx,re,cy0,klein){
   const yk=-Rp;pris([[-29,yk-74],[29,yk-74],[29,yk-28],[15,yk-9],[-15,yk-9],[-29,yk-28]],0,41);
   if(!klein){const kr=(q,c,N)=>Array.from({length:N},(_,i)=>[q*Math.cos(i/N*2*Math.PI),c+q*Math.sin(i/N*2*Math.PI)]);flat(kr(8.5,yk-20,20),41.5,DK);flat(kr(7,yk-20,20),42,HE);flat(rect(-.7,.7,yk-27,yk-13),42.5,[205,50,40]);
     pris(kr(15,yk-49,20),41,58,SW);flat(kr(9.5,yk-49,20),58.5,HE)}}
-let dxK="",dxYaw=0,dxPitch=1.12;
-const dxDraw=()=>{if(dxK&&foD)draw3d($("dxCv"),()=>dxGeo(dxK),dxYaw,dxPitch)};
+let dxD=null,dxK="",dxYaw=0,dxPitch=1.12;
+const dxDraw=()=>{if(dxK&&dxD)draw3d($("dxCv"),()=>dxGeo(dxK,false,dxD),dxYaw,dxPitch)};
 view3d($("dxCv"),{start:(x,y)=>[x,y,dxYaw,dxPitch],move:(d,x,y)=>{dxYaw=d[2]+(x-d[0])*0.01;dxPitch=Math.max(.05,Math.min(1.55,d[3]+(y-d[1])*0.01))}},dxDraw);
 watchSize($("dxCv"),dxDraw);
-function dxOpen(k){const x=foCalc(foD)[k];dxK=k;dxYaw=x.re?-.5:.5;dxPitch=.72;zoomReset($("dxCv"));
+function dxOpen(k,D){const x=foCalc(D)[k];dxD=D;dxK=k;dxYaw=x.re?-.5:.5;dxPitch=.72;zoomReset($("dxCv"));
   $("dxH").textContent="Fensterbank "+k+" am Duplex";
   $("dxV").innerHTML=[["Duplex "+(x.re?"rechts":"links"),de(x.d)+"°"],["Sichtseite",x.um?"nach unten":"nach oben"],["Am Anschlag",x.um?"Aufkantung":"Blende"],["Steigung ausgleichen",de(x.st,0)+" mm"],["Kantholz 50 × 80, Länge",x.khl>4?de(x.khl,0)+" mm":"–"],["Sägeblatt","senkrecht, 0°"]].map(q=>"<span>"+q[0]+"<b>"+q[1]+"</b></span>").join("");
   $("dxO").classList.add("open");document.body.style.overflow="hidden";dxDraw()}
 function dxClose(){dxK="";$("dxO").classList.remove("open");document.body.style.overflow=""}
 $("dxX").addEventListener("click",dxClose);document.addEventListener("keydown",e=>{if(e.key==="Escape"&&dxK)dxClose()});window.addEventListener("hashchange",dxClose);
-$("foRes").addEventListener("click",e=>{const b=e.target.closest(".dxT");if(b)dxOpen(b.dataset.k)});
+$("foRes").addEventListener("click",e=>{const b=e.target.closest(".dxT");if(b)dxOpen(b.dataset.k,foD)});
+$("feRes").addEventListener("click",e=>{const b=e.target.closest(".dxT");if(b)dxOpen(b.dataset.k,feD)});
 /* ---- Werte und Ergebnis ---- */
 const FOF=[["B","b"],["G","g"],["R","r"],["To","to"],["Ho","ho"],["Wo","wo"],["Tk","tk"],["Hk","hk"],["Wk","wk"]];
 function foFill(d){["A","B"].forEach(k=>FOF.forEach(([i,p])=>{const v=d[k][p];$("fo"+k+i).value=v===null||v===undefined||v!==v?"":typeof v==="number"?raw(v):v}));$("foW").value=d.W>0?raw(d.W):""}
@@ -2648,23 +2677,58 @@ function foAnr(c){
   return h}
 function foRun(){
   const d=foRead(),e=foCheck(d);$("foErr").textContent=e;if(e){foD=null;$("foRes").classList.remove("show");$("foDet").open=true;foDraw();return false}
-  foD=foAdj(d);const c=foCalc(foD),K=["A","B"],z=(t,s,f,key)=>`<div class="row${key?" key":""}"><span>${t}${s?`<small>${s}</small>`:""}</span>${K.map(k=>`<span class="num">${f(c[k],k)}</span>`).join("")}</div>`,nm=x=>x.fb?"FB":"MA";
+  foD=foAdj(d);foErg($("foRes"),foD);foDraw();foMini($("foRes"),foD);return true}
+const foMini=(el,D)=>el.querySelectorAll(".dxT").forEach(b=>draw3d(b.firstChild,()=>dxGeo(b.dataset.k,true,D),0,1.05));
+/* Ergebnis mit Duplex-Bildern: Kacheln Foto und Schifterschnitt Fensterbank */
+function foErg(el,D){
+  const c=foCalc(D),K=["A","B"],z=(t,s,f,key)=>`<div class="row${key?" key":""}"><span>${t}${s?`<small>${s}</small>`:""}</span>${K.map(k=>`<span class="num">${f(c[k],k)}</span>`).join("")}</div>`,nm=x=>x.fb?"FB":"MA";
   const anyFB=c.A.fb||c.B.fb,anySt=K.some(k=>c[k].fb||c[k].l.r==="O");
-  $("foRes").innerHTML=`<div class="rh"><span>Ergebnis</span><span>A ${nm(c.A)}</span><span>B ${nm(c.B)}</span></div>`
+  el.innerHTML=`<div class="rh"><span>Ergebnis</span><span>A ${nm(c.A)}</span><span>B ${nm(c.B)}</span></div>`
     +z("Schnittwinkel",anyFB?"Draufsicht · Bild antippen für den Duplex":"Draufsicht, wie mathmaster",(x,k)=>deg(x.p)+(x.fb?`<button type="button" class="dxT" data-k="${k}" aria-label="Fensterbank ${k} am Duplex groß anzeigen"><canvas></canvas></button>`:""))
     +z("Duplex einstellen",K.map(k=>k+" "+(c[k].re?"rechts":"links")).join(" · "),x=>deg(x.d),1)
     +z("Schwenkung","Sägeblatt",x=>x.sw===null?"–":deg(x.sw),1)
     +(anySt?z("Steigung","Höhe über die Breite",x=>x.fb||x.l.r==="O"?de(x.st,0)+" mm":"–",1):"")
     +z("Länge Gehrung","auf der Fläche gemessen",x=>de(x.len,0))
-    +(rnd(c.spr)>0?`<div class="row one"><span>Gefälle-Sprung<small>${c.rK?"an der Außenkante":"an der Innenkante"}${c.zu?", beim Schweißen beigedrückt":", zu groß zum Beidrücken"}</small></span><span class="num">${de(c.spr,0)} mm</span></div>`:"")
-    +foD.adj.map(q=>`<div class="row key"><span>Länge ${q.nm} ${q.wo}<small>in mm · ${q.k} angepasst: ${de(q.neu,0)} statt ${de(q.alt,0)} mm, damit es bündig endet</small></span>${K.map(k=>`<span class="num">${de(foD[k][q.h],0)}</span>`).join("")}</div>`).join("")
+    +(!c.egal&&rnd(c.spr)>0?`<div class="row one"><span>Gefälle-Sprung<small>${c.rK?"an der Außenkante":"an der Innenkante"}${c.zu?", beim Schweißen beigedrückt":", zu groß zum Beidrücken"}</small></span><span class="num">${de(c.spr,0)} mm</span></div>`:"")
+    +D.adj.map(q=>`<div class="row key"><span>Länge ${q.nm} ${q.wo}<small>in mm · ${q.k} angepasst: ${de(q.neu,0)} statt ${de(q.alt,0)} mm, damit es bündig endet</small></span>${K.map(k=>`<span class="num">${de(D[k][q.h],0)}</span>`).join("")}</div>`).join("")
     +foAnr(c)
     +(anyFB?`<p class="note">${K.filter(k=>c[k].fb).map(k=>`Fensterbank ${k}: Sichtseite ${c[k].um?"unten, Aufkantung":"oben, Blende"} am Anschlag. `).join("")}Im Gefälle ausgerichtet, Sägeblatt senkrecht.${K.some(k=>c[k].fb&&Math.abs(c[k].po)>.5)?" Achtung: Die Kante am Anschlag steht schräg, Anlage bitte prüfen.":""}${c.A.fb!==c.B.fb?" Mauerabdeckung: kopfüber wie im Schifterschnitt.":""}</p>`:"");
-  $("foRes").classList.add("show");foDraw();
-  $("foRes").querySelectorAll(".dxT").forEach(b=>draw3d(b.firstChild,()=>dxGeo(b.dataset.k,true),0,1.05));return true}
+  el.classList.add("show")}
 $("foForm").addEventListener("submit",e=>{e.preventDefault();document.activeElement.blur();if(foRun())$("foRes").scrollIntoView({behavior:"smooth",block:"start"})});
 $("foSwap").addEventListener("click",()=>{const d=foRead();[d.A,d.B]=[d.B,d.A];foFill(d);if($("foRes").classList.contains("show"))foRun()});
 document.querySelectorAll("#foForm select").forEach(x=>x.addEventListener("change",()=>{if($("foRes").classList.contains("show"))foRun()}));
+/* ---------- Schifterschnitt Fensterbank: Handeingabe, Ansicht und Ergebnis wie in der Kachel Foto ----------
+   Außenecke: Blende an der Außenkante der Ecke, Aufkantung innen. Innenecke: Aufkantung an der Außenkante, Blende innen. Fällt immer zur Blende. */
+let feD=null,feMode="A",feMan=false,feYaw=SS_Y0,fePitch=.8;
+const feP0=()=>feMode==="I"?SS_P0:.8; /* Außenecke steiler von oben, sonst verdeckt die Aufkantung die Fläche */
+const FE_F=["feG","feGb","feA","feB","feU","feH","feW","feWa","feWb"];
+function feBau(v){const I=feMode==="I",leg=(b,g)=>{const l={b,g,r:I?"K":"O"},u=["auf",v.u,v.wu],h=[$("feT").value,v.h,v.wh],o=I?u:h,k=I?h:u;l.to=o[0];l.ho=o[1];l.wo=o[2];l.tk=k[0];l.hk=k[1];l.wk=k[2];return l};return{W:v.W,A:leg(v.a,v.g),B:leg(v.b,v.gb)}}
+/* Gefälle B nur im manuellen Modus, leer = wie A. Gleiches Gefälle: Gehrung wird beigedrückt. Gleiche Steigung in mm
+   (Breite · sin Gefälle) auf beiden Seiten: Höhenversprung steckt schon im Gefälle, die Ecke passt ohne Beidrücken */
+const feRead=()=>({g:vnum("feG"),gb:vnum(feMan&&$("feGb").value.trim()!==""?"feGb":"feG"),a:vnum("feA"),b:vnum("feB"),u:vnum("feU"),h:vnum("feH"),W:vnum("feW"),wu:feMan?vnum("feWa"):NaN,wh:feMan?vnum("feWb"):NaN});
+/* Vorschau: leere oder unzulässige Felder durch übliche Werte ersetzen, leeres Gefälle = waagerecht */
+function feVor(){const v=feRead(),k=(x,a,b,st)=>x>=a&&x<=b?x:st,w=x=>k(x,SSW[0],SSW[1],NaN),a=k(v.a,20,3000,0),b=k(v.b,20,3000,0);
+  return foAdj(feBau({g:k(v.g,0,45,0),gb:k(v.gb,0,45,0),a:a||b||300,b:b||a||300,u:k(v.u,1,1000,80),h:k(v.h,1,1000,100),W:k(v.W,30,170,90),wu:w(v.wu),wh:w(v.wh)}))}
+/* Hinweis am Feld: Gefälle B, bei dem beide Seiten gleich viel Steigung haben */
+function feHin(){const v=feRead(),x=v.g>0&&v.g<=45&&v.a>=20&&v.b>=20&&Math.abs(v.a-v.b)>.01?v.a*Math.sin(v.g*R)/v.b:NaN;$("feGL").textContent=feMan?"Gefälle A":"Gefälle";
+  $("feGi").textContent="leer = wie A"+(x>=0?x<=Math.SQRT1_2?", passend wäre "+deg(Math.asin(x)/R):", passend wäre über 45°":"")}
+function feDraw(){feHin();draw3d($("feCv"),()=>foGeo(feVor()),feYaw,fePitch)}
+watchSize($("feCv"),feDraw);
+view3d($("feCv"),{start:(x,y)=>[x,y,feYaw,fePitch],move:(d,x,y)=>{feYaw=d[2]+(x-d[0])*0.01;fePitch=Math.max(-0.2,Math.min(1.55,d[3]+(y-d[1])*0.01))}},feDraw);
+function feCheck(v){const ok=(x,a,b)=>x>=a&&x<=b;
+  if(!ok(v.g,0,45))return"Gefälle"+(feMan?" A":"")+" zwischen 0 und 45° eingeben.";if(!ok(v.gb,0,45))return"Gefälle B zwischen 0 und 45° eingeben oder leer lassen.";if(!ok(v.a,20,3000))return"Breite A eingeben (20 bis 3000 mm).";if(!ok(v.b,20,3000))return"Breite B eingeben (20 bis 3000 mm).";
+  if(!(v.u>0&&v.u<=1000))return"Höhe der Aufkantung eingeben.";if(!(v.h>0&&v.h<=1000))return"Höhe der Blende eingeben.";if(!ok(v.W,30,170))return"Anschlusswinkel zwischen 30 und 170° eingeben.";
+  if(feMan)for(const [id,t] of [["feWa","Aufkantung"],["feWb","Blende"]])if($(id).value.trim()!==""&&!ok(vnum(id),SSW[0],SSW[1]))return"Winkel "+t+" zwischen "+SSW[0]+" und "+SSW[1]+"° eingeben oder leer lassen.";return""}
+function feRun(){const v=feRead(),e=feCheck(v);$("feErr").textContent=e;feDraw();if(e){feD=null;$("feRes").classList.remove("show");return false}
+  feD=foAdj(feBau(v));foErg($("feRes"),feD);foMini($("feRes"),feD);return true}
+const feNeu=()=>{if($("feRes").classList.contains("show"))feRun();else feDraw()},feInfo=()=>{$("feModI").textContent=feMode==="I"?"Blende innen":"Blende außen"};feInfo();
+$("feForm").addEventListener("submit",e=>{e.preventDefault();if(document.activeElement)document.activeElement.blur();if(feRun())$("feRes").scrollIntoView({behavior:"smooth",block:"start"})});
+$("feMod").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$("feMod").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));feMode=b.dataset.v;feYaw=SS_Y0;fePitch=feP0();feInfo();feNeu()});
+$("feMan").addEventListener("click",()=>{feMan=!feMan;$("feMan").setAttribute("aria-checked",feMan?"true":"false");document.querySelectorAll(".feM").forEach(x=>{x.style.display=feMan?"":"none"});feNeu()});
+$("feT").addEventListener("change",feNeu);
+/* geänderte Eingabe: altes Ergebnis ausblenden, damit nie falsche Maße stehen bleiben */
+FE_F.forEach(k=>$(k).addEventListener("input",()=>{$("feRes").classList.remove("show");feD=null;feDraw()}));
+$("feClear").addEventListener("click",()=>{FE_F.forEach(k=>{$(k).value=""});feD=null;$("feRes").classList.remove("show");$("feErr").textContent="";feDraw();$("feG").focus()});
 /* ---- Skizze auslesen (nur in Claude, mit Internet) ---- */
 /* Kachel Foto nur für MB: frei nur in Claude und nur für den Besitzer der App, sonst (z. B. GitHub, Home-Bildschirm) gesperrt */
 let foMB=false;
@@ -2751,6 +2815,7 @@ function route(){
   if(c&&c.id==="ecken"){ecYaw=0.75;ecPitch=0.42;zoomReset($("ecCv"));setTimeout(ecDraw,0);}
   if(c&&c.id==="wandanschluss")setTimeout(()=>{waYaw=WA_Y0;waPitch=WA_P0;zoomReset($("waCv"));waIvSync();waDraw();if(waLast)waRun()},0);
   if(c&&c.id==="tstueck")setTimeout(()=>{tsYaw=TS_Y0;tsPitch=TS_P0;zoomReset($("tsCv"));tsDraw();if(tsLast)tsRun()},0);
+  if(c&&c.id==="fensterbank"){feYaw=SS_Y0;fePitch=feP0();zoomReset($("feCv"));setTimeout(()=>{feDraw();if(feD)feRun()},0)}
   if(c&&c.id==="foto"&&foMB){foYaw=SS_Y0;foPitch=SS_P0;zoomReset($("foCv"));setTimeout(()=>{foDraw();if(foD)foRun()},0)}
   if(c&&c.id==="gsprung")setTimeout(()=>{gsYaw=GS_Y0;gsPitch=GS_P0;zoomReset($("gsCv"));gsDraw();if(gsLast)gsRun()},0);
   window.scrollTo(0,nid?0:trY); /* zurück: Übersicht wieder an der alten Stelle */
