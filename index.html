@@ -563,7 +563,7 @@ body.v-tstueck #tstueck{display:block}
 #ssMod{width:176px;margin-left:-48px}
 .gs .cv3,.ts .cv3{margin-left:-8px!important;margin-right:-8px!important;margin-top:-8px!important}
 </style>
-<p id="ver" style="display:flex;align-items:center;justify-content:center;gap:6px;color:var(--mut);font-size:12px;margin:24px 0 0"><img src="logo.png" alt="" width="18" height="18" style="width:18px;height:18px;object-fit:contain">Version 1.0.74</p>
+<p id="ver" style="display:flex;align-items:center;justify-content:center;gap:6px;color:var(--mut);font-size:12px;margin:24px 0 0"><img src="logo.png" alt="" width="18" height="18" style="width:18px;height:18px;object-fit:contain">Version 1.0.75</p>
 <p id="copy" style="text-align:left;color:var(--mut);font-size:10px;line-height:1.3;margin:14px 0 0;opacity:.8">© Copyright by AluMa GmbH<br>Heidestraße 2, 35625 Hüttenberg-Rechtenbach</p>
 </main>
 <style>
@@ -2362,7 +2362,31 @@ $("tsGL").value="";$("tsGL").addEventListener("input",()=>{tsDraw();if(tsLast){t
 $("tsB").addEventListener("input",()=>{$("tsGL").value=""});
 $("tsClear").addEventListener("click",()=>{TSF.forEach(k=>$(k).value="");$("tsGL").value="";$("tsRes").classList.remove("show");$("tsErr").textContent="";tsLast=null;tsDraw();$("tsL").focus()});
 TSF.forEach((k,i)=>$(k).addEventListener("keydown",e=>{if(e.key==="Enter"&&i<TSF.length-1){e.preventDefault();$(TSF[i+1]).focus()}}));
+/* ---------- Übergang Kachel <-> Rechner: das Kachelbild wächst zur 3D-Ansicht und beim Zurück wieder in die Kachel ----------
+   Kurz (rund 1/3 Sekunde), blockiert keine Eingabe; läuft auf Wunsch auch bei „Bewegung reduzieren“. */
+let trCur="",trY=0,trFly=null,trInit=false;
+const TR_E="cubic-bezier(.22,.85,.28,1)",TR_AN=!!Element.prototype.animate;
+const trStage=id=>{const s=$(id==="schifterschnitt"?"rechner":id);return s?s.querySelector(".ss3d,.cv3,.fig"):null};
+const trTile=id=>document.querySelector('.tile[data-id="'+id+'"]');
+const trBox=el=>{if(!el)return null;const r=el.getBoundingClientRect();return r.width>40&&r.bottom>30&&r.top<innerHeight-30?{l:r.left,t:r.top,w:r.width,h:r.height}:null};
+function trKill(){if(trFly&&trFly.parentNode)trFly.parentNode.removeChild(trFly);trFly=null}
+/* Fliegendes Bild: liegt an der Stelle „big“ und wird gleichmäßig zur Kachel „small“ verkleinert */
+function trGo(id,big,small,open,snap){
+  trKill();const f=document.createElement("div"),img=document.createElement("img"),k=small.w/big.w,D=open?360:300;trFly=f;
+  f.style.cssText="position:fixed;z-index:60;pointer-events:none;overflow:hidden;border-radius:"+(open?12:16)+"px;background:var(--stage);will-change:transform,opacity;left:"+big.l+"px;top:"+big.t+"px;width:"+big.w+"px;height:"+big.h+"px";
+  img.src="bild-"+id+".webp";img.alt="";img.style.cssText="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain";f.appendChild(img);
+  if(snap){snap.style.cssText="position:absolute;left:0;top:0;width:100%;height:100%";f.appendChild(snap);snap.animate([{opacity:1},{opacity:0}],{duration:D*.45,easing:"ease-out",fill:"forwards"});img.animate([{opacity:0},{opacity:1}],{duration:D*.45,fill:"both"})}
+  document.body.appendChild(f);
+  const at="translate("+(small.l+small.w/2-big.l-big.w/2)+"px,"+(small.t+small.h/2-big.t-big.h/2)+"px) scale("+k+")",o={duration:D,easing:TR_E,fill:"both"};
+  f.animate(open?[{transform:at},{transform:"none"}]:[{transform:"none"},{transform:at}],o);
+  f.animate([{opacity:1},{opacity:1,offset:open?.55:.7},{opacity:0}],{duration:D,fill:"both"});
+  setTimeout(()=>{if(trFly===f)trKill()},D+30)}
+const trIn=(el,y,ms,d)=>{if(el)el.animate([{opacity:0,transform:"translateY("+y+"px)"},{opacity:1,transform:"none"}],{duration:ms,delay:d||0,easing:TR_E,fill:"backwards"})};
 function route(){
+  const nid=(CALCS.find(c=>c.id===location.hash.slice(1)&&!c.url)||{}).id||"",old=trCur,ani=trInit&&TR_AN&&nid!==old;let big0=null,snap=null,small0=null;
+  if(ani&&old){const st=trStage(old);big0=trBox(st);const cv=st&&st.querySelector("canvas");if(big0&&cv&&cv.width){snap=document.createElement("canvas");snap.width=cv.width;snap.height=cv.height;snap.getContext("2d").drawImage(cv,0,0)}}
+  if(ani&&!old){trY=window.pageYOffset;small0=trBox((trTile(nid)||document).querySelector(".pic"))}
+  if(trInit&&!old&&nid)trY=window.pageYOffset;
   const c=CALCS.find(c=>c.id===location.hash.slice(1)&&!c.url);
   document.body.classList.toggle("calc",!!c);
   CALCS.forEach(x=>document.body.classList.toggle("v-"+x.id,!!c&&c.id===x.id));
@@ -2376,8 +2400,14 @@ function route(){
   if(c&&c.id==="wandanschluss")setTimeout(()=>{waYaw=WA_Y0;waPitch=WA_P0;zoomReset($("waCv"));waIvSync();waDraw();if(waLast)waRun()},0);
   if(c&&c.id==="tstueck")setTimeout(()=>{tsYaw=TS_Y0;tsPitch=TS_P0;zoomReset($("tsCv"));tsDraw();if(tsLast)tsRun()},0);
   if(c&&c.id==="gsprung")setTimeout(()=>{gsYaw=GS_Y0;gsPitch=GS_P0;zoomReset($("gsCv"));gsDraw();if(gsLast)gsRun()},0);
-  window.scrollTo(0,0);
+  window.scrollTo(0,nid?0:trY); /* zurück: Übersicht wieder an der alten Stelle */
+  trCur=nid;trInit=true;
+  if(ani){trIn($("title"),6,260);
+    if(nid){const b=trBox(trStage(nid)),se=$(nid==="schifterschnitt"?"rechner":nid);if(b&&small0)trGo(nid,b,small0,true);trIn(se,14,320)}
+    else{const t=trBox((trTile(old)||document).querySelector(".pic"));if(t&&big0)trGo(old,big0,t,false,snap);
+      $("home").animate([{opacity:0,transform:"scale(.985)"},{opacity:1,transform:"none"}],{duration:300,easing:TR_E,fill:"backwards"})}}
 }
+if("scrollRestoration" in history)history.scrollRestoration="manual";
 window.addEventListener("hashchange",route);route();
 
 if("serviceWorker" in navigator&&location.protocol==="https:"&&!location.hostname.endsWith("claude.ai")){if(navigator.onLine!==false){try{navigator.serviceWorker.register("./sw.js").catch(()=>{})}catch(e){}}} /* offline (Flugmodus): keine Update-Prüfung, damit iPadOS nicht meldet */
