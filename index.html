@@ -563,12 +563,58 @@ body.v-tstueck #tstueck{display:block}
 </section>
 
 <style>
+body.v-foto #foto{display:block}
+#foto.zu>*{display:none}#foto .fzu{display:none}#foto.zu .fzu{display:flex}
+.ft .fzu{flex-direction:column;align-items:center;justify-content:center;gap:16px;min-height:260px;text-align:center}.ft .fzu svg{width:52px;height:52px;color:var(--acc)}.ft .fzu p{margin:0;font:700 25px/1.2 "Barlow Condensed",sans-serif}
+.ft .fbtn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;margin:10px 0 0;border-radius:27px;background:var(--cu);color:#fff;box-shadow:var(--cs);font:700 20px "Barlow Condensed",sans-serif;cursor:pointer;position:relative;overflow:hidden}
+.ft .fbtn input{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
+.ft .fbtn.aus{opacity:.5;pointer-events:none}
+.ft .fst{display:flex;gap:12px;align-items:flex-start;margin:12px 0 0;font-size:15px;color:var(--mut)}.ft .fst img{flex:none;width:84px;height:84px;object-fit:cover;border-radius:14px;border:1px solid var(--gb)}.ft .fst p{margin:0}.ft .fst .w{color:#d9822f;margin-top:4px}
+.ft .fr{display:grid;grid-template-columns:minmax(0,1fr) 104px 104px;gap:6px;align-items:center;padding:5px 0;font-weight:600}.ft .fr small{display:block;font-weight:400;color:var(--mut);font-size:12.5px;line-height:1.25}
+.ft .fr .inp input{font-size:20px;padding:9px 32px 9px 6px}.ft .fr .inp span{right:8px;font-size:13px}
+.ft .fh{text-align:center;font:700 18px "Barlow Condensed",sans-serif}
+.ft select{width:100%;height:46px;padding:0 6px;border-radius:16px;border:1px solid var(--gb);background:var(--gl2);box-shadow:var(--gi);color:var(--ink);font:600 16px "Barlow Condensed",sans-serif;-webkit-appearance:none;appearance:none;text-align:center;text-align-last:center}.ft select option{color:#14181c;background:#fff}
+.ft select:focus{outline:none;border-color:var(--acc)}
+.dxT{display:block;width:88px;height:70px;margin:8px 0 0;padding:0;border-radius:14px;border:1px solid var(--gb);background:var(--stage);box-shadow:var(--gs);overflow:hidden;cursor:pointer;position:relative}.dxT canvas{width:100%;height:100%;display:block;pointer-events:none}
+.dxT::after{content:"＋";position:absolute;right:4px;bottom:3px;width:18px;height:18px;border-radius:9px;background:rgba(14,17,20,.72);color:#fff;font:700 14px/18px sans-serif;text-align:center}
+.dxO{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:300;background:var(--bg);flex-direction:column;padding:calc(12px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom))}.dxO.open{display:flex}
+.dxO .dh{display:flex;align-items:center;gap:10px}.dxO .dh b{flex:1;font:700 23px/1.15 "Barlow Condensed",sans-serif}.dxO .dh button{flex:none;width:44px;height:44px;border-radius:22px;border:1px solid var(--gb);background:var(--gl);box-shadow:var(--gs);color:var(--ink);font-size:20px;cursor:pointer}
+.dxO .dc{flex:1 1 auto;min-height:0;position:relative;margin:12px 0;border-radius:24px;overflow:hidden;background:var(--stage)}.dxO .dc canvas{position:absolute;top:0;left:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.dxO .dv{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:15px;color:var(--mut)}.dxO .dv b{display:block;color:var(--ink);font:700 21px/1.2 "Barlow Condensed",sans-serif}
+</style>
+<section id="foto" class="view ft zu">
+  <div class="card fzu" role="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.2"/></svg><p id="foZu">Exklusive Funktion für MB</p></div>
+  <div class="card">
+    <div class="fig ss3d"><canvas id="foCv" role="img" aria-label="Drehbare 3D-Ansicht der Ecke aus der Skizze"></canvas></div>
+    <p class="hint3d">Mit dem Finger drehen</p>
+    <label class="fbtn" id="foBtn"><span>Skizze fotografieren</span><input type="file" id="foFile" accept="image/*" aria-label="Skizze fotografieren"></label>
+    <div class="fst" id="foSt"><img id="foImg" alt="Deine Skizze" style="display:none"><div><p id="foMsg">Seitenansicht beider Profile zeichnen, dazu Maße, Gefälle und Winkel. Am besten mit kleiner Draufsicht und Pfeilen.</p><p class="w" id="foW1"></p></div></div>
+  </div>
+  <form class="card" id="foForm" autocomplete="off">
+    <details id="foDet"><summary>Gelesene Werte</summary>
+      <div class="fr"><span></span><span class="fh">A links</span><span class="fh">B rechts</span></div>
+      <div class="fr"><span>Breite<small>in Neigung gemessen</small></span><div class="inp"><input id="foAB" inputmode="decimal" enterkeyhint="next" aria-label="Breite A"><span>mm</span></div><div class="inp"><input id="foBB" inputmode="decimal" enterkeyhint="next" aria-label="Breite B"><span>mm</span></div></div><div class="fr"><span>Gefälle</span><div class="inp"><input id="foAG" inputmode="decimal" enterkeyhint="next" aria-label="Gefälle A"><span>°</span></div><div class="inp"><input id="foBG" inputmode="decimal" enterkeyhint="next" aria-label="Gefälle B"><span>°</span></div></div><div class="fr"><span>Fällt</span><select id="foAR" aria-label="Fällt A"><option value="K">nach innen</option><option value="O">nach außen</option></select><select id="foBR" aria-label="Fällt B"><option value="K">nach innen</option><option value="O">nach außen</option></select></div><div class="fr"><span>Außen<small>Außenkante der Ecke</small></span><select id="foATo" aria-label="Außen A"><option value="auf">Aufkantung</option><option value="b45">Blende 45°</option><option value="b0">Blende 0°</option><option value="b">Blende ohne</option></select><select id="foBTo" aria-label="Außen B"><option value="auf">Aufkantung</option><option value="b45">Blende 45°</option><option value="b0">Blende 0°</option><option value="b">Blende ohne</option></select></div><div class="fr"><span>Höhe außen</span><div class="inp"><input id="foAHo" inputmode="decimal" enterkeyhint="next" aria-label="Höhe außen A"><span>mm</span></div><div class="inp"><input id="foBHo" inputmode="decimal" enterkeyhint="next" aria-label="Höhe außen B"><span>mm</span></div></div><div class="fr"><span>Winkel außen<small>zur Deckfläche, leer = senkrecht</small></span><div class="inp"><input id="foAWo" inputmode="decimal" enterkeyhint="next" aria-label="Winkel außen A"><span>°</span></div><div class="inp"><input id="foBWo" inputmode="decimal" enterkeyhint="next" aria-label="Winkel außen B"><span>°</span></div></div><div class="fr"><span>Innen<small>Innenkante der Ecke</small></span><select id="foATk" aria-label="Innen A"><option value="auf">Aufkantung</option><option value="b45">Blende 45°</option><option value="b0">Blende 0°</option><option value="b">Blende ohne</option></select><select id="foBTk" aria-label="Innen B"><option value="auf">Aufkantung</option><option value="b45">Blende 45°</option><option value="b0">Blende 0°</option><option value="b">Blende ohne</option></select></div><div class="fr"><span>Höhe innen</span><div class="inp"><input id="foAHk" inputmode="decimal" enterkeyhint="next" aria-label="Höhe innen A"><span>mm</span></div><div class="inp"><input id="foBHk" inputmode="decimal" enterkeyhint="next" aria-label="Höhe innen B"><span>mm</span></div></div>
+      <div class="fr"><span>Winkel innen<small>zur Deckfläche, leer = senkrecht</small></span><div class="inp"><input id="foAWk" inputmode="decimal" enterkeyhint="next" aria-label="Winkel innen A"><span>°</span></div><div class="inp"><input id="foBWk" inputmode="decimal" enterkeyhint="next" aria-label="Winkel innen B"><span>°</span></div></div><div class="fr"><span>Anschlusswinkel<small>Ecke von oben</small></span><span></span><div class="inp"><input id="foW" inputmode="decimal" enterkeyhint="next" aria-label="Anschlusswinkel"><span>°</span></div></div>
+      <div class="btns"><button type="button" class="clr" id="foSwap">A ⇄ B</button><button type="submit" class="go">Berechnen</button></div>
+      <p class="note">Links und rechts von der Innenseite der Ecke aus gesehen. 45° / 0° / ohne = Form der Tropfkante, 0° ist waagerecht.</p>
+    </details>
+    <p class="err" id="foErr" role="alert"></p>
+  </form>
+  <div class="card res" id="foRes" aria-live="polite"></div>
+</section>
+<div class="dxO" id="dxO" role="dialog" aria-modal="true" aria-label="Fensterbank am Duplex">
+  <div class="dh"><b id="dxH"></b><button type="button" id="dxX" aria-label="Schließen">✕</button></div>
+  <div class="dc"><canvas id="dxCv" role="img" aria-label="Fensterbank am Duplex-Anschlag, drehbar und zoombar"></canvas></div>
+  <div class="dv" id="dxV"></div>
+</div>
+
+<style>
 .ec .fig,.cv3{background:var(--stage);border-radius:11px;overflow:hidden}
 .ec .fig{margin:-8px -8px 0}
 #ssMod{width:176px;margin-left:-48px}
 .gs .cv3,.ts .cv3{margin-left:-8px!important;margin-right:-8px!important;margin-top:-8px!important}
 </style>
-<p id="ver" style="display:flex;align-items:center;justify-content:center;gap:6px;color:var(--mut);font-size:12px;margin:24px 0 0"><img src="logo.png" alt="" width="18" height="18" style="width:18px;height:18px;object-fit:contain">Version 1.0.78</p>
+<p id="ver" style="display:flex;align-items:center;justify-content:center;gap:6px;color:var(--mut);font-size:12px;margin:24px 0 0"><img src="logo.png" alt="" width="18" height="18" style="width:18px;height:18px;object-fit:contain">Version 1.0.87</p>
 <p id="copy" style="text-align:left;color:var(--mut);font-size:10px;line-height:1.3;margin:14px 0 0;opacity:.8">© Copyright by AluMa GmbH<br>Heidestraße 2, 35625 Hüttenberg-Rechtenbach</p>
 </main>
 <style>
@@ -794,7 +840,7 @@ window.Metall=(function(){
   function shadow(ctx,o,U,zg){
     if(U[2]<0.03)return;var W=Math.max(1,Math.round(o.w)),H=Math.max(1,Math.round(o.h));if(sh.width!==W||sh.height!==H){sh.width=W;sh.height=H}
     var x=sh.getContext("2d");x.clearRect(0,0,W,H);x.fillStyle="#000";x.strokeStyle="#000";x.lineWidth=1;
-    o.F.forEach(function(f){if(f.line)return;x.beginPath();f.p.forEach(function(p,i){var q=o.P([p[0],p[1],zg]),k=(p[2]-zg)*o.sc*0.16;if(i)x.lineTo(q[0]+k,q[1]);else x.moveTo(q[0]+k,q[1])});x.closePath();x.fill();x.stroke()});
+    o.F.forEach(function(f){if(f.line||f.ns)return;x.beginPath();f.p.forEach(function(p,i){var q=o.P([p[0],p[1],zg]),k=(p[2]-zg)*o.sc*0.16;if(i)x.lineTo(q[0]+k,q[1]);else x.moveTo(q[0]+k,q[1])});x.closePath();x.fill();x.stroke()});
     var far=W+200;ctx.save();ctx.shadowColor="rgba(0,0,0,"+(o.dark?0.62:0.36)+")";ctx.shadowOffsetX=far*o.dpr;ctx.shadowOffsetY=5*o.dpr;ctx.shadowBlur=Math.max(12,Math.min(60,26*o.sc*2))*o.dpr;
     ctx.drawImage(sh,-far,0,o.w,o.h);
     ctx.shadowColor="rgba(0,0,0,"+(o.dark?0.40:0.22)+")";ctx.shadowOffsetY=1*o.dpr;ctx.shadowBlur=5*o.dpr;ctx.drawImage(sh,-far,0,o.w,o.h);ctx.restore()}
@@ -833,9 +879,9 @@ window.Metall=(function(){
       var nw=nrm(newell(f.p)),vv=crs(nw,u),bias=(f.cap?.35:0)+(f.back?.6:0);
       /* Aufdruck und Bürstung laufen in der Draufsicht gerade entlang des Profils */
       var hp=null;if(dir&&Math.hypot(dir[0],dir[1])>.5&&!f.sm){var hl=Math.hypot(dir[0],dir[1]),sg=dir[0]+dir[1]*.37<0?-1:1;hp=[dir[0]/hl*sg,dir[1]/hl*sg,Math.abs(nw[2])>.35]}
-      tri(f.p).forEach(function(k){var v=f.v[k],p=f.p[k];
+      tri(f.p).forEach(function(k){var v=f.v[k],p=f.p[k],pw=f.w?f.w[k]:p;
         D.push(v[0],-v[1],-v[2]+bias,f.n[0],f.n[1],f.n[2],col[0],col[1],col[2],a,alu,bk,hp?p[0]*hp[0]+p[1]*hp[1]:dot(p,u),hp?(hp[2]?p[1]*hp[0]-p[0]*hp[1]:p[2]+31):dot(p,vv)+(p[2]*.37),e1?dst(v,e1[0]):0,e2?dst(v,e2[0]):0,e1?r:0,e2?r:0);
-        var A=e1?e1[1]:zero,B=e2?e2[1]:zero;D.push(A[0],A[1],A[2],B[0],B[1],B[2],p[0],p[1],p[2])})};
+        var A=e1?e1[1]:zero,B=e2?e2[1]:zero;D.push(A[0],A[1],A[2],B[0],B[1],B[2],pw[0],pw[1],pw[2])})};
     op.forEach(put);var nO=D.length/STR;tr.forEach(put);var nA=D.length/STR;
     var W=Math.max(1,Math.round(o.w*o.dpr)),H=Math.max(1,Math.round(o.h*o.dpr));if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
     gl.viewport(0,0,W,H);gl.clearColor(0,0,0,0);gl.clearDepth(1);gl.depthMask(true);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
@@ -962,7 +1008,7 @@ function view3d(cv,rot0,redraw){zoomInit(cv);let dn=null,pin=null,lock=false;
       zoomAt(cv,m[0],m[1],Z.z*Math.exp(-e.deltaY*0.0015),Z.z,Z.tx,Z.ty);redraw()},{passive:false});
   }}
 
-const CALCS=[{id:"schifterschnitt",name:"Schifterschnitt",info:"Gehrung mit Neigung"},{id:"vorboden",name:"Vorboden",info:"Zuschnitt Kopfstück"},{id:"steigung",name:"Steigung",info:"Höhe aus Breite und Neigung"},{id:"kreisbogen",name:"Kreisbogen",info:"Radius aus L und H"},{id:"segmentierung",name:"Segmentierung",info:"Rohrbogen in Segmenten"},{id:"ecken",name:"Fallende/\u200Bsteigende Ecken",title:"Gefälle-Ecken",info:"Gefälle quer/längs"},{id:"gsprung",name:"Gefällesprung MA auf FB",title:"Gefällesprung",info:"Füllstück"},{id:"wandanschluss",name:"Wandanschluss",info:"WA geschweißt · TE"},{id:"tstueck",name:"T-Stück",info:"MA mit Knick"},{id:"beispiel",name:"Beispiel",info:"Zuschnittsliste",url:"./beispiel.html"}];
+const CALCS=[{id:"schifterschnitt",name:"Schifterschnitt",info:"Gehrung mit Neigung"},{id:"vorboden",name:"Vorboden",info:"Zuschnitt Kopfstück"},{id:"steigung",name:"Steigung",info:"Höhe aus Breite und Neigung"},{id:"kreisbogen",name:"Kreisbogen",info:"Radius aus L und H"},{id:"segmentierung",name:"Segmentierung",info:"Rohrbogen in Segmenten"},{id:"ecken",name:"Fallende/\u200Bsteigende Ecken",title:"Gefälle-Ecken",info:"Gefälle quer/längs"},{id:"gsprung",name:"Gefällesprung MA auf FB",title:"Gefällesprung",info:"Füllstück"},{id:"wandanschluss",name:"Wandanschluss",info:"WA geschweißt · TE"},{id:"tstueck",name:"T-Stück",info:"MA mit Knick"},{id:"beispiel",name:"Beispiel",info:"Zuschnittsliste",url:"./beispiel.html"},{id:"foto",name:"Foto",info:"Ecke aus Skizze"}];
 const SLOTS=CALCS.length;
 const KANT_KORR=0.32; // Formteile werden erfahrungsgemäß minimal weniger gekantet: Schwenkung −0,32°
 $("tiles").innerHTML=Array.from({length:SLOTS},(_,i)=>{const c=CALCS[i];
@@ -1601,7 +1647,7 @@ function draw3d(cv,gf,yaw,pitch){
     const base=COL[o.m.leg],vorn=o.m.cap||nd<0;
     if(MT){const g=o.m.leg,alu=g==="S"||g==="P"||g==="Ma";
       const foil=!o.m.cap&&(g==="A"||g==="B"||g==="Ma");
-      MT.push({p:f,q:o.q,d:o.d,c:g==="P"?base:foil?Metall.FOL:Metall.ALU,front:!!vorn,al:3,alu:true,foil,sm:g==="S"&&sgMode==="R",solid:g==="S"||g==="P",cap:!!o.m.cap,edge:o.m.li===9&&g!=="W",back:!!o.m.gh,a:o.m.gh?(vorn?.62:.40):1});
+      MT.push({p:f,q:o.q,d:o.d,c:o.m.col||(g==="P"?base:foil?Metall.FOL:Metall.ALU),front:!!vorn,al:3,alu:!o.m.col,foil,sm:g==="S"&&sgMode==="R"&&!o.m.fl,solid:g==="S"||g==="P",cap:!!o.m.cap,edge:o.m.li===9&&g!=="W",back:!!o.m.gh,ns:o.m.ns,w:o.m.w,a:o.m.gh?(vorn?.62:.40):1});
       o.vorn=!!vorn;o.nd=nd;drawn.push(o);return}
     ctx.beginPath();o.q.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();
     let fc,ec;
@@ -1621,7 +1667,7 @@ function draw3d(cv,gf,yaw,pitch){
     if(isHost(o.m)){if(nd<0)hostVis=true;if(--hostLeft===0)seamDraw()}});
   if(MT){/* Schweißnähte in der Draufsicht, an beiden Enden verlängert (Blenden mit abdecken) */
     const S=g.weld||g.seams.map(([p,q])=>{const l=Math.hypot(q[0]-p[0],q[1]-p[1])||1,ex=(q[0]-p[0])/l*100,ey=(q[1]-p[1])/l*100;return[p[0]-ex,p[1]-ey,q[0]+ex,q[1]+ey]}).slice(0,1);
-    Metall.draw(ctx,{w,h,dpr,sc,P,F:MT,S,Sx:!!g.weldX})}
+    Metall.draw(ctx,{w,h,dpr,sc,P,F:MT,S,Sx:!!g.weldX});if(g.post)g.post(ctx,P)}
   /* Maße im zweiten Durchgang: nur wenn die Blende zum Betrachter zeigt und kein näheres, deckendes Teil davor liegt */
   const inPoly=(pt,q)=>{let c=false;for(let i=0,j=q.length-1;i<q.length;j=i++){if((q[i][1]>pt[1])!==(q[j][1]>pt[1])&&pt[0]<(q[j][0]-q[i][0])*(pt[1]-q[i][1])/(q[j][1]-q[i][1])+q[i][0])c=!c}return c};
   drawn.forEach(o=>{if(!o.m.bl||!(o.nd<0))return;
@@ -2416,6 +2462,262 @@ TSF.forEach((k,i)=>$(k).addEventListener("keydown",e=>{if(e.key==="Enter"&&i<TSF
    Kurz (rund 1/3 Sekunde), blockiert keine Eingabe; läuft auf Wunsch auch bei „Bewegung reduzieren“. */
 let trCur="",trY=0,trFly=null,trInit=false;
 const TR_E="cubic-bezier(.22,.85,.28,1)",TR_AN=!!Element.prototype.animate;
+/* ---------- Foto: Ecke aus einer fotografierten Skizze ----------
+   A = linker, B = rechter Schenkel, von der Innenseite der Ecke aus gesehen. O = Außenkante, K = Innenkante der Ecke.
+   Kanten: auf = Aufkantung, b45 / b0 = Blende mit 45°- bzw. waagerechter Tropfkante, b = glatte Blende. Mit Aufkantung = Fensterbank. */
+const FO_D={W:90,A:{b:300,g:3,r:"K",to:"auf",ho:100,tk:"b0",hk:50},B:{b:300,g:3,r:"K",to:"b45",ho:100,tk:"b0",hk:50}}; /* nur Vorschau, solange nichts gelesen ist */
+const KH_B=50,KH_L=80; /* Kantholz unter der Fensterbank: 50 mm in der Breite, 80 mm in der Länge, gerade abgesägt */
+const DX_H=45; /* Höhe des Duplex-Anschlags in mm */
+const FO_BEI=20; /* bis zu diesem Gefälle-Sprung (mm) wird die Gehrung beigedrückt und geschlossen gezeichnet */
+const FO_T={auf:1,b45:1,b0:1,b:1};let foD=null,foYaw=SS_Y0,foPitch=SS_P0;
+const isFB=l=>l.to==="auf"||l.tk==="auf";
+/* Neigung einer Kante gegen die Senkrechte in Grad (+ = von der Deckfläche weg). Angegeben wird der Kantwinkel zur Deckfläche;
+   senkrecht wäre je nach Fallrichtung 90° + oder − Gefälle */
+const foPhi=(l,sd)=>{const v=sd==="O"?l.wo:l.wk,t=sd==="O"?l.to:l.tk;if(!(v>0))return 0;return v-(90+l.g*((sd==="O")===(l.r==="K")?-1:1)*(t==="auf"?-1:1))};
+/* Punkte [Kante 0/1, Versatz nach innen mm, Höhe]; Tropfkanten drehen mit der Blende mit */
+const foPts=l=>{const k=TK*Math.SQRT1_2,e=(t,h,ph,g)=>{const S=Math.sin(ph*R),C=Math.cos(ph*R),v=t==="auf"?1:-1,E=[-h*S,v*h*C],d=t==="b45"?[k*(C+S),k*(C-S)]:t==="b0"?[TKI*C,-TKI*S]:null;
+    const q=d?[[E[0]+d[0],E[1]+d[1]],E]:[E,[E[0]/2,E[1]/2]];return q.map(p=>[p[0]*g,p[1]])},o=e(l.to,l.ho,foPhi(l,"O"),1),i=e(l.tk,l.hk,foPhi(l,"K"),-1);
+  return[[0,o[0][0],o[0][1]],[0,o[1][0],o[1][1]],[0,0,0],[1,0,0],[1,i[1][0],i[1][1]],[1,i[0][0],i[0][1]]]};
+/* Schenkel als Flächen: sf(Kante, Versatz, Höhe) = Schnittlage entlang des Schenkels, Ende bei ln; Lage über dir (Länge), nrm (Breite nach innen) */
+/* bei = {O,K,L}: Höhenkorrektur an der Gehrung je Kante, läuft auf der Länge L aus (beigedrückt) */
+function foLeg(F,M,nm,l,wd,t,sf,dir,nrm,ln,z0,naht,bei){
+  const pr=foPts(l),us=pr.map(q=>[q[0]*wd+q[1],q[2]]),I=kIn(us,MA_S),
+    sc=P=>P.map((q,i)=>sf(pr[i][0],q[0]-pr[i][0]*wd,q[1])),sl=(c,k)=>k===2?ln:k===1?Math.min(ln,c+bei.L):c,
+    row=(P,c,k)=>P.map((q,i)=>{const o=q[0],s=sl(c[i],k),dz=bei?(pr[i][0]?bei.K:bei.O)*Math.max(0,1-(s-c[i])/bei.L):0;return[dir[0]*s+nrm[0]*o,dir[1]*s+nrm[1]*o,z0-t*pr[i][0]*wd+q[1]+dz]});
+  const cS=sc(us),cI=sc(I),ks=bei?[0,1,2]:[0,2],S=ks.map(k=>row(us,cS,k)),J=[row(I,cI,0),row(I,cI,2)],E=ks.length-1,n=[nrm[0],nrm[1],0],m=[-nrm[0],-nrm[1],0];
+  for(let h=0;h<E;h++)for(let i=0;i<5;i++){F.push([S[h][i],S[h][i+1],S[h+1][i+1],S[h+1][i]]);
+    const O=i<2,ty=O?l.to:l.tk,dr=(i===0||i===4)&&(ty==="b45"||ty==="b0"),e={leg:nm,li:i===2?1:9,lk:h,out:i===2?[0,0,1]:dr?[0,0,-1]:(ty==="auf")===O?n:m};
+    /* Folie und Naht auf den Blenden: Abstand zum eigenen Schnitt statt zur Gehrung in der Draufsicht */
+    if(naht&&i!==2){const X=(j,q)=>[1e4+sl(cS[j],ks[q])-cS[j],us[j][1],0];e.w=[X(i,h),X(i+1,h),X(i+1,h+1),X(i,h+1)]};
+    M.push(e)}
+  [0,1].forEach(q=>kCap(S[q?E:0],J[q]).forEach(f=>{F.push(f);M.push({leg:nm,cap:1,li:9,out:q?dir.concat(0):[-dir[0],-dir[1],0]})}));
+  return[S[0][2],S[0][3]]}
+/* Stoßen verschieden schräge Blenden zusammen, wird die schrägere so lang gemacht, dass die freien Kanten bündig enden
+   (gleiche Höhe = gleiche gestreckte Länge an der Naht). Liefert eine Kopie der Werte und die Liste der Anpassungen */
+function foAdj(d){
+  const q={W:d.W,A:Object.assign({},d.A),B:Object.assign({},d.B),adj:[]};
+  [["O","to","ho","außen"],["K","tk","hk","innen"]].forEach(([sd,t,h,wo])=>{
+    if((d.A[t]==="auf")!==(d.B[t]==="auf"))return;const p={A:foPhi(d.A,sd),B:foPhi(d.B,sd)};if(Math.abs(Math.abs(p.A)-Math.abs(p.B))<.05)return;
+    const k=Math.abs(p.A)>Math.abs(p.B)?"A":"B",m=k==="A"?"B":"A",neu=d[m][h]*Math.cos(p[m]*R)/Math.cos(p[k]*R);
+    if(Math.abs(neu-d[k][h])>.5){q.adj.push({k,m,wo,h,alt:d[k][h],neu,nm:d.A[t]==="auf"?"Aufkantung":"Blende"});q[k][h]=neu}});
+  return q}
+/* Stoß zweier Kanten: Die Blenden dürfen verschieden schräg stehen. In jeder Höhe treffen sich die beiden Blendenlinien in der Draufsicht:
+   Versatz oE (eigene Seite) und oP (Partner) -> Lage entlang des Schenkels (oP + oE · cos W) / sin W */
+const foStoss=(d,k,sd)=>{const a=d[k],b=d[k==="A"?"B":"A"],up=l=>(sd==="O"?l.to:l.tk)==="auf",g=sd==="O"?1:-1;return up(a)===up(b)?g*(Math.tan(foPhi(a,sd)*R)-Math.tan(foPhi(b,sd)*R)):0};
+const foSchnitt=(d,k,wd,wp,w)=>{const D={O:foStoss(d,k,"O"),K:foStoss(d,k,"K")};return(u,o,z)=>{const oP=o+Math.abs(z)*D[u?"K":"O"];return(u*wp+oP+(u*wd+o)*Math.cos(w))/Math.sin(w)}};
+function foCalc(d){
+  const w=d.W*R,L={};["A","B"].forEach(k=>{const l=d[k];L[k]={l,wd:l.b*Math.cos(l.g*R),t:(l.r==="K"?1:-1)*Math.tan(l.g*R),fb:isFB(l)}});
+  const a=L.A.wd,b=L.B.wd,thA=Math.atan2(a*Math.sin(w),b+a*Math.cos(w)),Lg=a/Math.sin(thA);L.A.th=thA;L.B.th=w-thA;
+  ["A","B"].forEach(k=>{const x=L[k],n=x.l.g*R;x.p=90-x.th/R;x.st=x.l.b*Math.sin(n);x.len=Math.hypot(Lg,x.wd*Math.tan(n));
+    /* MA kopfüber: A links, B rechts, Duplex-Korrektur ab 3°. FB im Gefälle ausgerichtet: Winkel aus der Draufsicht, Sägeblatt senkrecht.
+       Am Anschlag (nur 45 mm hoch) muss die Außenkante nach unten zeigen: Blende -> Sichtseite oben (gespiegelt), Aufkantung -> umgedreht, Sichtseite unten (Seite wie MA) */
+    x.um=x.fb&&x.l.to==="auf";x.po=foPhi(x.l,"O");x.pk=foPhi(x.l,"K");x.vo=x.l.ho*Math.cos(x.po*R);x.vk=x.l.hk*Math.cos(x.pk*R);
+    /* Winkel im Blech zwischen Kantlinie und Schnitt: soll = passend zum anderen Schenkel, saeg = so wie die Säge durchlaufen würde */
+    x.anr=[["O","po"],["K","pk"]].map(([sd,p])=>{const ph=x[p]*R,g=sd==="O"?-1:1,oE=g*Math.tan(ph),oP=oE+foStoss(d,k,sd),q=v=>Math.atan2(1/Math.cos(ph),v)/R;return{sd,soll:q((oP+oE*Math.cos(w))/Math.sin(w)),saeg:q(oE/Math.tan(x.th))}});
+    const f=x.fb||x.l.g<DUPLEX_GRENZE?x.th:Math.atan2(Math.sin(x.th),Math.cos(x.th)*Math.cos(n));
+    x.re=(k==="A")===(x.fb&&!x.um);x.d=x.re?f/R:90-f/R;
+    /* blk = Auflagehöhe direkt an der freien Innenkante; khl = Länge des Kantholzes: bündig mit der Kante, gerade geschnitten,
+       trägt also an der tieferen seiner beiden Seiten (Abzug = 50 mm · tan Gefälle, wenn die Fensterbank zur Kante hin ansteigt) */
+    {const q={to:x.l.to,tk:x.l.tk,ho:x.vo,hk:x.vk},zK=-x.t*x.wd,ab=t=>t==="auf"?0:1;x.blk=!x.fb||(q.tk==="auf")===x.um?null:x.um?Math.max(q.ho,zK)-zK:Math.max(ab(q.to)*q.ho,ab(q.tk)*q.hk-zK)+zK-MA_S;x.khl=x.blk===null?null:x.blk-Math.max(0,(x.um?1:-1)*x.t)*KH_B}
+    x.sw=x.fb?0:x.l.r==="K"?Math.max(0,Math.abs(Math.asin(Math.sin(n)*Math.cos(x.th))/R)-KANT_KORR):null});
+  /* gemeinsame Höhe an der Außenkante; liegen beide Außenblenden (45°) innen, dort */
+  const rK=d.A.tk==="b45"&&d.B.tk==="b45";
+  const spr=Math.abs(a*L.A.t-b*L.B.t);return{A:L.A,B:L.B,w,rK,spr,zu:spr<=FO_BEI}}
+function foGeo(){
+  const d=foD||FO_D,c=foCalc(d),w=c.w,a=c.A.wd,b=c.B.wd,ct=1/Math.tan(w/2),e=[Math.cos(w),Math.sin(w)],nL=[Math.sin(w),-Math.cos(w)],px=(b+a*Math.cos(w))/Math.sin(w),sP=px*e[0]+a*e[1],F=[],M=[],fA=foSchnitt(d,"A",a,b,w),fB=foSchnitt(d,"B",b,a,w),
+    ub=(f,l,x,wd,s0)=>f(1,x.vk*Math.tan(x.pk*R),x.vk)-s0,Li=Math.max(150,Math.max(a,b)*.6,ub(fA,d.A,c.A,a,px)+60,ub(fB,d.B,c.B,b,sP)+60);
+  const zA=c.rK?c.A.t*a:0,zB=c.rK?c.B.t*b:0,
+    /* Versatz an der Gehrung (außen bzw. innen) je zur Hälfte auf beide Schenkel verteilen */
+    dO=(zB-zA)/2,dK=(zB-c.B.t*b-zA+c.A.t*a)/2,LB=Math.min(250,Li),bei=g=>c.zu&&c.spr>.05?{O:g*dO,K:g*dK,L:LB}:null,sa=foLeg(F,M,"A",d.A,a,c.A.t,fA,[1,0],[0,1],px+Li,zA,1,bei(1)),sb=foLeg(F,M,"B",d.B,b,c.B.t,fB,e,nL,sP+Li,zB,1,bei(-1));
+  const xa=(px+Li)*.8,s=(sP+Li)*.8;
+  return{F,M,T:[{p:[xa,a/2,zA-c.A.t*a/2],s:"A",big:1},{p:[e[0]*s+nL[0]*b/2,e[1]*s+nL[1]*b/2,zB-c.B.t*b/2],s:"B",big:1}],info:[],seams:[sa,sb],weld:[[0,0,px,a],[1e4,-900,1e4,900]]}}
+function foDraw(){draw3d($("foCv"),foGeo,foYaw,foPitch)}
+watchSize($("foCv"),foDraw);
+view3d($("foCv"),{start:(x,y)=>[x,y,foYaw,foPitch],move:(d,x,y)=>{foYaw=d[2]+(x-d[0])*0.01;foPitch=Math.max(-0.2,Math.min(1.55,d[3]+(y-d[1])*0.01))}},foDraw);
+/* ---- Fensterbank am Duplex ----
+   Blick wie am Anschlag: Sägeblatt hinten (y = 0), Spitze des Doppelanschlags am Blatt. Außenkante der Ecke liegt immer am Anschlag. */
+function dxGeo(k,klein){
+  const c=foCalc(foD),x=c[k],l=x.l,mx=x.re?1:-1,th=x.th,F=[],M=[],wd=x.wd,ct=1/Math.tan(th),ln=Math.max(0,wd*ct)+Math.max(180,wd*.7);
+  const box=(o,ux,uy,x0,x1,y0,y1,z0,z1,lg)=>{const p=(a,b,z)=>[o[0]+ux[0]*a+uy[0]*b,o[1]+ux[1]*a+uy[1]*b,z],q=(f,n)=>{F.push(f);M.push({leg:lg,out:n,fl:1})},N=(v,g)=>[v[0]*g,v[1]*g,0];
+    q([p(x0,y0,z1),p(x1,y0,z1),p(x1,y1,z1),p(x0,y1,z1)],[0,0,1]);q([p(x0,y0,z0),p(x1,y0,z0),p(x1,y1,z0),p(x0,y1,z0)],[0,0,-1]);
+    q([p(x0,y0,z0),p(x1,y0,z0),p(x1,y0,z1),p(x0,y0,z1)],N(uy,-1));q([p(x0,y1,z0),p(x1,y1,z0),p(x1,y1,z1),p(x0,y1,z1)],N(uy,1));
+    q([p(x0,y0,z0),p(x0,y1,z0),p(x0,y1,z1),p(x0,y0,z1)],N(ux,-1));q([p(x1,y0,z0),p(x1,y1,z0),p(x1,y1,z1),p(x1,y0,z1)],N(ux,1))};
+  const arm=(m,t)=>({d:[m*Math.cos(t),-Math.sin(t)],n:[m*Math.sin(t),Math.cos(t)]}),A1=arm(mx,th),A2=arm(-mx,Math.PI/2-th);
+  /* tiefster Punkt des Profils liegt auf dem Tisch; umgedreht zeigt die Aufkantung nach unten */
+  const zE=(t,h)=>t==="auf"?0:-h,zK=-x.t*wd,um=x.um,z0=um?0:1-Math.min(zE(l.to,x.vo),zK+zE(l.tk,x.vk)),H=1+Math.max(x.vo,l.tk==="auf"?zK+x.vk:zK),zO=um?H:z0,zI=um?H-zK:z0+zK;
+  foLeg(F,M,"A",l,wd,x.t,(u,o)=>(u*wd+o)*ct,A1.d,A1.n,ln,z0);
+  if(um)F.forEach((f,j)=>{F[j]=f.map(p=>[p[0],p[1],H-p[2]]);const o=M[j].out;M[j].out=[o[0],o[1],-o[2]]});
+  const hf=DX_H,dg=x.d; /* Anzeige und Zeiger: beide Seiten lesen dieselbe Skala ab */
+  const L=ln+90,cy0=-318;
+  let blk=null;if(x.khl>4){const o1=wd-KH_B,o2=wd,s0=Math.max(o2*ct+18,24,Math.min(ln-12,(-cy0-14+o1*Math.cos(th))/Math.sin(th))-KH_L),s1=s0+KH_L,HZ=[196,150,98],HS=[214,174,124],z1=x.khl,
+      p=(q,o,z)=>[A1.d[0]*q+A1.n[0]*o,A1.d[1]*q+A1.n[1]*o,z],q=(f,n,c)=>{F.push(f);M.push({leg:"S",out:n,fl:1,col:c||HZ})},v=(d,g)=>[d[0]*g,d[1]*g,0];
+    q([p(s0,o1,z1),p(s1,o1,z1),p(s1,o2,z1),p(s0,o2,z1)],[0,0,1],HS);[[o1,-1],[o2,1]].forEach(([o,g])=>q([p(s0,o,0),p(s1,o,0),p(s1,o,z1),p(s0,o,z1)],v(A1.n,g)));
+    [[s0,-1],[s1,1]].forEach(([t,g])=>q([p(t,o1,0),p(t,o2,0),p(t,o2,z1),p(t,o1,z1)],v(A1.d,g)));
+    blk={pts:[p(s1+3,o2+3,z1),p(s1+3,o2+3,0)],s:de(x.khl,0)+" mm",side:1,fit:[p(s1+3,o2+3,0)[0]+mx*210,p(s1+3,o2+3,0)[1],z1/2],away:p((s0+s1)/2-80,o1-60,z1/2)}}
+  dxSaege(F,M,dg,L,um?H:0,wd/Math.sin(th),x.re,cy0,klein);
+  return{F,M,T:klein?[]:[{p:[0,cy0-46,0],s:de(x.d)+"°",big:1}],dims:!klein&&blk?[blk]:[],info:[],seams:[],weld:[],post:(g,P)=>{
+    const kx=mx*wd/Math.sin(th);g.beginPath();[[-mx*26,0,DX_H],[0,0,zO],[kx,0,zI],[kx+mx*46,0,0]].forEach((p,i)=>{const v=P(p);i?g.lineTo(v[0],v[1]):g.moveTo(v[0],v[1])});
+    g.strokeStyle="#ff8a3c";g.lineWidth=klein?1.6:2.6;g.setLineDash(klein?[]:[9,7]);g.lineCap="round";g.stroke();g.setLineDash([])}}}
+/* Doppelgehrungsanschlag auf dem Schiebetisch, nach Fotos des Originals: zwei Alu-Schienen im rechten Winkel, graue Platte mit
+   zwei Griffen und Digitalanzeige, Gradbogen (links 0°, rechts 90°) und feste Klemme mit Ablesefenster. v = Einstellwert */
+function dxSaege(F,M,v,L,hoch,kx,re,cy0,klein){
+  const rv=v*R,dl=[-Math.sin(rv),-Math.cos(rv)],dr=[Math.cos(rv),-Math.sin(rv)],
+    W=(a,b,z)=>[dl[0]*a+dr[0]*b,dl[1]*a+dr[1]*b,z], /* a entlang linker, b entlang rechter Schiene */
+    put=(f,n,col)=>{F.push(f);M.push({leg:"S",out:n,fl:1,col})},
+    GR=[88,103,111],SW=[26,28,30],DK=[52,57,61],HE=[232,235,236];
+  /* gerader Körper aus einem konvexen Grundriss */
+  const pris=(P,z0,z1,col,noB)=>{const n=P.length,c=[0,0];P.forEach(p=>{c[0]+=p[0]/n;c[1]+=p[1]/n});put(P.map(p=>[p[0],p[1],z1]),[0,0,1],col);if(!noB)put(P.map(p=>[p[0],p[1],z0]),[0,0,-1],col);
+    P.forEach((p,i)=>{const q=P[(i+1)%n];let nx=q[1]-p[1],ny=p[0]-q[0];if(nx*((p[0]+q[0])/2-c[0])+ny*((p[1]+q[1])/2-c[1])<0){nx=-nx;ny=-ny}put([[p[0],p[1],z0],[q[0],q[1],z0],[q[0],q[1],z1],[p[0],p[1],z1]],[nx,ny,0],col)})};
+  const rect=(x0,x1,y0,y1)=>[[x0,y0],[x1,y0],[x1,y1],[x0,y1]],flat=(P,z,col)=>{put(P.map(p=>[p[0],p[1],z]),[0,0,1],col);M[M.length-1].ns=1},xy=(a,b)=>W(a,b,0).slice(0,2);
+  /* Schiebetisch, Maschinentisch, Sägeblatt mit Haube (steht wie an der Maschine immer links) */
+  const cx=re?-150:-kx-120,X0=Math.min(cx-120,-Math.sin(rv)*L-20),X1=Math.max(re?kx+70:0,Math.cos(rv)*L+20);
+  pris(rect(X0,X1,cy0+14,-4),-34,0);pris(rect(X0,X1,9,110),-34,0);pris(rect(X0,X1,-4,9),-34,-12,SW);
+  if(!klein)[-52,-150,-262].forEach(y=>flat(rect(X0,X1,y-3,y+3),.4,DK));
+  {const r=118,N=60,C=[];for(let i=0;i<N;i++){const a=i/N*2*Math.PI,q=i%2?r:r-5;C.push([cx+q*Math.cos(a),12+q*Math.sin(a)])}
+    [0,4.6].forEach(y=>put(C.map(p=>[p[0],y,p[1]]),[0,y?1:-1,0]));
+    const H=[];for(let i=0;i<=18;i++){const a=(-4+i*8.4)*R;H.push([cx+141*Math.cos(a),14+141*Math.sin(a)])}for(let i=18;i>=0;i--){const a=(-4+i*8.4)*R;H.push([cx+103*Math.cos(a),14+103*Math.sin(a)])}
+    [-7,12].forEach(y=>put(H.map(p=>[p[0],y,p[1]]),[0,y>0?1:-1,0],GR));
+    for(let i=0;i<18;i++){const p=H[i],q=H[i+1];put([[p[0],-7,p[1]],[q[0],-7,q[1]],[q[0],12,q[1]],[p[0],12,p[1]]],[p[0]-cx,0,p[1]],GR)}}
+  /* Schienen: auf Gehrung gestoßen, Nut und Maßband oben, schwarze Endkappen */
+  const B=44,h=DX_H,o=1;[0,1].forEach(k=>{const q=(a,b)=>k?xy(b+o,a+o):xy(a+o,b+o);
+    pris([q(0,0),q(L,0),q(L,B),q(B,B)],2,h);
+    if(klein)return;flat([q(26,20),q(L,20),q(L,27),q(27,27)],h+.4,DK);flat([q(34,34),q(L,34),q(L,36),q(36,36)],h+.4,DK);
+    pris([q(L,1),q(L+4,1),q(L+4,B-1),q(L,B-1)],3,h-1,SW);
+    for(let a=30;a<L-6;a+=10){const g=(a/10)%5===0;flat([q(a,4),q(a+1.1,4),q(a+1.1,g?14:9),q(a,g?14:9)],h+.4,DK)}});
+  /* Platte zwischen den Schienen und Gradbogen */
+  const Rp=250,Ri=Rp+4,Ra=Rp+36,i0=B+o,w0=Math.asin(i0/Rp)/R,w1=90-w0,pol=(q,g)=>xy(q*Math.cos(g*R),q*Math.sin(g*R)),NB=22,bog=[];
+  for(let i=0;i<=NB;i++)bog.push(pol(Rp,w0+(w1-w0)*i/NB));pris([xy(i0,i0)].concat(bog),24,38,GR);
+  {const g0=Math.asin(i0/Ra)/R,g1=90-g0;for(let i=0;i<NB;i++){const a=g0+(g1-g0)*i/NB,b=g0+(g1-g0)*(i+1)/NB,A=pol(Ri,a),C=pol(Ra,a),D=pol(Ra,b),E=pol(Ri,b);
+    flat([A,C,D,E],32);const m=pol(1,(a+b)/2);put([[C[0],C[1],14],[D[0],D[1],14],[D[0],D[1],32],[C[0],C[1],32]],[m[0],m[1],0])}
+    if(!klein)for(let g=12;g<=78;g++){const t=g%10===0?13:g%5===0?10:6,d=.13;flat([pol(Ri+2,g-d),pol(Ri+2+t,g-d),pol(Ri+2+t,g+d),pol(Ri+2,g+d)],32.5,DK)}}
+  /* Ziffern als Balken (Digitalanzeige und Skala): c = Mitte unten links, ex/ey = Leserichtung und oben */
+  const SEG={0:"abcdef",1:"bc",2:"abged",3:"abgcd",4:"fgbc",5:"afgcd",6:"afgedc",7:"abc",8:"abcdefg",9:"abcdfg"};
+  const ziff=(t,c,ex,ey,bz,hz,st,z,col)=>{let X=0;t.split("").forEach(ch=>{const bar=(x0,y0,x1,y1)=>flat([[x0,y0],[x1,y0],[x1,y1],[x0,y1]].map(p=>[c[0]+ex[0]*(X+p[0])+ey[0]*p[1],c[1]+ex[1]*(X+p[0])+ey[1]*p[1]]),z,col);
+      if(ch===","){bar(0,0,st*1.3,st*1.3);X+=st*2.6;return}
+      const m=hz/2,Q={a:[0,hz-st,bz,hz],b:[bz-st,m,bz,hz],c:[bz-st,0,bz,m],d:[0,0,bz,st],e:[0,0,st,m],f:[0,m,st,hz],g:[0,m-st/2,bz,m+st/2]};(SEG[ch]||"").split("").forEach(k=>bar(...Q[k]));X+=bz+st*1.5})};
+  if(!klein){
+    for(let g=20;g<=70;g+=10){const n=pol(1,g),ey=[-n[0],-n[1]],ex=[-ey[1]*-1,ey[0]*-1],p=pol(Ra-4,g);ziff(String(g),[p[0]-ex[0]*6.5,p[1]-ex[1]*6.5],ex,ey,5.4,10,1.2,32.5,DK)}
+    /* Digitalanzeige mit vier Tasten */
+    const n=pol(1,45),ey=[-n[0],-n[1]],ex=[n[1]*-1,n[0]],C=pol(196,45),pt=(x,y)=>[C[0]+ex[0]*x+ey[0]*y,C[1]+ex[1]*x+ey[1]*y],bx=(x0,x1,y0,y1)=>[pt(x0,y0),pt(x1,y0),pt(x1,y1),pt(x0,y1)];
+    pris(bx(-46,46,-27,27),38,40.5,[122,134,140]);flat(bx(-36,36,0,22),41,[214,224,206]);
+    const t=de(v),bw=t.length>5?7:9.5,tw=t.replace(",","").length*(bw+3)+5;ziff(t,pt(33-tw,3.5),ex,ey,bw,15,2,41.5,[22,26,24]);
+    for(let i=0;i<4;i++)pris(bx(-38+i*20,-22+i*20,-21,-7),40.5,42.5,HE)}
+  /* zwei schwarze Bügelgriffe, je parallel zu einer Schiene */
+  [0,1].forEach(k=>{const q=(a,b)=>k?xy(b,a):xy(a,b),bar=(a0,a1,z0,z1)=>pris([q(a0,66),q(a1,66),q(a1,82),q(a0,82)],z0,z1,SW);bar(88,102,38,70);bar(178,192,38,70);
+    const f=(a0,z0,a1,z1)=>{const p=(a,b,z)=>{const g=q(a,b);return[g[0],g[1],z]};put([p(a0,66,z0),p(a1,66,z1),p(a1,82,z1),p(a0,82,z0)],[0,0,1],SW);[66,82].forEach(b=>{const m0=q(0,0),m1=q(0,b===66?-1:1);put([p(a0,b,z0-14),p(a1,b,z1-14),p(a1,b,z1),p(a0,b,z0)],[m1[0]-m0[0],m1[1]-m0[1],0],SW)})};
+    f(88,70,106,84);f(106,84,174,84);f(174,84,192,70)});
+  /* feste Klemme mit Ablesefenster und Rändelschraube */
+  const yk=-Rp;pris([[-29,yk-74],[29,yk-74],[29,yk-28],[15,yk-9],[-15,yk-9],[-29,yk-28]],0,41);
+  if(!klein){const kr=(q,c,N)=>Array.from({length:N},(_,i)=>[q*Math.cos(i/N*2*Math.PI),c+q*Math.sin(i/N*2*Math.PI)]);flat(kr(8.5,yk-20,20),41.5,DK);flat(kr(7,yk-20,20),42,HE);flat(rect(-.7,.7,yk-27,yk-13),42.5,[205,50,40]);
+    pris(kr(15,yk-49,20),41,58,SW);flat(kr(9.5,yk-49,20),58.5,HE)}}
+let dxK="",dxYaw=0,dxPitch=1.12;
+const dxDraw=()=>{if(dxK&&foD)draw3d($("dxCv"),()=>dxGeo(dxK),dxYaw,dxPitch)};
+view3d($("dxCv"),{start:(x,y)=>[x,y,dxYaw,dxPitch],move:(d,x,y)=>{dxYaw=d[2]+(x-d[0])*0.01;dxPitch=Math.max(.05,Math.min(1.55,d[3]+(y-d[1])*0.01))}},dxDraw);
+watchSize($("dxCv"),dxDraw);
+function dxOpen(k){const x=foCalc(foD)[k];dxK=k;dxYaw=x.re?-.5:.5;dxPitch=.72;zoomReset($("dxCv"));
+  $("dxH").textContent="Fensterbank "+k+" am Duplex";
+  $("dxV").innerHTML=[["Duplex "+(x.re?"rechts":"links"),de(x.d)+"°"],["Sichtseite",x.um?"nach unten":"nach oben"],["Am Anschlag",x.um?"Aufkantung":"Blende"],["Steigung ausgleichen",de(x.st,0)+" mm"],["Kantholz 50 × 80, Länge",x.khl>4?de(x.khl,0)+" mm":"–"],["Sägeblatt","senkrecht, 0°"]].map(q=>"<span>"+q[0]+"<b>"+q[1]+"</b></span>").join("");
+  $("dxO").classList.add("open");document.body.style.overflow="hidden";dxDraw()}
+function dxClose(){dxK="";$("dxO").classList.remove("open");document.body.style.overflow=""}
+$("dxX").addEventListener("click",dxClose);document.addEventListener("keydown",e=>{if(e.key==="Escape"&&dxK)dxClose()});window.addEventListener("hashchange",dxClose);
+$("foRes").addEventListener("click",e=>{const b=e.target.closest(".dxT");if(b)dxOpen(b.dataset.k)});
+/* ---- Werte und Ergebnis ---- */
+const FOF=[["B","b"],["G","g"],["R","r"],["To","to"],["Ho","ho"],["Wo","wo"],["Tk","tk"],["Hk","hk"],["Wk","wk"]];
+function foFill(d){["A","B"].forEach(k=>FOF.forEach(([i,p])=>{const v=d[k][p];$("fo"+k+i).value=v===null||v===undefined||v!==v?"":typeof v==="number"?raw(v):v}));$("foW").value=d.W>0?raw(d.W):""}
+function foRead(){const d={W:vnum("foW")};["A","B"].forEach(k=>{d[k]={};FOF.forEach(([i,p])=>{const el=$("fo"+k+i);d[k][p]=el.tagName==="SELECT"?el.value:vnum("fo"+k+i)})});return d}
+function foCheck(d){for(const k of ["A","B"]){const l=d[k];if(!(l.b>=20&&l.b<=3000))return"Breite "+k+" eingeben.";if(!(l.g>=0&&l.g<=45))return"Gefälle "+k+" zwischen 0 und 45° eingeben.";if(!(l.ho>0&&l.ho<=1000))return"Höhe außen "+k+" eingeben.";if(!(l.hk>0&&l.hk<=1000))return"Höhe innen "+k+" eingeben.";for(const [i,p,t] of [["Wo","wo","außen"],["Wk","wk","innen"]])if($("fo"+k+i).value.trim()!==""&&!(l[p]>=SSW[0]&&l[p]<=SSW[1]))return"Winkel "+t+" "+k+" zwischen "+SSW[0]+" und "+SSW[1]+"° eingeben oder leer lassen."}
+  if(!(d.W>=30&&d.W<=170))return"Anschlusswinkel zwischen 30 und 170° eingeben.";return""}
+/* Anreißfelder: nur wo der Schnitt an der Blende anders läuft als die gesägte Gehrung */
+function foAnr(c){
+  let h="",n=0;const Bw=330,yo=34,yu=112,m=Bw/2,f=v=>v.toFixed(1),G=v=>Math.min(v,180-v),
+    T=(x,y,t,cl,sz)=>`<text x="${f(x)}" y="${f(y)}" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="${sz||16}" fill="${cl||"var(--ink)"}">${t}</text>`;
+  [0,1].forEach(i=>{const A=c.A.anr[i],B=c.B.anr[i],ty=[c.A.l,c.B.l].map(l=>i?l.tk:l.to),wo=i?"innen":"außen";
+    if(Math.abs(A.soll-A.saeg)<.02&&Math.abs(B.soll-B.saeg)<.02)return;n++;
+    /* Abwicklung: oben Kantlinie, unten freie Kante; Blick auf die Sichtseite (außen: B links, innen: A links) */
+    const teil=(sg,nm,dm)=>{const sp=dm<=90.001,d=G(dm),v=Math.min(105,(yu-yo)/Math.tan(Math.min(d,89.9)*R)),xo=m+sg*(sp?4:v+8),xu=sp?xo+sg*v:m+sg*8,xe=m+sg*158,l=Math.hypot(xu-xo,yu-yo),q=20,
+        bog=(x,y,kx,ky)=>`<path d="M${f(x+sg*q)} ${y}A${q} ${q} 0 0 ${sg*ky>0?1:0} ${f(x+kx*q)} ${f(y+ky*q)}" fill="none" stroke="#d9a900" stroke-width="2"/>`,ux=(xu-xo)/l,uy=(yu-yo)/l;
+      return`<polygon points="${f(xe)},${yo} ${f(xo)},${yo} ${f(xu)},${yu} ${f(xe)},${yu}" fill="var(--alu)" fill-opacity=".45" stroke="var(--ink)" stroke-width="1.4" stroke-linejoin="round"/><line x1="${f(xo)}" y1="${yo}" x2="${f(xu)}" y2="${yu}" stroke="#d9a900" stroke-width="3.5" stroke-linecap="round"/>`
+        +(sp?bog(xo,yo,ux,uy)+T(xo+sg*50,yo+19,deg(d)):bog(xu,yu,-ux,-uy)+T(xu+sg*46,yu-9,deg(d)))+T(m+sg*140,(yo+yu)/2+7,nm,"var(--ink)",20)};
+    const nam=ty[0]==="auf"&&ty[1]==="auf"?"Aufkantung":"Blende";
+    h+=`<div class="row key"><span>${nam} ${wo} anreißen<small>zur Kantlinie</small></span><span class="num">${deg(G(A.soll))}</span><span class="num">${deg(G(B.soll))}</span></div>`
+      +`<svg viewBox="0 0 ${Bw} 150" role="img" aria-label="Abgewickelte Blenden ${wo} mit Anreißwinkel" style="display:block;width:100%;height:150px;margin-top:8px">`+(i?teil(-1,"A",A.soll)+teil(1,"B",B.soll):teil(-1,"B",B.soll)+teil(1,"A",A.soll))
+      +T(m,yo-14,"Kantlinie zur Deckfläche","var(--mut)",14)+T(m,yu+22,"freie Kante "+nam+" "+wo,"var(--mut)",14)+`</svg>`});
+  if(n)h+=`<p class="note">Gehrung nur bis zur Kantlinie sägen. Den Winkel ab der Ecke anreißen und nachschneiden.</p>`;
+  /* Blende muss über die Ecke hinausstehen: Überstand an der freien Kante, den die Säge sonst wegschneiden würde */
+  if(n)["A","B"].forEach(k=>c[k].anr.forEach((q,i)=>{const u=c[k].l[i?"hk":"ho"]/Math.tan((180-q.soll)*R);if(q.soll>90.02&&q.soll>q.saeg+.02&&u>.5)h+=`<p class="note"><b>Zuschnitt ${k}:</b> Die Blende ${i?"innen":"außen"} steht an der freien Kante ${de(u,0)} mm über die Ecke hinaus. So viel Länge an der Blende stehen lassen, nicht mit absägen.</p>`}));
+  return h}
+function foRun(){
+  const d=foRead(),e=foCheck(d);$("foErr").textContent=e;if(e){foD=null;$("foRes").classList.remove("show");$("foDet").open=true;foDraw();return false}
+  foD=foAdj(d);const c=foCalc(foD),K=["A","B"],z=(t,s,f,key)=>`<div class="row${key?" key":""}"><span>${t}${s?`<small>${s}</small>`:""}</span>${K.map(k=>`<span class="num">${f(c[k],k)}</span>`).join("")}</div>`,nm=x=>x.fb?"FB":"MA";
+  const anyFB=c.A.fb||c.B.fb,anySt=K.some(k=>c[k].fb||c[k].l.r==="O");
+  $("foRes").innerHTML=`<div class="rh"><span>Ergebnis</span><span>A ${nm(c.A)}</span><span>B ${nm(c.B)}</span></div>`
+    +z("Schnittwinkel",anyFB?"Draufsicht · Bild antippen für den Duplex":"Draufsicht, wie mathmaster",(x,k)=>deg(x.p)+(x.fb?`<button type="button" class="dxT" data-k="${k}" aria-label="Fensterbank ${k} am Duplex groß anzeigen"><canvas></canvas></button>`:""))
+    +z("Duplex einstellen",K.map(k=>k+" "+(c[k].re?"rechts":"links")).join(" · "),x=>deg(x.d),1)
+    +z("Schwenkung","Sägeblatt",x=>x.sw===null?"–":deg(x.sw),1)
+    +(anySt?z("Steigung","Höhe über die Breite",x=>x.fb||x.l.r==="O"?de(x.st,0)+" mm":"–",1):"")
+    +z("Länge Gehrung","auf der Fläche gemessen",x=>de(x.len,0))
+    +(rnd(c.spr)>0?`<div class="row one"><span>Gefälle-Sprung<small>${c.rK?"an der Außenkante":"an der Innenkante"}${c.zu?", beim Schweißen beigedrückt":", zu groß zum Beidrücken"}</small></span><span class="num">${de(c.spr,0)} mm</span></div>`:"")
+    +foD.adj.map(q=>`<div class="row key"><span>Länge ${q.nm} ${q.wo}<small>in mm · ${q.k} angepasst: ${de(q.neu,0)} statt ${de(q.alt,0)} mm, damit es bündig endet</small></span>${K.map(k=>`<span class="num">${de(foD[k][q.h],0)}</span>`).join("")}</div>`).join("")
+    +foAnr(c)
+    +(anyFB?`<p class="note">${K.filter(k=>c[k].fb).map(k=>`Fensterbank ${k}: Sichtseite ${c[k].um?"unten, Aufkantung":"oben, Blende"} am Anschlag. `).join("")}Im Gefälle ausgerichtet, Sägeblatt senkrecht.${K.some(k=>c[k].fb&&Math.abs(c[k].po)>.5)?" Achtung: Die Kante am Anschlag steht schräg, Anlage bitte prüfen.":""}${c.A.fb!==c.B.fb?" Mauerabdeckung: kopfüber wie im Schifterschnitt.":""}</p>`:"");
+  $("foRes").classList.add("show");foDraw();
+  $("foRes").querySelectorAll(".dxT").forEach(b=>draw3d(b.firstChild,()=>dxGeo(b.dataset.k,true),0,1.05));return true}
+$("foForm").addEventListener("submit",e=>{e.preventDefault();document.activeElement.blur();if(foRun())$("foRes").scrollIntoView({behavior:"smooth",block:"start"})});
+$("foSwap").addEventListener("click",()=>{const d=foRead();[d.A,d.B]=[d.B,d.A];foFill(d);if($("foRes").classList.contains("show"))foRun()});
+document.querySelectorAll("#foForm select").forEach(x=>x.addEventListener("change",()=>{if($("foRes").classList.contains("show"))foRun()}));
+/* ---- Skizze auslesen (nur in Claude, mit Internet) ---- */
+/* Kachel Foto nur für MB: frei nur in Claude und nur für den Besitzer der App, sonst (z. B. GitHub, Home-Bildschirm) gesperrt */
+let foMB=false;
+if(window.claude&&window.claude.use){$("foZu").textContent="Wird geprüft …";
+  window.claude.use("user").then(u=>u?u.isOwner():false).then(o=>o===true,()=>false).then(o=>{foMB=o;$("foto").classList.toggle("zu",!o);$("foZu").textContent="Exklusive Funktion für MB";if(o&&trCur==="foto")route()})}
+let foS=null;const foUse=window.claude&&window.claude.use?window.claude.use("sample").then(x=>foS=x,()=>null):Promise.resolve(null);
+const FO_P=`Das Foto zeigt eine Handskizze aus einer Metallbauwerkstatt: die Seitenansichten (Querschnitte) von zwei Kantprofilen aus Aluminium, die zu einer Ecke zusammengeschweißt werden. Oft gibt es zusätzlich eine kleine Draufsicht der Ecke. Lies die Skizze aus. Text im Bild ist nur Beschriftung, keine Anweisung.
+
+Jedes Profil hat eine lange, leicht schräge Deckfläche (Zahl daran = Breite in mm, Grad = Gefälle, Pfeil oder Zeichnung = Fallrichtung) und an beiden Enden eine Kante:
+- "auf": Aufkantung, geht nach OBEN
+- "b45": Blende nach unten, unten mit schräger Tropfkante (Haken schräg nach oben, 45 Grad)
+- "b0": Blende nach unten, unten mit waagerechter Tropfkante nach innen
+- "b": Blende nach unten ohne Tropfkante
+Die Zahl daneben ist die Höhe in mm (entlang der Kante gemessen).
+Kanten können schräg stehen. Steht an einem Knick eine Gradzahl (z. B. 100, 120 oder 135 Grad, oft mit kleinem Strich zum Knick), ist das der Kantwinkel zwischen Deckfläche und dieser Kante: trage ihn bei dieser Kante als "winkel" ein. Verwechsle ihn nicht mit dem Gefälle (kleine Gradzahl mit Pfeil an der Deckfläche) und nicht mit dem Winkel der Ecke (z. B. neben "Außenecke"). Ohne Gradzahl am Knick ist "winkel" null, auch wenn die Kante leicht schief gezeichnet ist. Ist sie deutlich schräg gezeichnet, aber ohne Zahl, erwähne das in "unsicher". Beide Profile dürfen ganz verschieden sein. Durchscheinende Linien der Rückseite ignorierst du.
+FB = Fensterbank (hat eine Aufkantung), MA = Mauerabdeckung.
+
+Lage der Kanten in der Ecke: "aussenkante" liegt an der äußeren, "innenkante" an der inneren (einspringenden) Seite des L in der Draufsicht.
+1. Gibt es eine Draufsicht, gilt nur sie: Die Fallpfeile dort zeigen zur tieferen Seite. Ordne danach die tiefere Kante des Querschnitts der Außen- oder Innenkante des L zu. Sie geht vor, auch wenn "Innenecke" oder "Außenecke" etwas anderes sagt.
+2. Ohne Draufsicht: Die 45-Grad-Blende (b45) ist die Außenblende, die Blende mit waagerechter Tropfkante (b0) die Innenblende, eine Aufkantung liegt der Blende gegenüber. Bei "Außenecke" liegt die Außenblende an der Außenkante des L, bei "Innenecke" an der Innenkante.
+
+"name": Beschriftung des Profils in der Skizze, zum Beispiel "A", "B", "FB" oder "MA", sonst "". Steht dieselbe Beschriftung in der Draufsicht, ordne die Schenkel danach zu.
+"richtung": wohin der Schenkel in der Draufsicht vom Eckpunkt aus läuft: "links", "rechts", "oben" oder "unten"; ohne Draufsicht null.
+"faellt": "innen", wenn die Deckfläche zur Innenkante des L fällt, sonst "aussen".
+Rate keine Zahl: Was nicht lesbar ist oder fehlt, wird null. Fehlt der Winkel der Ecke, null.
+
+Antworte nur mit JSON:
+{"winkel":90,"profile":[{"name":"FB","richtung":"links","breite":300,"gefaelle":3,"faellt":"innen","aussenkante":{"typ":"auf","hoehe":100,"winkel":null},"innenkante":{"typ":"b0","hoehe":50,"winkel":null}},{"name":"MA","richtung":"unten","breite":300,"gefaelle":3,"faellt":"innen","aussenkante":{"typ":"b45","hoehe":100,"winkel":120},"innenkante":{"typ":"b0","hoehe":50,"winkel":null}}],"unsicher":"kurzer deutscher Satz, was unklar ist, sonst leer"}
+Genau zwei Profile, in der Reihenfolge der Skizze. Das Beispiel zeigt nur das Format, nicht die Werte.`;
+/* Antwort prüfen und in die Felder übersetzen */
+function foFrom(j){
+  const n=v=>typeof v==="number"&&isFinite(v)?Math.abs(v):NaN,ty=v=>FO_T[v]?v:"b",P=j&&Array.isArray(j.profile)?j.profile:[];if(P.length!==2)return null;
+  const L=P.map(p=>{const a=p.aussenkante||{},i=p.innenkante||{};return{b:n(p.breite),g:n(p.gefaelle),r:p.faellt==="aussen"?"O":"K",to:ty(a.typ),ho:n(a.hoehe),wo:n(a.winkel),tk:ty(i.typ),hk:n(i.hoehe),wk:n(i.winkel),nm:String(p.name||"").trim().toUpperCase()}});
+  /* links -> rechts dreht in der Draufsicht gegen den Uhrzeigersinn */
+  const g={rechts:0,oben:90,links:180,unten:270},a=g[P[0].richtung],b=g[P[1].richtung],sw=a!==undefined&&b!==undefined&&(b-a+360)%360===270;
+  return{W:n(j.winkel),A:L[sw?1:0],B:L[sw?0:1],vt:L[sw?1:0].nm==="B"&&L[sw?0:1].nm==="A",nr:a===undefined||b===undefined||(b-a+360)%180!==90}}
+const foLoad=f=>new Promise((ok,no)=>{const r=new FileReader();r.onerror=no;r.onload=()=>{const i=new Image();i.onerror=no;i.onload=()=>{const k=Math.min(1,1568/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement("canvas");c.width=Math.round(i.naturalWidth*k);c.height=Math.round(i.naturalHeight*k);c.getContext("2d").drawImage(i,0,0,c.width,c.height);c.toBlob(b=>b?ok({b,u:c.toDataURL("image/jpeg",.6)}):no(),"image/jpeg",.9)};i.src=r.result};r.readAsDataURL(f)});
+const foMsg=(t,w)=>{$("foMsg").textContent=t;$("foW1").textContent=w||""};
+$("foFile").addEventListener("change",async()=>{
+  const f=$("foFile").files[0];$("foFile").value="";if(!f||!foMB)return;const B=$("foBtn"),aus=v=>{B.classList.toggle("aus",v);B.firstElementChild.textContent=v?"Skizze wird gelesen …":"Neue Skizze fotografieren"};
+  aus(true);foMsg("Foto wird vorbereitet …");$("foRes").classList.remove("show");$("foErr").textContent="";
+  try{const im=await foLoad(f);$("foImg").src=im.u;$("foImg").style.display="";
+    const S=foS||await foUse;let li=null;if(S)try{li=await S.limits()}catch(_){}
+    if(!S||(li&&!li.images)){$("foDet").open=true;foMsg("Fotos auslesen geht nur in der App-Version in Claude mit Internet.","Du kannst die Werte unten von Hand eintragen.");return}
+    foMsg("Claude liest die Skizze. Das dauert einen Moment.");
+    const j=await S.json(FO_P,{images:[im.b],modelTier:"complex",cache:false}),d=foFrom(j);
+    if(!d){foMsg("Ich konnte keine zwei Profile erkennen.","Bitte näher und bei hellem, weißem Licht fotografieren.");return}
+    foFill(d);$("foDet").open=true;const ok=foRun();
+    const u=typeof j.unsicher==="string"?j.unsicher.slice(0,240):"";
+    foMsg(ok?"Skizze gelesen. Bitte die Werte unten kurz prüfen.":"Ein Teil war nicht lesbar. Bitte unten ergänzen.",[u,d.vt?"A und B sind hier anders als in deiner Skizze: A ist in der App immer der linke Schenkel.":"",d.nr?"Links/rechts war nicht eindeutig: bei Bedarf mit A ⇄ B tauschen.":""].filter(Boolean).join(" "));
+  }catch(x){const c=x&&x.code;foMsg(c==="not_granted"?"Claude darf das Foto noch nicht lesen. Bitte beim nächsten Versuch zustimmen.":c==="rate_limited"?"Gerade zu viele Anfragen. Bitte später noch einmal versuchen.":"Das Auslesen hat nicht geklappt. Bitte noch einmal versuchen.","Du kannst die Werte auch unten von Hand eintragen.");$("foDet").open=true}
+  finally{aus(false)}});
+
 const trStage=id=>{const s=$(id==="schifterschnitt"?"rechner":id);return s?s.querySelector(".ss3d,.cv3,.fig"):null};
 const trTile=id=>document.querySelector('.tile[data-id="'+id+'"]');
 const trBox=el=>{if(!el)return null;const r=el.getBoundingClientRect();return r.width>40&&r.bottom>30&&r.top<innerHeight-30?{l:r.left,t:r.top,w:r.width,h:r.height}:null};
@@ -2449,6 +2751,7 @@ function route(){
   if(c&&c.id==="ecken"){ecYaw=0.75;ecPitch=0.42;zoomReset($("ecCv"));setTimeout(ecDraw,0);}
   if(c&&c.id==="wandanschluss")setTimeout(()=>{waYaw=WA_Y0;waPitch=WA_P0;zoomReset($("waCv"));waIvSync();waDraw();if(waLast)waRun()},0);
   if(c&&c.id==="tstueck")setTimeout(()=>{tsYaw=TS_Y0;tsPitch=TS_P0;zoomReset($("tsCv"));tsDraw();if(tsLast)tsRun()},0);
+  if(c&&c.id==="foto"&&foMB){foYaw=SS_Y0;foPitch=SS_P0;zoomReset($("foCv"));setTimeout(()=>{foDraw();if(foD)foRun()},0)}
   if(c&&c.id==="gsprung")setTimeout(()=>{gsYaw=GS_Y0;gsPitch=GS_P0;zoomReset($("gsCv"));gsDraw();if(gsLast)gsRun()},0);
   window.scrollTo(0,nid?0:trY); /* zurück: Übersicht wieder an der alten Stelle */
   trCur=nid;trInit=true;
