@@ -141,6 +141,9 @@ body.v-nie .mode{display:grid;grid-template-columns:1fr 1fr;align-items:center}
     <p class="hint3d">Mit dem Finger drehen</p>
     <div class="fig" style="display:none"><svg id="sketch" role="img" aria-label="Grundriss der Ecke mit Gehrungslinie"></svg></div>
     <form id="form" autocomplete="off">
+      <div class="f"><label id="ssManL">Manueller Modus<small>Blenden mit eigenem Kantwinkel</small></label><button type="button" class="sw2" id="ssMan" role="switch" aria-checked="false" aria-labelledby="ssManL" style="justify-self:end"><span>Aus</span><span>An</span><i></i></button></div>
+      <div class="f ssM" style="display:none"><label for="ssKa">Winkel Außenblende<small>zur Deckfläche gemessen, leer = senkrecht</small></label><div class="inp"><input id="ssKa" inputmode="decimal" enterkeyhint="next"><span>°</span></div></div>
+      <div class="f ssM" style="display:none"><label for="ssKi">Winkel Innenblende<small>zur Deckfläche gemessen, leer = senkrecht</small></label><div class="inp"><input id="ssKi" inputmode="decimal" enterkeyhint="next"><span>°</span></div></div>
       <div class="f"><label>Ausführung</label><div class="tg" id="ssMod"><button type="button" data-v="A" aria-pressed="true">Außenecke</button><button type="button" data-v="I" aria-pressed="false">Innenecke</button></div></div>
       <div class="f"><label for="neig"><span id="neigL">Neigung</span><small>Gefälle der Deckfläche</small></label><div class="inp"><input id="neig" inputmode="decimal" enterkeyhint="next"><span>°</span></div></div>
       <div class="f"><label for="ba">Breite A<small>in Neigung gemessen (auf der Deckfläche)</small></label><div class="inp"><input id="ba" inputmode="decimal" enterkeyhint="next"><span>mm</span></div></div>
@@ -175,6 +178,7 @@ code{font-size:13px;overflow-wrap:anywhere}
     <div class="row key" id="rowT"><span>Schwenkung<small>Sägeblatt</small></span><span class="num" id="tA"></span><span class="num" id="tB"></span></div>
     <div class="row key" id="rowS" style="display:none"><span>Steigung<small>links A · rechts B</small></span><span class="num" id="sA"></span><span class="num" id="sB"></span></div>
     <div class="row" id="rowL"><span>Länge Gehrung<small>auf der Fläche gemessen</small></span><span class="num" id="lA"></span><span class="num" id="lB"></span></div>
+    <div id="ssIb" style="display:none"></div>
     <p class="note" id="hint"></p>
   </div>
 
@@ -186,6 +190,7 @@ code{font-size:13px;overflow-wrap:anywhere}
       <p>θ = Winkel zwischen Gehrungslinie und Profilkante in der Draufsicht: <code>θA = atan2(A·sin W, B + A·cos W)</code>, <code>θB = W − θA</code>. Schnittwinkel wie mathmaster: <code>90° − θ</code>.</p>
       <p>Unter 3° Neigung wird der Duplex ohne Korrektur eingestellt: <code>φ = θ</code>, also gleich dem Schnittwinkel. Ab 3° Neigung auf der geneigten Fläche: <code>φ = atan(tan θ / cos Neigung)</code>. MA: A links <code>90° − φA</code>, B rechts <code>φB</code>. FB: A rechts <code>φA</code>, B links <code>90° − φB</code>. Die Schwenkung bleibt gleich.</p>
       <p>Schwenkung: <code>asin(sin Neigung · cos θ) − 0,32°</code> (Erfahrungswert, weil die Teile minimal weniger gekantet werden)</p>
+      <p>Innenblende 120° / 135°: Beide Innenblenden sind gleich hoch und stehen fest 60° / 45° unter der Waagerechten. Ihr Schnitt läuft deshalb auf der Winkelhalbierenden, unabhängig von den Breiten. Anreißwinkel auf der Blende: <code>atan(tan(W/2) / cos 60°)</code> bzw. <code>cos 45°</code>.</p><p>Manueller Modus: Die Kantwinkel werden zwischen Deckfläche und Blende gemessen. Senkrecht steht die Außenblende bei <code>90° − Neigung</code>, die Innenblende bei <code>90° + Neigung</code>. Abweichung φ davon: <code>atan(tan(W/2) / sin φ)</code>. Das Beidrücken bei ungleichen Breiten mit Gefälle ist nicht eingerechnet.</p>
       <p>Vor dem ersten Produktionsschnitt an einem Reststück prüfen.</p>
     </details>
   </div>
@@ -563,7 +568,7 @@ body.v-tstueck #tstueck{display:block}
 #ssMod{width:176px;margin-left:-48px}
 .gs .cv3,.ts .cv3{margin-left:-8px!important;margin-right:-8px!important;margin-top:-8px!important}
 </style>
-<p id="ver" style="display:flex;align-items:center;justify-content:center;gap:6px;color:var(--mut);font-size:12px;margin:24px 0 0"><img src="logo.png" alt="" width="18" height="18" style="width:18px;height:18px;object-fit:contain">Version 1.0.75</p>
+<p id="ver" style="display:flex;align-items:center;justify-content:center;gap:6px;color:var(--mut);font-size:12px;margin:24px 0 0"><img src="logo.png" alt="" width="18" height="18" style="width:18px;height:18px;object-fit:contain">Version 1.0.78</p>
 <p id="copy" style="text-align:left;color:var(--mut);font-size:10px;line-height:1.3;margin:14px 0 0;opacity:.8">© Copyright by AluMa GmbH<br>Heidestraße 2, 35625 Hüttenberg-Rechtenbach</p>
 </main>
 <style>
@@ -775,7 +780,7 @@ window.Metall=(function(){
   /* Flächennormale (Newell), auch für Vielecke */
   function newell(p){var n=[0,0,0];for(var i=0;i<p.length;i++){var a=p[i],b=p[(i+1)%p.length];n[0]+=(a[1]-b[1])*(a[2]+b[2]);n[1]+=(a[2]-b[2])*(a[0]+b[0]);n[2]+=(a[0]-b[0])*(a[1]+b[1])}return n}
   /* Vieleck in Dreiecke (Ohren abschneiden), auch für einspringende Umrisse */
-  function tri(p){var n=p.length;if(n===3)return[0,1,2];var N=newell(p),ax=Math.abs(N[0]),ay=Math.abs(N[1]),az=Math.abs(N[2]),u=ax>=ay&&ax>=az?1:0,v=az>=ax&&az>=ay?1:2;
+  function tri(p){var n=p.length;if(n===3)return[0,1,2];var N=newell(p),ax=Math.abs(N[0]),ay=Math.abs(N[1]),az=Math.abs(N[2]),u=ax>=ay&&ax>=az?1:0,v=!u&&az>=ay?1:2; /* bei genau 45° (ax = az) nicht zweimal dieselbe Achse nehmen, sonst fehlt ein Dreieck */
     var P=p.map(function(q){return[q[u],q[v]]}),ar=0,i;for(i=0;i<n;i++){var a=P[i],b=P[(i+1)%n];ar+=a[0]*b[1]-b[0]*a[1]}
     var s=ar<0?-1:1,id=[],o=[],g=0;for(i=0;i<n;i++)id.push(i);
     var cr=function(a,b,c){return s*((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]))};
@@ -874,7 +879,7 @@ const watchSize=(el,fn)=>{if(window.ResizeObserver){new ResizeObserver(()=>fn())
 const ZMAX=8;
 function zoomInit(cv){cv._z={z:1,tx:0,ty:0};return cv._z}
 function zoomClamp(cv){const Z=cv._z,w=cv.clientWidth,h=cv.clientHeight;
-  if(cv._vb)cv._vb.forEach(b=>{b.style.display=Z.z>1.0001?"none":""}); /* 120°/135°-Knöpfe nur in der Startansicht */
+  if(cv._vb)cv._vb.forEach(b=>{b.style.display=Z.z>1.0001||cv._man?"none":""}); /* 120°/135°-Knöpfe nur in der Startansicht */
   if(Z.rb){if(cv._h)cv._h.style.display=Z.z>1.0001?"flex":"none";return} /* Gummiband-Effekt läuft: nicht begrenzen */
   if(Z.z<=1.0001){Z.z=1;Z.tx=0;Z.ty=0}
   if(cv._h)cv._h.style.display=Z.z>1?"flex":"none"; /* Dreh-Knopf nur im gezoomten Zustand */
@@ -893,6 +898,10 @@ function ivButtons(cv,redraw){const par=cv.parentNode;if(getComputedStyle(par).p
 function kProfV(ha,hi,wd,tc,iv){if(!iv)return kProf(ha,hi,wd);
   const th=(iv===120?60:45)*Math.PI/180,c=Math.cos(th),sn=Math.sin(th),k=TK*Math.SQRT1_2,fx=hi*c,fz=-hi*sn,dx=fx-TKI*c,dz=fz-TKI*sn;
   return[[k/wd,-ha+k],[0,-ha],[0,0],[1,0],[1+fx/wd,fz+tc*fx],[1+dx/wd,dz+tc*dx]]}
+/* Kantprofil mit frei gestellten Blenden: pa/pi = Neigung gegen die Senkrechte (+ = nach außen), Tropfkanten drehen mit */
+function kProfM(ha,hi,wd,tc,pa,pi){const g=Math.PI/180,sa=Math.sin(pa*g),ca=Math.cos(pa*g),si=Math.sin(pi*g),ci=Math.cos(pi*g),k=TK*Math.SQRT1_2;
+  const P=(e,o,z)=>[e+o/wd,z+tc*o],ax=-ha*sa,az=-ha*ca,ix=hi*si,iz=-hi*ci;
+  return[P(0,ax+k*(ca+sa),az+k*(ca-sa)),P(0,ax,az),[0,0],[1,0],P(1,ix,iz),P(1,ix-TKI*ci,iz-TKI*si)]}
 /* Drehen mit einem Finger, Zoomen mit zwei Fingern (bzw. Mausrad) */
 function view3d(cv,rot0,redraw){zoomInit(cv);let dn=null,pin=null,lock=false;
   /* Drehen nur in der Startansicht; gezoomt verschiebt ein Finger das Bild */
@@ -1020,6 +1029,7 @@ function run(){
   if(!(s>=0&&s<=60))e="Neigung zwischen 0 und 60° eingeben.";
   else if(!(a>0&&b>0))e="Breite A und B müssen größer als 0 sein.";
   else if(!(W>=20&&W<=175))e="Anschlusswinkel zwischen 20 und 175° eingeben.";
+  else if(ssMan)for(const [id,t] of [["ssKa","Außenblende"],["ssKi","Innenblende"]]){const x=num(id);if($(id).value.trim()!==""&&!(x>=SSW[0]&&x<=SSW[1])){e="Winkel "+t+" zwischen "+SSW[0]+" und "+SSW[1]+"° eingeben oder leer lassen.";break}}
   $("err").textContent=e;if(e){$("res").classList.remove("show");return}
   const r=solve(s,a,b,W,fb);
   for(const L of ["A","B"]){const x=r[L];$("p"+L).textContent=deg(x.p);$("f"+L).textContent=deg(x.d);
@@ -1031,10 +1041,41 @@ function run(){
   if(r.A.t<0||r.B.t<0)hs.push("Ein Schnittwinkel liegt über 90°: Das Blatt muss dort in die Gegenrichtung schwenken.");
   hs.push(`Länge in der Draufsicht: ${de(r.L,1)} mm.`);
   $("hint").textContent=hs.join(" ");
-  $("res").classList.add("show");
+  ssBlende();$("res").classList.add("show");
+}
+/* Neigung der Blenden gegen die Senkrechte in Grad (+ = nach außen gestellt).
+   Manuell: Kantwinkel zwischen Deckfläche und Blende; senkrecht wäre außen 90° − Neigung, innen 90° + Neigung.
+   120°/135°: Innenblende fest 60°/45° unter der Waagerechten. */
+let ssMan=false;
+const SSW=[60,170]; /* zulässiger Kantwinkel */
+const ssKant=n=>{const k=(id,st)=>{const v=num(id);return v>=SSW[0]&&v<=SSW[1]?v:st};return{a:k("ssKa",90-n)-(90-n),i:k("ssKi",90+n)-(90+n)}};
+function ssPhi(){const n0=num("neig"),n=n0>=0&&n0<=60?n0:0,iv=$("ssCv")._iv||0;return ssMan?ssKant(n):{a:0,i:iv===120?30:iv===135?45:0}}
+/* Anreißwinkel auf der Blende zwischen Kantlinie und Schnitt, im Blech gemessen. Gleich hohe und gleich gestellte Blenden
+   treffen sich auf der Winkelhalbierenden: tan δ = tan(W/2) / sin(Neigung gegen die Senkrechte). in = Blende an der Innenkante der Ecke */
+const ssAnr=(phi,W,inK)=>Math.atan2(Math.tan(W/2*R),(inK?1:-1)*Math.sin(phi*R))/R;
+function ssBlende(){
+  const box=$("ssIb"),W=num("wink"),a=num("ba"),b=num("bb"),inn=ssMode==="I",ph=ssPhi(),iv=$("ssCv")._iv||0;
+  if(!(ssMan||iv)||!(W>=20&&W<=175)){box.style.display="none";return}
+  const L=[];if(Math.abs(ph.a)>.005)L.push(["Außenblende",ssAnr(ph.a,W,inn),inn]);if(Math.abs(ph.i)>.005)L.push(["Innenblende",ssAnr(ph.i,W,!inn),!inn]);
+  const Bw=330,yo=34,yu=112,m=Bw/2,f=n=>n.toFixed(1);
+  const T=(x,y,t,c,sz)=>`<text x="${f(x)}" y="${f(y)}" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="${sz||16}" fill="${c||"var(--ink)"}">${t}</text>`;
+  box.innerHTML=L.map(([nm,dm,inK])=>{const d=Math.min(dm,180-dm),spitz=dm<=90,v=Math.min(110,(yu-yo)/Math.tan(d*R));
+    /* Abwicklung: oben Kantlinie, unten Unterkante der Blende; spitz = unten weggeschnitten, sonst steht die Blende unten vor */
+    const teil=(sg,n)=>{const xo=m+sg*(spitz?3:v+8),xu=spitz?xo+sg*v:m+sg*8,xe=m+sg*158,l=Math.hypot(xu-xo,yu-yo),q=20,ux=(xu-xo)/l,uy=(yu-yo)/l;
+      const bog=(x,y,kx,ky)=>`<path d="M${f(x+sg*q)} ${y}A${q} ${q} 0 0 ${sg*ky>0?1:0} ${f(x+kx*q)} ${f(y+ky*q)}" fill="none" stroke="#d9a900" stroke-width="2"/>`;
+      return`<polygon points="${f(xe)},${yo} ${f(xo)},${yo} ${f(xu)},${yu} ${f(xe)},${yu}" fill="var(--alu)" fill-opacity=".45" stroke="var(--ink)" stroke-width="1.4" stroke-linejoin="round"/>`
+        +`<line x1="${f(xo)}" y1="${yo}" x2="${f(xu)}" y2="${yu}" stroke="#d9a900" stroke-width="3.5" stroke-linecap="round"/>`
+        +(spitz?bog(xo,yo,ux,uy)+T(xo+sg*50,yo+19,deg(d)):bog(xu,yu,-ux,-uy)+T(xu+sg*46,yu-9,deg(d)))+T(m+sg*136,(yo+yu)/2+7,n,"var(--ink)",20)};
+    return`<div class="row key" style="grid-template-columns:minmax(0,1fr) auto"><span>${nm} anreißen<small>A und B gleich · Gegenwinkel ${deg(180-d)}</small></span><span class="num">${deg(d)}</span></div>`
+      +`<svg viewBox="0 0 ${Bw} 150" role="img" aria-label="Abgewickelte ${nm}n A und B mit Anreißwinkel" style="display:block;width:100%;height:150px;margin-top:8px">`
+      +teil(-1,inK?"A":"B")+teil(1,inK?"B":"A")+T(m,yo-14,"Kantlinie zur Deckfläche","var(--mut)",14)+T(m,yu+22,"Unterkante "+nm,"var(--mut)",14)+`</svg>`}).join("")
+    +`<p class="note">${!L.length?"Beide Blenden stehen senkrecht: Der Sägeschnitt passt, Nachschneiden ist nicht nötig."
+      :a===b?"Gleiche Breiten: Der Sägeschnitt passt auch an den Blenden, Nachschneiden ist nicht nötig."
+      :"Gehrung nur bis zur Kante der "+(L.length>1?"Blenden":L[0][0])+" sägen. Dann den Winkel ab der Ecke anreißen und nachschneiden."}</p>`;
+  box.style.display="";
 }
 $("form").addEventListener("submit",e=>{e.preventDefault();document.activeElement.blur();run();$("res").scrollIntoView({behavior:"smooth",block:"start"})});
-$("clear").addEventListener("click",()=>{F.forEach(k=>{$(k).value=""});$("res").classList.remove("show");$("err").textContent="";sketch();$("neig").focus()});
+$("clear").addEventListener("click",()=>{F.concat(["ssKa","ssKi"]).forEach(k=>{$(k).value=""});$("res").classList.remove("show");$("err").textContent="";sketch();$("neig").focus()});
 F.forEach((k,i)=>$(k).addEventListener("keydown",e=>{if(e.key==="Enter"&&i<F.length-1){e.preventDefault();$(F[i+1]).focus()}}));
 
 /* ---------- Vorboden ---------- */
@@ -1631,9 +1672,10 @@ function ssGeo(){
   const zA=(x,y)=>inn?-t*(ap-y):-t*y,zB=(x,y)=>{const o=x*nL[0]+y*nL[1];return inn?-t*(bp-o):-t*o};
   const dv=[-100,0,0,-70],us=[0,0,1,1],Hm=10; /* Darstellung: Außenblende 100 mm, Innenblende 70 mm (Vorgabe Nutzer) */
   /* Schenkellänge innen = halbe Breite, mindestens 150 mm (Vorgabe Nutzer: Breite 300 → innen 150, außen 450) */
-  const LiA=Math.max(150,a/2),LiB=Math.max(150,b/2),lA=px+LiA,lB=sP+LiB;
+  const iv=$("ssCv")._iv||0,ct=1/Math.tan(w/2); /* ct = Versatz je mm Ausladung: Blenden gleicher Höhe treffen sich auf der Winkelhalbierenden, nicht auf der Gehrung der Deckfläche */
+  const ph=ssPhi(),Lm=(inn?100*Math.sin(ph.a*R):70*Math.sin(ph.i*R))*ct+50,pf=wd=>ssMan?kProfM(100,70,wd,t,ph.a,ph.i):kProfV(100,70,wd,t,iv),LiA=Math.max(150,a/2,Lm),LiB=Math.max(150,b/2,Lm),lA=px+LiA,lB=sP+LiB;
   const mir=pr=>pr.map(q=>[1-q[0],q[1]]).reverse(); /* Profil spiegeln: Außenblende an die Innenkante der Ecke */
-  const iv=$("ssCv")._iv||0,prA=inn?mir(kProfV(100,70,ap,t,iv)):kProfV(100,70,ap,t,iv),prB=inn?mir(kProfV(100,70,bp,t,iv)):kProfV(100,70,bp,t,iv),NP=prA.length,LI=inn?TK_LI.slice().reverse():TK_LI;
+  const prA=inn?mir(pf(ap)):pf(ap),prB=inn?mir(pf(bp)):pf(bp),NP=prA.length,LI=inn?TK_LI.slice().reverse():TK_LI;
   /* Ohne Gefälle-Sprung: Bei unterschiedlichen Breiten treffen sich die Deckflächen an der Gehrung nicht.
      Darstellung wie in der Werkstatt beigedrückt: beide Schenkel je zur Hälfte auf eine gemeinsame Gehrungslinie,
      Korrektur auf 250 mm (höchstens Innenlänge) ab der Gehrung auslaufend. */
@@ -1641,13 +1683,15 @@ function ssGeo(){
   const ZA=(x,y)=>{const u=y/ap,d=x-u*px;return zA(x,y)+dl(u)*Math.max(0,1-d/LbA)};
   const ZB=(x,y)=>{const u=(x*nL[0]+y*nL[1])/bp,d=x*e[0]+y*e[1]-u*sP;return zB(x,y)-dl(u)*Math.max(0,1-d/LbB)};
   const NS=10,F=[],M=[],KA=prA.map(q=>[q[0]*px,q[0]*ap,ZA(q[0]*px,q[0]*ap)+q[1]]),KB=prB.map(q=>[q[0]*px,q[0]*ap,ZB(q[0]*px,q[0]*ap)+q[1]]);
-  const legRows=(pr,lb,ln,dir,sm,Z)=>{const R=[];for(let k=0;k<=NS+1;k++)R.push(pr.map(q=>{
-      const u=q[0],dm=ln-u*sm,d=Math.min(k<=NS?lb*k/NS:dm,dm),x=u*px+dir[0]*d,y=u*ap+dir[1]*d;return[x,y,Z(x,y)+q[1]]}));return R};
-  const SA=legRows(prA,LbA,lA,[1,0],px,ZA),SB=legRows(prB,LbB,lB,e,sP,ZB);
+  /* Schnittverlauf: Deckfläche auf der Gehrung, Blenden und Tropfkanten ab der Kante (u0) auf der Winkelhalbierenden */
+  const legRows=(pr,lb,ln,dir,nrm,wd,sm,z0,sg)=>{const R=[];for(let k=0;k<=NS+1;k++)R.push(pr.map((q,i)=>{
+      const u0=i<=2?0:1,o=q[0]*wd,s0=u0*sm+(q[0]-u0)*wd*ct,dm=ln-s0,d=Math.min(k<=NS?lb*k/NS:dm,dm),s=s0+d,x=dir[0]*s+nrm[0]*o,y=dir[1]*s+nrm[1]*o;
+      return[x,y,z0(x,y)+sg*dl(u0)*Math.max(0,1-d/lb)+q[1]]}));return R};
+  const rA=pr=>legRows(pr,LbA,lA,[1,0],[0,1],ap,px,zA,1),rB=pr=>legRows(pr,LbB,lB,e,nL,bp,sP,zB,-1),SA=rA(prA),SB=rB(prB);
   for(let k=0;k<=NS;k++)for(let i=0;i<NP-1;i++){const ed=[k===0,true,k===NS,true];
     F.push([SA[k][i],SA[k][i+1],SA[k+1][i+1],SA[k+1][i]]);M.push({leg:"A",q:1,li:LI[i],lk:k,ed:ed});
     F.push([SB[k][i],SB[k][i+1],SB[k+1][i+1],SB[k+1][i]]);M.push({leg:"B",li:LI[i],lk:k,ed:ed})}
-  {const IA=legRows(kInU(prA,ap),LbA,lA,[1,0],px,ZA),IB=legRows(kInU(prB,bp),LbB,lB,e,sP,ZB); /* Materialstärke an Gehrung und Enden */
+  {const IA=rA(kInU(prA,ap)),IB=rB(kInU(prB,bp)); /* Materialstärke an Gehrung und Enden */
    [0,NS+1].forEach(k=>{kCap(SA[k],IA[k]).forEach(f=>{F.push(f);M.push({leg:"A",q:1,cap:1,li:9})});kCap(SB[k],IB[k]).forEach(f=>{F.push(f);M.push({leg:"B",cap:1,li:9})})})}
   /* Stirnseiten offen (kein Kopfstück) */
   F.forEach((f,j)=>{let c=[0,0,0];f.forEach(p=>{c[0]+=p[0]/f.length;c[1]+=p[1]/f.length;c[2]+=p[2]/f.length});
@@ -1665,7 +1709,7 @@ function ssGeo(){
     fi("A",eo,SA).s=de(lA,1)+" mm";fi("A",ei,SA).s=de(LiA,1)+" mm";
     fi("B",eo,SB).s=de(lB,1)+" mm";fi("B",ei,SB).s=de(LiB,1)+" mm";
   }
-  return{F,M,T,info:[],seams:[[KA[2],KA[3]],[KB[2],KB[3]]]};
+  return{F,M,T,info:[],seams:[[KA[2],KA[3]],[KB[2],KB[3]]],weld:[[0,0,px,ap],[px,ap,px+100*ct,ap+100],[0,0,-100*ct,-100]]};
 }
 function ssDraw(){draw3d($("ssCv"),ssGeo,ssYaw,ssPitch)}
 watchSize($("ssCv"),ssDraw);
@@ -1673,7 +1717,13 @@ F.forEach(k=>$(k).addEventListener("input",ssDraw));
 $("clear").addEventListener("click",ssDraw);
 view3d($("ssCv"),{start:(x,y)=>[x,y,ssYaw,ssPitch],
   move:(d,x,y)=>{ssYaw=d[2]+(x-d[0])*0.01;ssPitch=Math.max(-0.2,Math.min(1.55,d[3]+(y-d[1])*0.01))}},ssDraw);
-ivButtons($("ssCv"),ssDraw);
+ivButtons($("ssCv"),()=>{ssDraw();ssBlende()});
+function ssManSet(on){ssMan=on;const cv=$("ssCv");cv._man=on;if(on)ivSet(cv,0);zoomClamp(cv);$("ssMan").setAttribute("aria-checked",on?"true":"false");
+  document.querySelectorAll("#rechner .ssM").forEach(x=>{x.style.display=on?"":"none"})}
+$("ssMan").addEventListener("click",()=>{ssManSet(!ssMan);ssDraw();if($("res").classList.contains("show"))run()});
+["ssKa","ssKi"].forEach(k=>$(k).addEventListener("input",ssDraw));
+$("ssKa").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("ssKi").focus()}});
+$("ssKi").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("neig").focus()}});
 const ecTog=(id,fn)=>$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
   Array.prototype.forEach.call($(id).querySelectorAll("button"),x=>x.setAttribute("aria-pressed",x===b?"true":"false"));fn(b.dataset.v);ecDraw();
   if($("ecRes").classList.contains("show"))ecRun()});
@@ -2391,7 +2441,7 @@ function route(){
   document.body.classList.toggle("calc",!!c);
   CALCS.forEach(x=>document.body.classList.toggle("v-"+x.id,!!c&&c.id===x.id));
   $("title").textContent=c?(c.title||c.name):"Werkstattrechner";
-  if(c&&c.id==="schifterschnitt"){ssYaw=SS_Y0;ssPitch=SS_P0;zoomReset($("ssCv"));sketch();setTimeout(ssDraw,0);if(F.every(k=>$(k).value!==""))run()}
+  if(c&&c.id==="schifterschnitt"){ssYaw=SS_Y0;ssPitch=SS_P0;zoomReset($("ssCv"));ssManSet(false);sketch();setTimeout(ssDraw,0);if(F.every(k=>$(k).value!==""))run()}
   if(c&&c.id==="vorboden"){vbYaw=VB_Y0;vbPitch=VB_P0;zoomReset($("vbCv"));vbSketch(vbLast);setTimeout(vbDraw,0);if(vbLast)vbRun()}
   if(c&&c.id==="steigung")stSketch(stLast);
   if(c&&c.id==="kreisbogen")kbSketch(kbLast);
